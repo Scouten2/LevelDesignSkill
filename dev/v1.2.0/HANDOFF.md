@@ -20,8 +20,8 @@ and push progress (copies research notes, report and eval workspace into this fo
 ## Status checklist (update as you go)
 - [x] Deep research: 5 note files done
 - [x] Research report written
-- [ ] Baseline (1.1.0) runs: 11 cases (check which `old_skill/outputs/response.md` exist)
-- [ ] Skill edits for 1.2.0 (plan below)
+- [ ] Baseline (1.1.0) runs: 9/11 done; original-puzzle-mechanic-set and fps-memorable-campaign-level were cut off by the usage limit (resume or re-run them)
+- [ ] Skill edits for 1.2.0 (plan below). DONE so far: references/ideation.md (new), scripts/rule_solve.py (new, needs tests + template asset)
 - [ ] New-version runs (`with_skill`) for all 11 cases
 - [ ] Grade (grading.json per run), blind A/B comparison on the creative cases, aggregate benchmark, static eval viewer
 - [ ] Version bump in all 5 manifests, unit tests, README update, commit, push
@@ -54,3 +54,11 @@ and push progress (copies research notes, report and eval workspace into this fo
   simulated play-through before self-review; "make it fun" task mode; guard against copying worked examples.
 - Possibly: a generic puzzle-solver harness for custom mechanics (baseline for original-puzzle case will show
   whether agents had to write their own solver each time — if so, bundle one).
+
+## Extra findings from baselines (to act on)
+- Original-puzzle baseline wrote its own solver (recoil.py/search.py) -> bundle `scripts/rule_solve.py` (done, needs tests).
+- Tactics baseline wrote its own route-length and line-of-sight scripts -> consider a `grid_paths.py` (terrain-cost distances, LOS between marked points).
+- graph_check.py bug: Mermaid nodes with `:::class` suffix (e.g. `A[Bonfire]:::cp --> B`) are left unparsed -> fix + test.
+- beat_lint.py: soulslike levels fail the default 10 s retry budget; tactics (permadeath) has no deaths column -> add `--preset` (soulslike, tactics/permadeath) and document.
+- Walljump baseline: every climb used the same shape; "develop" = bigger numbers. Ideation ledger rule "each use adds a variable" addresses it.
+- Lift-detour baseline copied the skill's worked example -> anti-fixation rule + label examples as format only.

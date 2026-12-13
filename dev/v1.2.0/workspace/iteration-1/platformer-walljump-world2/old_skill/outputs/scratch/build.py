@@ -33,18 +33,19 @@ rect(56, 57, 1, 6)                   # lip H3
 rect(58, 60, 19, 19, '^')            # spikes at bottom of shaft
 rect(61, 68, 4, 19)                  # K3
 put(64, 3, 'C')
-for c, r in [(70, 6), (72, 11)]: put(c, r, 'o')
+for c, r in [(70, 6), (72, 12)]: put(c, r, 'o')
 # F mastery
 rect(69, 70, 9, 19)                  # step ledge S (drop 5 from K3)
-rect(71, 76, 14, 19)                 # floor M (drop 5 from S)
-rect(75, 76, 1, 8)                   # lip H4
+rect(71, 76, 15, 19)                 # floor M (drop 5 from S)
+rect(75, 76, 1, 9)                   # lip H4
 rect(77, 79, 19, 19, '^')
-rect(80, 85, 9, 19)                  # K4
-rect(84, 85, 1, 3)                   # corridor lip H5
+rect(80, 85, 10, 19)                  # K4
+rect(84, 85, 1, 4)                   # corridor lip H5
 rect(86, 88, 19, 19, '^')
 rect(89, 99, 4, 19)                  # K5
-for c, r in [(59, 9), (59, 6), (78, 16), (78, 17), (78, 7), (87, 6)]: put(c, r, 'o')
+for c, r in [(59, 9), (59, 6), (78, 16), (78, 17), (78, 8), (87, 6)]: put(c, r, 'o')
 put(96, 3, 'F')
+put(81, 9, 'C')
 out = '\n'.join(''.join(r) for r in g) + '\n'
 open(sys.argv[1] if len(sys.argv) > 1 else 'level.txt', 'w').write(out)
 print(out)
