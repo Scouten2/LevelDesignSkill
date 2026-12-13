@@ -1,0 +1,5 @@
+{
+  "eval_name": "critique-seeded-defects",
+  "prompt": "Can you review my levels before I send them to playtesters on Friday? The files are in this folder: design_notes.md explains everything, the puzzle rooms are puzzle1.txt to puzzle3.txt, and the platformer level is platformer_1-3.txt with the player numbers in player_kit.json. Tell me what's wrong and how to fix it, most important problems first.",
+  "assertions": []
+}

@@ -1,0 +1,8 @@
+      -2  2   6   10  14  18  22  x m (east)
+z+6         ///////////// (roof RF 7 m below the piers)
+z+2   ##### /////////////######
+z+1   #  ## ///PPPP//PPPP#    #
+z 0   #LC SSS>>P1PP>>P2PP> LF # > = camera / jump direction
+z-1   #  #SSS//PPPP//PPPP#    #
+z-2   ##### /////////////###D##
+z-6         /////////////
