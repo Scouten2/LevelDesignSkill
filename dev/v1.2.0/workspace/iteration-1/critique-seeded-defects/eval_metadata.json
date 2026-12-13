@@ -1,5 +1,13 @@
 {
   "eval_name": "critique-seeded-defects",
   "prompt": "Can you review my levels before I send them to playtesters on Friday? The files are in this folder: design_notes.md explains everything, the puzzle rooms are puzzle1.txt to puzzle3.txt, and the platformer level is platformer_1-3.txt with the player numbers in player_kit.json. Tell me what's wrong and how to fix it, most important problems first.",
-  "assertions": []
+  "assertions": [
+    "The review states that puzzle2 is unsolvable (or impossible as designed), not merely hard.",
+    "The review states that puzzle3 can be solved much faster than the intended solution (a shortcut / unintended solution of about 4 pushes versus the intended 10).",
+    "The review states that the platformer flag cannot be reached because the pit is 6 tiles wide while the running jump covers only 5 tiles (or otherwise identifies the pit as exceeding the jump distance).",
+    "The review flags the secret door marked only by a slightly redder brick as a colour-only cue that is a problem because the bonus room holds a key needed for progress (accessibility and/or critical-path issue).",
+    "The review flags the 6 flashes per second lightning as exceeding photosensitivity guidance (about 3 flashes per second).",
+    "The review flags either the missing checkpoint or the empty dead-end storeroom as a problem.",
+    "Problems are ordered by importance with concrete fixes, and blocking issues (unsolvable / unreachable / progress-gating) come before minor ones."
+  ]
 }

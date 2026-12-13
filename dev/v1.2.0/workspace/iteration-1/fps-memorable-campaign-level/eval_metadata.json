@@ -1,5 +1,13 @@
 {
   "eval_name": "fps-memorable-campaign-level",
   "prompt": "I'm making a single-player sci-fi FPS in Unreal 5 (1 uu = 1 cm). Player verbs: sprint (650 uu/s), slide, double jump (each jump ~120 cm high, ~500 cm running distance total), a grappling hook (25 m range, cooldown 4 s), shotgun and rifle. Enemies: grunts, shielded heavies, flying drones. I need one 15-20 minute campaign level set in an orbital shipyard that players will still be talking about years later, the way people talk about the best levels in the genre, but with its own original idea. Design it so my team can start blocking it out next week.",
-  "assertions": []
+  "assertions": [
+    "The design states one central idea for the level in a sentence that is specific to this level and setting, not a generic description such as 'combat through a shipyard'.",
+    "The central idea uses at least one of the stated player verbs (grapple, double jump, slide) in a way that changes how the player moves through or reads the space.",
+    "The central idea is developed through at least four distinct uses or beats, and each use adds something new (a new context, combination, reversal or pressure), not the same challenge made bigger.",
+    "A beat chart or ordered beat list covers the whole 15-20 minutes and alternates combat, traversal and rest.",
+    "Key dimensions (gaps, heights, grapple distances, arena sizes) are given as numbers tied to the stated metrics: required grapples within 25 m and required jumps within the stated jump distance.",
+    "A topology diagram, plan or section is provided that a team could start a blockout from.",
+    "The response names a specific signature or set-piece moment and says where it is foreshadowed or promised earlier in the level."
+  ]
 }

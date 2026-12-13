@@ -1,0 +1,50 @@
+jump_links: /home/user/LevelDesignSkill/level-design-workspace/iteration-1/movement-map-difficulty-tiers/with_skill/outputs/scratch/kz_organ.md  (20 nodes, 20 links, units u)
+link             move          gap   rise    use  band     notes
+S->G1            jump           96     32    57%  routine  critical, first-person, replay 0
+G1->G2           jump           64     44    79%  skill    critical, first-person, replay 1
+G2->G3           cj             64     60    42%  routine  critical, first-person, replay 2
+G3->CP1          jump           96      0    40%  intro    critical, first-person, replay 3
+CP1->K1          jump          144      0    60%  routine  critical, first-person, replay 0
+K1->K2           jump          160      0    67%  routine  critical, first-person, replay 1
+K2->K3           jump          176      0    73%  routine  critical, first-person, replay 2
+K3->K4           jump          150     16    68%  routine  critical, first-person, replay 3
+K4->CP2          jump          120      0    50%  routine  critical, first-person, replay 4
+CP2->P1          cj             96     60    63%  routine  critical, first-person, replay 0
+P1->P2           jump          150     32    76%  skill    critical, first-person, replay 1
+P2->P3           cj            112     60    73%  routine  critical, first-person, replay 2
+P3->P4           jump          160      0    67%  routine  critical, first-person, replay 3
+P4->CP3          jump           96      0    40%  intro    critical, first-person, replay 4
+CP3->L1          ladder          0    192     0%  intro    critical
+L1->W1           jump          210    -64    71%  routine  first-person, replay 0
+W1->W2           jump          184      0    77%  skill    first-person, replay 1
+W2->W3           cj            120     60    78%  skill    critical, first-person, replay 1
+W3->GOAL         jump          184      0    77%  skill    critical, first-person, replay 2
+L1->W2           jump       255.88    -64    87%  skill    first-person, replay 0
+PASS  consistency
+PASS  reachability
+PASS  critical-max
+PASS  softlock
+PASS  respawn
+PASS  fail-stated
+PASS  falls
+WARN  depth-axis
+      - first person: 6 jumps above 75% and 0 landings under 3 x player width along the jump; give tops countable grid textures, edge stripes and a landing marker or shadow
+WARN  skip-scan
+      - G2->K1: unlisted, 107% of jump; looks makeable and would skip 2 links, so players will try it: push it past 130% or block it
+      - G2->K2: unlisted, 107% of jump; looks makeable and would skip 3 links, so players will try it: push it past 130% or block it
+      - G2->K3: unlisted, 107% of jump; looks makeable and would skip 4 links, so players will try it: push it past 130% or block it
+      - G2->K4: unlisted, 117% of cj; looks makeable and would skip 5 links, so players will try it: push it past 130% or block it
+      - G2->CP2: unlisted, 117% of cj; looks makeable and would skip 6 links, so players will try it: push it past 130% or block it
+      - G3->P1: unlisted, 117% of cj; looks makeable and would skip 6 links, so players will try it: push it past 130% or block it
+      - CP1->P1: unlisted, 117% of cj; looks makeable and would skip 5 links, so players will try it: push it past 130% or block it
+      - K1->P1: unlisted, 117% of cj; looks makeable and would skip 4 links, so players will try it: push it past 130% or block it
+      - K2->P1: unlisted, 117% of cj; looks makeable and would skip 3 links, so players will try it: push it past 130% or block it
+      - K3->P1: unlisted, 117% of cj; looks makeable and would skip 2 links, so players will try it: push it past 130% or block it
+      - P2->CP3: unlisted, 107% of jump; looks makeable and would skip 2 links, so players will try it: push it past 130% or block it
+      - W1->GOAL: unlisted, 107% of jump; looks makeable and would skip 2 links, so players will try it: push it past 130% or block it
+PASS  visibility
+Easiest route: S -jump-> G1 -jump-> G2 -cj-> G3 -jump-> CP1 -jump-> K1 -jump-> K2 -jump-> K3 -jump-> K4 -jump-> CP2 -cj-> P1 -jump-> P2 -cj-> P3 -jump-> P4 -jump-> CP3 -ladder-> L1 -jump-> W1 -jump-> W2 -cj-> W3 -jump-> GOAL
+Hardest link 79%; longest rest-free chain > 75%: 3; techniques: cj, jump
+Tier estimate [convention]: 3 Medium (hardest link 79%); calibrate in a gym
+Not modelled: walls and ceilings between nodes (the skip scan assumes open air: list blocked pairs), sightlines (Visible from is taken as written), camera occlusion, lift and mover timing beyond the Window column, momentum, air control and speed boosts beyond the parabola, readability of surfaces, input precision and latency; numbers are only as good as the table.
+RESULT: PASS

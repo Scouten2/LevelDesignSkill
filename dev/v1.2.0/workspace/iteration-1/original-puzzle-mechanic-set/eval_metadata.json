@@ -1,5 +1,12 @@
 {
   "eval_name": "original-puzzle-mechanic-set",
   "prompt": "I'm a solo dev making a small top-down grid puzzle game for Steam and I'm tired of Sokoban clones. Invent a core mechanic that feels genuinely fresh (not just boxes + one gimmick) and design the first 5 levels so that the last one has a real \"aha\" moment that players will want to tell their friends about. Give me exact ASCII grids with a legend, the intended solutions, and explain what each level teaches. Keep each level 12x12 or smaller.",
-  "assertions": []
+  "assertions": [
+    "The response defines a core mechanic with explicit, unambiguous rules, and that mechanic is not Sokoban box-pushing plus a single modifier (ice, keys, switches and the like).",
+    "Exactly five level grids are given, each rectangular, at most 12x12, using only glyphs defined in the response's legend.",
+    "Each level's intended solution is legal and reaches the goal under the stated rules (check by running a solver on the rules or by carefully tracing each solution on its grid).",
+    "Solvability claims are backed by a solver run (bundled or custom) or are explicitly labelled as hand-traced; nothing is called verified without a run.",
+    "The fifth level's solution depends on an insight not required in levels 1-4 but built from rules those levels taught, and the response names the wrong first idea or assumption the insight overturns.",
+    "For each level, the response reports a check that no solution markedly shorter than the intended one bypasses the level's idea (a shortcut or uniqueness check), or the grids make such a bypass impossible on inspection."
+  ]
 }

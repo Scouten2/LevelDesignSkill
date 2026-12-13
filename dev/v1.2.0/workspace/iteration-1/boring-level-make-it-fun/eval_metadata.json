@@ -1,5 +1,14 @@
 {
   "eval_name": "boring-level-make-it-fun",
   "prompt": "Our playtesters keep calling level 4 of our third-person action-adventure \"boring\" and \"a corridor\". Nothing is broken and it's technically fine. I have two weeks of blockout time left before art lock. What's wrong with it, and what exactly should I change to make it genuinely fun? Notes are in level4_notes.md.",
-  "assertions": []
+  "assertions": [
+    "The response identifies the three identical flat 25x25 m locked arenas as a main cause of the boredom, tied to the playtest note that it 'felt like the same room three times'.",
+    "The response points out that the water and sluice system goes unused and proposes making water manipulation a mechanic used across the level, not only at the final valve.",
+    "The response fixes goal visibility: it adds a concrete way for players to see the valve, the reservoir or the water early, in response to the 'where am I going?' and 'doesn't feel like an aqueduct' notes.",
+    "The response proposes concrete uses of the bow and the water-whip beyond pulling levers, in response to 6/8 players not using the bow and 7/8 using the whip only on levers.",
+    "The shield bearer is introduced in a safe or teaching situation before a harder use.",
+    "The side branch is paid off or cut, and the 8 s gate wait and long empty corridors are removed or given a job.",
+    "Changes are prioritised and scoped to the two weeks of blockout time (ranked by impact and cost, or scheduled).",
+    "The response includes a plan to re-test the changes (playtest hypotheses, metrics or what to watch)."
+  ]
 }

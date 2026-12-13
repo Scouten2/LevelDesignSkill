@@ -62,3 +62,12 @@ and push progress (copies research notes, report and eval workspace into this fo
 - beat_lint.py: soulslike levels fail the default 10 s retry budget; tactics (permadeath) has no deaths column -> add `--preset` (soulslike, tactics/permadeath) and document.
 - Walljump baseline: every climb used the same shape; "develop" = bigger numbers. Ideation ledger rule "each use adds a variable" addresses it.
 - Lift-detour baseline copied the skill's worked example -> anti-fixation rule + label examples as format only.
+
+## Iteration-2 candidates (seen in 1.2.0 runs)
+- Both critique runs (old and new) hand-wrote searches for wall edits that fix an unsolvable puzzle or close a shortcut -> consider `grid_puzzle_solve.py --repair` (try single/double wall add/remove, report minimal edits that make it solvable / remove the shortcut / keep the intended solution optimal).
+- New critique run ranked the 6 Hz flashing (seizure risk) 3rd, baseline ranked it 1st. Consider a rule: safety (photosensitivity) problems lead the critique regardless of design severity.
+
+## Evaluation status (live)
+- Grading: one grader agent per case grades old_skill and with_skill -> `<run>/grading.json` (prompt template: dev/v1.2.0/blind/grader_prompt.txt).
+- Blind A/B: dev/v1.2.0/blind/blind.py <cases> builds /tmp/.../blind/<case>/{A,B} and a prompt; mapping saved in workspace/iteration-1/<case>/blind_mapping.json; result in <case>/comparison.json.
+- Then: aggregate (skill-creator scripts.aggregate_benchmark), analyst notes, static viewer (eval-viewer/generate_review.py --static).
