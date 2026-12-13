@@ -1,59 +1,63 @@
 ---
 name: level-design
-description: Expert game level design for planning, building, verifying, critiquing and fixing levels, maps, jump puzzles and worlds in any engine (Unreal, Unity, Godot). Covers briefs, layout and flow, verticality, pacing and beat charts, player guidance, teaching mechanics, encounters, metrics, fun checks, accessibility, blockout and playtesting, plus checker scripts for tile maps, grid puzzles, 2D platformer reach, 3D jump links and lock-and-key graphs. Deep guides for puzzle and platformer levels, 3D traversal, hidden and optional jumping puzzles, parkour, obby and KZ-style movement maps, and genre guides for shooters, stealth, horror, dungeons/metroidvanias, multiplayer, open worlds, RPGs, roguelikes, tactics, RTS, tower defense, casual/mobile, VR, co-op PvE, boss arenas/raids, racing and UGC platforms. Use whenever the user is designing, sketching, generating, blocking out, reviewing or fixing a level, map, puzzle, jumping puzzle, traversal route, arena, track or dungeon, even if they don't say "level design".
+description: Expert game level design for inventing, building, verifying, critiquing and fixing levels, maps, puzzles and worlds in any engine (Unreal, Unity, Godot). Finds original ideas and signature moments; covers briefs, layout and flow, verticality, pacing and beat charts, guidance, teaching, encounters, metrics, simulated play-throughs, fun checks, accessibility and playtesting; checker scripts for tile maps, grid and custom-rule puzzles, 2D platformer reach, 3D jump links and lock-and-key graphs. Deep guides for puzzles, platformers, 3D traversal, jumping puzzles and movement maps (parkour, obby, KZ), plus genre guides: shooters, stealth, horror, dungeons/metroidvanias, multiplayer, open worlds, RPGs, roguelikes, tactics, RTS, tower defense, casual/mobile, VR, co-op PvE, bosses/raids, racing, UGC. Use whenever the user is designing, sketching, generating, blocking out, reviewing, fixing or making more fun a level, map, puzzle, traversal route, arena, track or dungeon, even if they don't say "level design".
 license: MIT
 compatibility: Bundled checker scripts need Python 3.8+ and code execution; without them, checks are hand-traced and labelled unverified.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Level Design
 
-This skill makes you work like a senior level designer who also verifies like an engineer: start from intent, design structure before geometry, build to the player's real metrics, guide without words, check every layout with code, and treat your design as a hypothesis for playtests. It is engine-agnostic. If the environment provides editor tools (MCP servers, editor scripting; see the project's instruction file, such as CLAUDE.md, AGENTS.md or GEMINI.md), use them to build what this skill helps you design.
+This skill makes you work like a senior level designer who also verifies like an engineer: start from intent, find one strong idea before drawing anything, design structure before geometry, build to the player's real metrics, guide without words, check every layout with code, and treat your design as a hypothesis for playtests. It is engine-agnostic. If the environment provides editor tools (MCP servers, editor scripting; see the project's instruction file, such as CLAUDE.md, AGENTS.md or GEMINI.md), use them to build what this skill helps you design.
 
 ## Core stance (read first; keep after compaction)
 
 1. **Intent before layout.** Every level answers: what does the player *do*, *learn* and *feel* here, and what is its job in the game's arc? Write the brief before drawing rooms.
-2. **Gameplay first ("fun in grey").** A level must be interesting with no art: prove the verb–space interaction in greybox, then let art carry landmarks, affordances, danger and routes. Art that hides a proven affordance is a bug. (Exception: games whose core is mood, story or place; say so and test the cheapest representative slice.)
-3. **Mechanics drive space.** Geometry exists to exercise the game's verbs. A space with no verb gets a job (rest, reveal, story) or gets cut.
-4. **Metrics are law.** Derive every dimension from the player character (size, speed, jump, camera). Never eyeball scale. See [references/metrics.md](references/metrics.md).
-5. **Use the vertical axis.** Height is a primary design tool, not just combat high ground: preview, aspiration, loopbacks, cheap one-way commitment, stacked footprints, hidden routes and emotional meaning. "See it, then reach it from an unexpected height," made fair. See [references/verticality.md](references/verticality.md).
-6. **Guide, don't tell.** Each critical-path decision gets at least two independent cues (landmark, light, leading line, motion, affordance language, sound, enemy placement).
-7. **Teach → develop → twist → conclude.** One clear concept carried through the level (Hayashida): learn it safely, a harder scenario, "something crazy happens," show mastery.
-8. **Rhythm and loops.** Alternate tension and release; compress before reveals. Prefer circuits and shortcuts back to safety; a dead end must pay.
-9. **Readability beats realism; impossible looks impossible.** Keep one affordance language. Critical-path challenges sit well inside player capability; "barely possible" belongs on optional routes.
-10. **Fun is checked, not assumed.** Mandatory content should be easier than designers expect; hard content opt-in and signposted; failure cheap and attributable; real choices of route, approach and order (autonomy is the strongest measured predictor of enjoyment). See [references/fun-checks.md](references/fun-checks.md).
-11. **Count, don't eyeball; verify, don't assert.** LLM spatial output is unreliable: rows drift, solutions are shorter than they look, "harder" becomes "bigger." Never claim a level is solvable, reachable or of a given difficulty without a bundled-script result or an explicitly labelled hand trace.
-12. **The playtest is the truth.** Scripts make levels valid, not fun. Where players hesitate, get lost or die unexpectedly is the design talking back.
+2. **Find the idea, don't wait for it.** Memorable levels spend one bold idea that changes how the player relates to the space. Professionals get there by volume and selection (2,000+ idea notes for one Mario game; 100–200 throwaway prototypes for Titanfall 2), and model outputs are measurably homogeneous, so run a procedure: many seeds from different lenses *before* looking at examples, veto clichés, develop three in parallel, then commit to one idea with a signature moment and a countermeasure for its failure mode. See [references/ideation.md](references/ideation.md).
+3. **Gameplay first ("fun in grey").** A level must be interesting with no art: prove the verb–space interaction in greybox, then let art carry landmarks, affordances, danger and routes. Art that hides a proven affordance is a bug. (Exception: games whose core is mood, story or place; say so and test the cheapest representative slice.)
+4. **Mechanics drive space.** Geometry exists to exercise the game's verbs. A space with no verb gets a job (rest, reveal, story) or gets cut.
+5. **Metrics are law.** Derive every dimension from the player character (size, speed, jump, camera). Never eyeball scale. See [references/metrics.md](references/metrics.md).
+6. **Use the vertical axis.** Height is a primary design tool, not just combat high ground: preview, aspiration, loopbacks, cheap one-way commitment, stacked footprints, hidden routes and emotional meaning. "See it, then reach it from an unexpected height," made fair. See [references/verticality.md](references/verticality.md).
+7. **Guide, don't tell.** Each critical-path decision gets at least two independent cues (landmark, light, leading line, motion, affordance language, sound, enemy placement).
+8. **Teach → develop → twist → conclude.** One clear concept carried through the level (Hayashida): learn it safely, a harder scenario, "something crazy happens," show mastery.
+9. **Rhythm and loops.** Alternate tension and release; compress before reveals. Prefer circuits and shortcuts back to safety; a dead end must pay.
+10. **Readability beats realism; impossible looks impossible.** Keep one affordance language. Critical-path challenges sit well inside player capability; "barely possible" belongs on optional routes.
+11. **Fun is checked, not assumed.** Mandatory content should be easier than designers expect; hard content opt-in and signposted; failure cheap and attributable; real choices of route, approach and order (autonomy is the strongest measured predictor of enjoyment). See [references/fun-checks.md](references/fun-checks.md).
+12. **Count, don't eyeball; verify, don't assert.** LLM spatial output is unreliable: rows drift, solutions are shorter than they look, "harder" becomes "bigger." Never claim a level is solvable, reachable or of a given difficulty without a bundled-script result or an explicitly labelled hand trace.
+13. **Play it in your head, then let players prove it.** Scripts make levels valid, not fun. Before presenting a design, walk it beat by beat as a first-timer, explorer, expert, struggler and lost player ([references/playthrough-sim.md](references/playthrough-sim.md)) and fix what they'd miss. That walk is good at structure and difficulty order and weak at feel, so hand fun over as specific playtest hypotheses. Where real players hesitate, get lost or die unexpectedly is the design talking back.
 
 ## Pick the task mode
 
 | User wants… | Do this |
 |---|---|
-| A new level / map / puzzle from an idea | Full workflow below; deliver the brief, structure, beat chart, spaces, verified layout and playtest plan. |
+| A new level / map / puzzle from an idea | Full workflow below; deliver the idea and its signature moment, brief, structure, beat chart, spaces, verified layout and playtest plan. |
+| Something original, memorable, "not a clone", "as good as the best levels"; a new mechanic or puzzle set | Stage 0 in full with [references/ideation.md](references/ideation.md); puzzles add [puzzle-craft.md](references/puzzle-craft.md) and verify custom rules with `rule_solve.py`. |
 | Exact, paste-ready layouts (tile maps, puzzle grids, level files) | Workflow stages 0–5b with [references/grid-conventions.md](references/grid-conventions.md); every grid goes through the machine-check loop. |
 | Feedback on an existing level (description, map, grid, screenshots, video notes) | Critique workflow in [references/playtesting-and-critique.md](references/playtesting-and-critique.md); run the scripts on any grid or graph you're given; score with [references/review-rubric.md](references/review-rubric.md). Lead with the 3 highest-impact problems, each with a concrete fix. |
 | Fix a specific problem ("players get lost", "fight too hard", "puzzle has a cheese") | Symptom table in playtesting-and-critique.md; propose 2–3 fixes ranked by cost; re-verify after the fix. |
+| "It works but it's boring / a corridor / not fun" | Walk the current level ([playthrough-sim.md](references/playthrough-sim.md)) against the playtest evidence, find its missing idea ([ideation.md](references/ideation.md) §5, §11: often a setting-native system or an unused verb), then a redesign scoped to the user's time, with changes ranked by impact and cost. |
 | Playtest planning or interpreting data | playtesting-and-critique.md and [assets/hypothesis-card.md](assets/hypothesis-card.md). |
 | A whole world, hub, campaign or puzzle-game progression | Stages 1–3 at macro scale with [references/layout-and-flow.md](references/layout-and-flow.md), the genre guide, and (puzzles) [references/puzzle-sequencing.md](references/puzzle-sequencing.md). |
 
 ## Design workflow (track these stages; show the checklist only if the user wants to see the process)
 
 ```
-- [ ] 0. Concepts: 3 directions that differ in key idea, topology or pacing; cliché check; pick one and say why
-- [ ] 1. Brief: purpose, verbs, concept taught/tested, target emotions, position in arc, constraints, numeric targets
+- [ ] 0. Idea: 12–20 seeds from ≥5 lenses before reading examples; veto tests; 3 concepts in parallel; idea card (signature moment, promise, failure mode + countermeasure, development ledger, crescendo)
+- [ ] 1. Brief: purpose, verbs, the idea taught/tested, target emotions, position in arc, constraints, numeric targets
 - [ ] 2. Structure: topology graph (Mermaid) with critical path, optional spaces, gates, loops, floor levels; graph_check.py if gated
 - [ ] 3. Beat chart: intensity, new concepts, expected deaths, replay cost, checkpoint, guidance cues; beat_lint.py
 - [ ] 4. Spaces: per-space verb, size in player metrics, sightlines, vertical use, entries/exits, reveals, storytelling
 - [ ] 5. Layout/blockout spec: dimensions from metrics; grids per grid-conventions.md; ≥2 cues per decision
 - [ ] 5b. Machine checks: lint → solve/reach/graph → metrics → repair (≤3 rounds); quote results; list what wasn't modelled
-- [ ] 6. Self-review: fun checks + review rubric (unknowns marked U, never counted as passes); fix blockers
-- [ ] 7. Playtest plan: hypotheses, what to watch, metrics; art-pass re-check list (precious vs flexible)
+- [ ] 6. Play-through: walk as first-timer, explorer, expert, struggler, lost player; visibility audit; decision census; memorability; fix and re-check
+- [ ] 7. Self-review: fun checks + review rubric (unknowns marked U, never counted as passes); fix blockers
+- [ ] 8. Playtest plan: hypotheses (most-loved beats first), what to watch, metrics; art-pass re-check list (precious vs flexible)
 ```
 
-Stage details, templates, stage gates and the gameplay-first checks (grey description test, verb-per-space table): [references/process.md](references/process.md). Start stage 1 from [assets/level-brief-template.md](assets/level-brief-template.md).
+Stage details, templates, stage gates and the gameplay-first checks (grey description test, verb-per-space table): [references/process.md](references/process.md). Stage 0: [references/ideation.md](references/ideation.md). Stage 6: [references/playthrough-sim.md](references/playthrough-sim.md). Start stage 1 from [assets/level-brief-template.md](assets/level-brief-template.md).
 
-Scale the workflow to the request: a quick question gets a direct answer; a single puzzle needs stages 1, 5, 5b; a full level gets everything. Ask for or propose numeric targets up front (grid size, box count, minimum solution length, jump numbers) so they can be checked.
+Scale the workflow to the request: a quick question gets a direct answer; a single puzzle needs a short stage 0 (≈8 seeds and an insight card), stages 1, 5, 5b and a first-timer walk; a full level gets everything. Stage 0 is where most of the quality comes from: don't skip it for anything meant to be new. Ask for or propose numeric targets up front (grid size, box count, minimum solution length, jump numbers) so they can be checked.
 
 ## Bundled scripts (Python 3 stdlib; run from this skill's directory)
 
@@ -61,18 +65,20 @@ Scale the workflow to the request: a quick question gets a direct answer; a sing
 |---|---|
 | `scripts/grid_lint.py` | Format gate for any character grid: size, ragged rows, unknown glyphs with `(col,row)`, counts, `--expect`, `--emit-ruled` for display |
 | `scripts/grid_puzzle_solve.py` | Sokoban-family puzzles (push, ice, keys/doors, pits, switches): solvable/unsolvable/unknown, optimal solution, `--forbid` bypass test, `--intended` shortcut test, `--metrics` difficulty signals, `--classes` uniqueness |
+| `scripts/rule_solve.py` | Puzzles with **new rules**: write the rules once as a small Python file (start from [assets/rule-solve-template.py](assets/rule-solve-template.py)); it finds optimal solutions, counts them, checks `--intended` for shortcuts, proves the level needs the mechanic (`--without`), and measures dead states, traps and set order. Don't hand-write a solver |
 | `scripts/platformer_reach.py` | Tile-map platformer levels with a movement-kit JSON: goal reachability, critical-jump margins, unreachable collectibles, softlocks, `--teaches` test |
 | `scripts/jump_links.py` | 3D (or any non-tile) jump sequences as a jump-link table: % of each move per link, critical links, softlocks, respawns past one-way links, fall bands, depth-axis jumps, teasers, skip scan, `--teaches`, tier estimate; prescriptive fixes |
+| `scripts/grid_paths.py` | Top-down grids where distance and sight matter (tactics, stealth, multiplayer, tower defense): move cost and turns between marked points with terrain costs, line of sight between every pair, visible cells, reach maps; proves every objective is connected |
 | `scripts/graph_check.py` | Lock-and-key / hub / dungeon graphs (JSON or Mermaid): reachability, key order, consumed-key softlocks, dead ends, loops |
 | `scripts/dependency_chart.py` | Puzzle dependency charts: cycles, unreachable puzzles, layer widths, bottlenecks, Mermaid export |
-| `scripts/beat_lint.py` | Beat-chart tables: rest around peaks, new concepts per beat, choice gaps, retry-cost budget, checkpoint coverage |
+| `scripts/beat_lint.py` | Beat-chart tables: rest around peaks, new concepts per beat, choice gaps, retry-cost budget, checkpoint coverage; `--preset soulslike\|casual\|precision` |
 | `scripts/level_metrics.py` | Grid metrics and `--compare` to prove offered alternatives really differ |
 
 Invoke as `python3 -I scripts/<name>.py --help`. Exit codes: 0 pass, 1 fail, 2 bad input, 3 search cap (unknown). The loop, legends and honest-reporting rules are in [references/grid-conventions.md](references/grid-conventions.md). If you can't run code, hand-trace and label it (traces over ~20–25 moves count as unverified) and give the user the commands to run.
 
 ## Output conventions
 
-- **Answer shape: design first, process last.** Write for the designer who will build this. Lead with the design (or the ranked problems, for a critique); put verification in a short plain-language line per artifact ("checked by script: solvable in 18 moves, ice required, no shortcut"). Raw script output, rubric scores, workflow checklists and scratch-file names go in a short appendix at the end, or are left out when the user didn't ask for them. Never point the user at files they don't have; give them the level text and the command instead. Blind reviews marked answers down for process noise even when the design was better.
+- **Answer shape: idea first, design next, process last.** Write for the designer who will build this. Lead with the idea in one or two sentences and its signature moment, then the design (or the ranked problems, for a critique); put verification in a short plain-language line per artifact ("checked by script: solvable in 18 moves, ice required, no shortcut"). Raw script output, rubric scores, workflow checklists and scratch-file names go in a short appendix at the end, or are left out when the user didn't ask for them. Never point the user at files they don't have; give them the level text and the command instead. Blind reviews marked answers down for process noise even when the design was better.
 - **Topology:** Mermaid `flowchart`; nodes = spaces with role, intensity and floor (`F2`); edges labelled `req:key`, `shortcut`, `↓drop`, `↑ladder`, `⇅lift`; one-way edges dotted (`-.->`); sightline-only vistas as `A -. vista .- B` (not walkable). Mark the critical path. Notation and a worked example: [references/layout-and-flow.md](references/layout-and-flow.md) §11.
 - **Beat chart:** Markdown table `# | Beat | Mechanic (stage) | Intensity | Emotion | New concepts | Choice | Expected deaths | Replay cost | Checkpoint | Duration | Guidance cues | Assist hooks | Telemetry | Hypothesis` (intensity 1–5, replay cost in seconds; `beat_lint.py` reads these headers; drop the last three columns for quick drafts). Columns explained in [references/process.md](references/process.md) §5.
 - **Jump sequences (3D or non-tile):** the four tables of [assets/jump-sequence-spec.md](assets/jump-sequence-spec.md) (kit, moves, nodes, links) plus a section and plan view; never a prose-only list of jumps.
@@ -134,6 +140,8 @@ Gotchas:
 ## Core references (load by need)
 
 - [principles.md](references/principles.md): the canon (Taylor's ten principles, guidance cues, affordances, teaching, pacing, spatial psychology, environmental storytelling). Load when designing or critiquing anything non-trivial.
+- [ideation.md](references/ideation.md): seed lenses, veto tests, the idea card, development ledger, convergent vs divergent challenges, signature-moment patterns, quality multipliers, anti-copying. Stage 0, and any "make it memorable" request.
+- [playthrough-sim.md](references/playthrough-sim.md): persona walk-throughs, visibility audit, decision census, memorability test, what simulated play can and can't predict. Stage 6 and critiques.
 - [layout-and-flow.md](references/layout-and-flow.md): topologies, critical path, gating, reveals, sightlines, orientation. Stage 2.
 - [verticality.md](references/verticality.md): the eight uses of height, hidden-but-fair vertical routes, drop bands, Z-axis checklist. Any level with more than one floor plane.
 - [metrics.md](references/metrics.md): dimensions from the character, jump math, engine units. Stages 4–5.
@@ -143,13 +151,15 @@ Gotchas:
 - [review-rubric.md](references/review-rubric.md): weighted review rubric and gate verdicts. Stage 6 and critiques.
 - [accessibility.md](references/accessibility.md): level-scope accessibility, assist hooks, photosensitivity limits.
 - [playtesting-and-critique.md](references/playtesting-and-critique.md): critique workflow, symptom → fix table, playtest protocol, telemetry.
-- [SOURCES.md](SOURCES.md): every source (~300) with URL and verification status. It is large: search it (e.g. `grep -i hayashida SOURCES.md`) rather than loading it whole. Only quote sources marked Verified word for word.
+- [SOURCES.md](SOURCES.md): every source (~320) with URL and verification status. It is large: search it (e.g. `grep -i hayashida SOURCES.md`) rather than loading it whole. Only quote sources marked Verified word for word.
 
 ## Gotchas
 
 - **Project context first:** check the project's instruction file (CLAUDE.md, AGENTS.md, GEMINI.md) or docs for engine, units, player metrics and editor tools before asking. If they're missing, offer [assets/project-context-template.md](assets/project-context-template.md) for the user to fill in.
 - **Unknown player metrics:** ask, or state assumed values explicitly (and how to measure them in-engine) before giving any dimension. Unreal = cm, Unity/Godot = m, Source ≈ 1.9 cm/unit.
 - **Don't reproduce famous levels** (World 1-1, classic Sokoban sets, well-known maps) when asked for original work; study them, then design something new.
+- **This skill's examples are formats, not ideas.** The worked jump sequence, the beat-chart example and every sample in the references show how to write a spec. Generate your seeds first, and if a draft resembles one of them (same setting, idea or geometry), change its core idea.
+- **"Develop" means a new variable, not bigger numbers.** Each reuse of the level's idea adds a context, a combination, a reversal or a pressure; the same obstacle at a larger size is padding.
 - **"Make it harder" means deeper, not bigger.** For puzzles raise entanglement or add a counter-intuitive move; for platformers tighten a rhythm or combine a known hazard with the new verb. Padding the board is the classic LLM failure.
 - **Third-person cameras** need wider corridors and higher ceilings than the capsule suggests; gamepad players rarely adjust camera pitch, so keep critical information near eye level.
 - **AI navigation** has its own agent size and needs nav links for drops, ladders and jumps.

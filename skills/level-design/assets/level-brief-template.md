@@ -2,14 +2,30 @@
 
 > One page per level where possible (Librande-style: tables and a plan, not prose). A field you can't fill is a design question to answer before blockout. Process and gates: `references/process.md`.
 
-## 0. Concepts considered
-| # | Concept (one sentence) | Key insight | Topology | Pacing shape | Riskiest assumption |
+## 0. Idea (stage 0: `references/ideation.md`)
+- **Seeds:** <n> written from <lenses>, before looking at examples (list in an appendix if the reader wants it)
+
+| # | Concept (one sentence) | Lens | Nearest cliché / known level (V1) | Design legs: 4 uses (V5) | Riskiest assumption |
 |---|---|---|---|---|---|
 | A | | | | | |
 | B | | | | | |
 | C | | | | | |
-- **Chosen:** <A/B/C> because <reason tied to purpose and pillars>
-- **Cliché check:** <defaults flagged and kept on purpose, or replaced>. Not a copy of a known level: <yes / note>
+- **Chosen:** <A/B/C> because <reason tied to purpose and pillars>. Not a copy of a known level: <yes / what differs>
+
+**Idea card**
+
+| Field | |
+|---|---|
+| Core idea (change in the player's relationship to the space) | |
+| Grows from (verbs / systems of this game) | |
+| Signature moment (the sentence a player tells a friend) | |
+| Promise (where it is first glimpsed) | |
+| Invariants (2–3 rules that never change) | |
+| Failure mode → countermeasure | |
+| Development ledger (introduce → develop → twist → conclude; each adds a variable) | |
+| Crescendo / retire | |
+| Contrast with neighbouring levels | |
+| Cheapest proof (smallest blockout or paper test) | |
 
 ## 1. Purpose
 - **One-sentence pitch:** <what happens here, in player terms>

@@ -3,7 +3,7 @@
 ## Contents
 1. When to use it
 2. Scale, U and blockers
-3. The twelve criteria and weights
+3. The thirteen criteria and weights
 4. Anchors: what 0, 2 and 4 look like
 5. Computing the score and the gate verdict
 6. Self-review loop
@@ -39,25 +39,26 @@ No public studio level-review rubric exists. This one is a synthesis; every weig
 - **Blockers** (criteria 1, 2, 6, and 9 for photosensitivity): at 0–1 the verdict is Rework regardless of total.
 - **Count, don't eyeball:** a solvability or reachability claim with no script run or labelled hand trace makes criteria 2 and 6 **U**; with a hand trace only, they cap at 2; a 4 needs script verification.
 
-## 3. The twelve criteria and weights
+## 3. The thirteen criteria and weights
 
 | # | Criterion | Weight | Blocker | Main evidence |
 |---|---|---|---|---|
-| 1 | Intent, pillars and gameplay-first | 10 | yes | Brief, pillars, grey description, verb-per-space table |
+| 1 | Intent, pillars and gameplay-first | 8 | yes | Brief, pillars, grey description, verb-per-space table |
 | 2 | Critical path and flow | 10 | yes | Bubble diagram, `graph_check.py`, solver/reach output |
 | 3 | Guidance and wayfinding | 10 | | Decision-point table with ≥2 cues each, landmark list |
 | 4 | Pacing | 8 | | Beat chart, `beat_lint.py` |
-| 5 | Teaching and onboarding | 10 | | Teaching inventory, beat chart New concepts column |
+| 5 | Teaching and onboarding | 8 | | Teaching inventory, beat chart New concepts column |
 | 6 | Metrics fidelity | 8 | yes | Metrics table, `platformer_reach.py` margins, sections |
 | 7 | Challenge, failure and fun | 10 | | Expected deaths, replay cost, checkpoints, `fun-checks.md` |
 | 8 | Readability and affordances | 6 | | Affordance language, precious list, greyscale capture |
 | 9 | Accessibility | 10 | flashing | `accessibility.md` checklist, assist-hook table |
 | 10 | Storytelling and place | 4 | | Vignette list, placement on or framed from the path |
-| 11 | Production feasibility | 8 | | Kit coverage, perf/streaming zones, scope and cut list |
-| 12 | Testability | 6 | | Hypothesis cards, named telemetry events |
+| 11 | Production feasibility | 6 | | Kit coverage, perf/streaming zones, scope and cut list |
+| 12 | Testability | 4 | | Hypothesis cards, named telemetry events |
+| 13 | Core idea and memorability | 8 | | Idea card (`ideation.md` §7): signature moment, development ledger, failure-mode countermeasure; play-through memorability test (`playthrough-sim.md` §6) |
 | | **Total** | **100** | | |
 
-**Required criteria by gate** [convention]: G0 → 1, 11. G1 (paper) → 1–7, 9, 11, 12 (8 and 10 scored if evidence exists, otherwise deferred). G2–G4 → all twelve.
+**Required criteria by gate** [convention]: G0 → 1, 11, 13. G1 (paper) → 1–7, 9, 11–13 (8 and 10 scored if evidence exists, otherwise deferred). G2–G4 → all thirteen.
 
 ## 4. Anchors: what 0, 2 and 4 look like
 
@@ -75,6 +76,7 @@ No public studio level-review rubric exists. This one is a synthesis; every weig
 | 10 | Purely decorative | Vignettes exist but sit off-path or unlit | "What happened here" readable from ≥3 props on or framed from the critical path |
 | 11 | Unbounded bespoke content; no cut plan | Scope roughly fits; perf zones vague | Kit coverage stated; streaming and occlusion zones marked; cut list ordered by cost/value |
 | 12 | "Playtest it and see" | Hypotheses exist but lack thresholds or events | Hypothesis card per risky beat with metric, sample, threshold, fail action and named events |
+| 13 | No idea beyond the genre default; could be any level of its type; or a copy of a known level | An idea exists but is decoration, used once, or developed only by making it bigger; no signature moment | One idea that changes how the player relates to the space, grown from the game's verbs, developed through ≥4 uses that each add a variable, with a promised and delivered signature moment, a crescendo and a named countermeasure for its failure mode; nearest cliché named and avoided |
 
 1 and 3 sit between the anchors: 1 = closer to 0 than to 2 (a real problem most players will hit); 3 = closer to 4 with minor issues.
 
@@ -89,7 +91,7 @@ No public studio level-review rubric exists. This one is a synthesis; every weig
    - **Rework:** score < 60, or any blocker at 0–1.
 5. Show the arithmetic in one line so the user can check it.
 
-Example (G1 paper, coverage 90): scores 1:3, 2:4, 3:2, 4:3, 5:3, 6:3, 7:U→1, 9:2, 11:3, 12:2. Weighted = 100 × (7.5+10+5+6+7.5+6+2.5+5+6+3) ÷ 90 = 65.0 → **Pass-with-conditions** (score 60–74 and criterion 7 is U; conditions: second cue at the weak decision for criterion 3, H3 death-rate card at G2).
+Example (G1 paper, coverage 90): scores 1:3, 2:4, 3:2, 4:3, 5:3, 6:3, 7:U→1, 9:2, 11:3, 12:2, 13:3. Weighted = 100 × (6+10+5+6+6+6+2.5+5+4.5+2+6) ÷ 90 = 65.6 → **Pass-with-conditions** (score 60–74 and criterion 7 is U; conditions: second cue at the weak decision for criterion 3, H3 death-rate card at G2).
 
 ## 6. Self-review loop
 
@@ -122,7 +124,7 @@ Evidence reviewed: <brief, graph, beat chart, script output…>; missing: <…>
 
 | # | Criterion | W | Score | Evidence |
 |---|---|---|---|---|
-| 1 | Intent, pillars, gameplay-first | 10 | 3 | grey description has 3 decisions; space S4 has no verb |
+| 1 | Intent, pillars, gameplay-first | 8 | 3 | grey description has 3 decisions; space S4 has no verb |
 | … | … | … | … | … |
 
 Score: 100 × (<terms>) ÷ <coverage> = <NN> (coverage <C>/100)

@@ -20,8 +20,8 @@ and push progress (copies research notes, report and eval workspace into this fo
 ## Status checklist (update as you go)
 - [x] Deep research: 5 note files done
 - [x] Research report written
-- [ ] Baseline (1.1.0) runs: 9/11 done; original-puzzle-mechanic-set and fps-memorable-campaign-level were cut off by the usage limit (resume or re-run them)
-- [ ] Skill edits for 1.2.0 (plan below). DONE so far: references/ideation.md (new), scripts/rule_solve.py (new, needs tests + template asset)
+- [x] Baseline (1.1.0) runs: 11/11 done
+- [x] Skill edits for 1.2.0: ideation.md, playthrough-sim.md, rule_solve.py (+template, tests), grid_paths.py (+tests), graph_check :::class fix, beat_lint --preset, rubric criterion 13, brief idea card, SKILL.md workflow/task modes, cross-links, SOURCES §28, README, version 1.2.0 in all manifests. Snapshot for test runs: workspace/skill-new/
 - [ ] New-version runs (`with_skill`) for all 11 cases
 - [ ] Grade (grading.json per run), blind A/B comparison on the creative cases, aggregate benchmark, static eval viewer
 - [ ] Version bump in all 5 manifests, unit tests, README update, commit, push
