@@ -66,6 +66,19 @@ class TestBeatLint(unittest.TestCase):
         self.assertEqual(d["beat_table"][1]["replay_eff"], 40)
         self.assertEqual(c["choice-gaps"]["status"], "SKIPPED")
 
+    def test_presets(self):
+        src = ("| # | Beat | Intensity | Expected deaths | Replay cost | Checkpoint | Duration | Choice |\n"
+               "|---|---|---|---|---|---|---|---|\n"
+               "| 1 | Gate | 1 | 0 | 0 | CP1 | 60 | y |\n"
+               "| 2 | Yard | 3 | 1 | 40 | | 60 | y |\n"
+               "| 3 | Rest | 1 | 0 | 0 | | 30 | y |\n")
+        code, d, c = run("-", stdin=src)
+        self.assertEqual(c["replay-budget"]["status"], "FAIL")   # 0.5 x 40 = 20 s > 10 s
+        code, d, c = run("-", "--preset", "soulslike", stdin=src)
+        self.assertEqual(c["replay-budget"]["status"], "PASS")   # 20 s <= 30 s
+        code, d, c = run("-", "--preset", "soulslike", "--replay-budget", "15", stdin=src)
+        self.assertEqual(c["replay-budget"]["status"], "FAIL")   # explicit flag wins
+
     def test_no_table(self):
         p = subprocess.run([sys.executable, "-I", SCRIPT, "-"], input="no table here\n",
                            capture_output=True, text=True)

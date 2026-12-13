@@ -40,6 +40,11 @@ Checks (every threshold is a [convention] default; set a numeric flag to 0 to di
   flat-stretches     no run of >= --flat-run consecutive beats at the same intensity
 Checks whose columns are missing are reported as skipped.
 
+--preset soulslike|casual|precision sets genre defaults (explicit flags still win). For
+permadeath or turn-based games (tactics, roguelike runs) there is no retry cost: use an
+"Expected casualties" or similar column instead of "Expected deaths" so the replay and
+checkpoint checks are skipped, and say so.
+
 Exit codes: 0 no failures (warnings allowed); 1 a check failed; 2 usage/parse error
 (no table with an Intensity column).
 """
@@ -53,6 +58,18 @@ NOT_MODELLED = ("Not modelled: actual play time and player skill spread, difficu
                 "beat beyond the stated deaths, what makes a choice meaningful, audio/visual "
                 "intensity, whether concepts were really taught; numbers come from the table "
                 "as written.")
+
+PRESETS = {
+    "default": ({}, "the defaults above"),
+    "soulslike": ({"replay_budget": 30, "checkpoint_deaths": 3, "checkpoint_window": 3},
+                  "replay budget 30 s, checkpoints for beats expecting >= 3 deaths within 3 rows "
+                  "(sparse checkpoints and run-backs are part of the genre's design)"),
+    "casual": ({"replay_budget": 5, "checkpoint_deaths": 1, "max_no_choice": 90},
+               "replay budget 5 s, checkpoint before any beat expecting a death, 90 s choice gaps"),
+    "precision": ({"replay_budget": 15, "checkpoint_deaths": 3, "concepts_warn": 2},
+                  "replay budget 15 s, checkpoint for >= 3 expected deaths (Celeste-style "
+                  "screens with instant respawn; set replay cost per screen)"),
+}
 
 EMPTY = {"", "-", "–", "—", "none", "n/a", "na", "——", "--"}
 NO = EMPTY | {"n", "no", "false", "0", "x"}
@@ -381,7 +398,12 @@ def main(argv=None):
     ap.add_argument("--checkpoint-window", type=int, default=1,
                     help="rows before the beat that may hold its checkpoint (default 1)")
     ap.add_argument("--flat-run", type=int, default=3, help="flag runs of this many equal intensities (default 3)")
+    ap.add_argument("--preset", choices=sorted(PRESETS), default="default",
+                    help="genre defaults applied before any explicit flag: " +
+                    "; ".join("%s = %s" % (k, v[1]) for k, v in sorted(PRESETS.items())))
     try:
+        pre, _ = ap.parse_known_args(argv)
+        ap.set_defaults(**PRESETS[pre.preset][0])
         args = ap.parse_args(argv)
     except SystemExit as e:
         return 0 if e.code == 0 else 2

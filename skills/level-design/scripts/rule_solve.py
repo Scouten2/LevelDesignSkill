@@ -37,7 +37,9 @@ Reports per level (breadth-first search over the whole reachable state space):
   optimal_count     number of distinct shortest move sequences (capped at 10,000); 1 = unique
   states            reachable states; win_states
   dead_fraction     share of reachable states from which the goal can no longer be reached
-                    (irreversible mistakes; 0 = the level can't be lost)
+                    (irreversible mistakes; 0 = the level can't be lost). States pruned by
+                    is_dead are not stored, so with is_dead this is a lower bound; their
+                    count is reported as pruned_by_is_dead
   first_moves       each legal first move: 'dead' (unwinnable afterwards) or the remaining
                     optimal length; shows tempting wrong openings
   trap_exposure     steps along the shortest solution where at least one legal move leads to
@@ -172,11 +174,13 @@ def explore(rules, s0, max_states, max_seconds):
     parent = [(-1, None)]
     succ = []           # list of [(move, child_idx)]
     wins = []
+    winset = set()
     pruned = 0
     q = deque([0])
     capped = False
     if call(rules, "is_win", s0):
         wins.append(0)
+        winset.add(0)
     while q:
         if len(states) > max_states or (time.time() - t0) > max_seconds:
             capped = True
@@ -185,7 +189,7 @@ def explore(rules, s0, max_states, max_seconds):
         s = states[i]
         while len(succ) <= i:
             succ.append([])
-        if i in wins_set_cache(wins):
+        if i in winset:
             succ[i] = []
             continue
         out = []
@@ -209,6 +213,7 @@ def explore(rules, s0, max_states, max_seconds):
                 parent.append((i, m))
                 if call(rules, "is_win", n):
                     wins.append(j)
+                    winset.add(j)
                 q.append(j)
             out.append((m, j))
         succ[i] = out
@@ -216,17 +221,6 @@ def explore(rules, s0, max_states, max_seconds):
         succ.append(None)  # unexpanded (cap)
     return {"states": states, "depth": depth, "parent": parent, "succ": succ, "wins": wins,
             "capped": capped, "pruned": pruned, "seconds": round(time.time() - t0, 2)}
-
-
-_wcache = {"key": None, "set": set()}
-
-
-def wins_set_cache(wins):
-    # wins only grows; cache by length
-    if _wcache["key"] != (id(wins), len(wins)):
-        _wcache["set"] = set(wins)
-        _wcache["key"] = (id(wins), len(wins))
-    return _wcache["set"]
 
 
 def dist_to_win(g):
@@ -296,8 +290,9 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
     r = {"level": path, "states": len(g["states"]), "win_states": len(g["wins"]),
          "capped": g["capped"], "seconds": g["seconds"], "pruned_by_is_dead": g["pruned"],
          "fails": [], "warns": []}
-    expanded = [o for o in g["succ"] if o is not None]
-    r["branching"] = round(sum(len([1 for _, j in o if j != -2]) for o in expanded) / max(1, len(expanded)), 2)
+    wset = set(g["wins"])
+    expanded = [o for k, o in enumerate(g["succ"]) if o is not None and k not in wset]
+    r["branching"] = round(sum(len(o) for o in expanded) / max(1, len(expanded)), 2)
     if g["wins"]:
         dist = dist_to_win(g)
         r["status"] = "solvable"
