@@ -71,3 +71,24 @@ and push progress (copies research notes, report and eval workspace into this fo
 - Grading: one grader agent per case grades old_skill and with_skill -> `<run>/grading.json` (prompt template: dev/v1.2.0/blind/grader_prompt.txt).
 - Blind A/B: dev/v1.2.0/blind/blind.py <cases> builds /tmp/.../blind/<case>/{A,B} and a prompt; mapping saved in workspace/iteration-1/<case>/blind_mapping.json; result in <case>/comparison.json.
 - Then: aggregate (skill-creator scripts.aggregate_benchmark), analyst notes, static viewer (eval-viewer/generate_review.py --static).
+
+## Job table (update when a job finishes; a fresh session re-runs anything not DONE)
+Run prompt template: see any `Agent` prompt in this file's history, or: "Read <workspace>/skill-new/SKILL.md (or skill-snapshot/ for old_skill) and follow it; working dir <workspace>/iteration-1/<case>/<config>/outputs/; task = the prompt in <case>/eval_metadata.json; write the final reply to response.md".
+Grading: prompt = dev/v1.2.0/blind/grader_prompt.txt with CASE and ASSERTIONS filled from eval_metadata.json.
+Blind A/B: `python3 dev/v1.2.0/blind/blind.py <case>` then give a fresh agent the generated prompt file.
+
+| Case | old_skill run | with_skill run | grading | blind A/B |
+|---|---|---|---|---|
+| level-design-facts-check | DONE | DONE | DONE (5/5 vs 5/5) | todo |
+| critique-seeded-defects | DONE | DONE | todo | todo |
+| boring-level-make-it-fun | DONE | DONE | todo | todo |
+| platformer-walljump-world2 | DONE | DONE | todo | todo |
+| soulslike-lift-jump-detour | DONE | DONE | todo | todo |
+| tactics-flooded-subway-map | DONE | DONE | todo | todo |
+| soulslike-vertical-castle-district | DONE | resumed (interrupted once) | todo | todo |
+| fps-memorable-campaign-level | DONE | resumed (interrupted once) | todo | todo |
+| sokoban-ice-teaching-levels | DONE | resumed (interrupted once) | todo | todo |
+| movement-map-difficulty-tiers | DONE | resumed (interrupted once) | todo | todo |
+| original-puzzle-mechanic-set | DONE | resumed (interrupted once) | todo | todo |
+
+A run is DONE when `<case>/<config>/outputs/response.md` exists. Timings of interrupted runs only cover the resumed part.

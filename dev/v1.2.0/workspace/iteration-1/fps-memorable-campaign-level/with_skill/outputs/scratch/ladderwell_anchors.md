@@ -14,7 +14,6 @@
 |---|---|---|---|---|---|
 | jump1g | 5 | 2.4 | | | |
 | jumphalf | 10 | 4.8 | | | |
-| grapple | | | 25 | | |
 
 ## Nodes
 | Node | Role | Landing | X | Y | Z | Visible from | Note |

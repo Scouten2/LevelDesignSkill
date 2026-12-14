@@ -137,7 +137,7 @@ Plan (1 col = 48u, 1 row = 96u)          Section (route order; 1 row = 64u)
 
 S     G1 G2 G3    CP1
 ```
-(Some empty rows are removed from the plan above; the coordinates in the table are exact.) The route goes up the keyboard on the east side, through the pipe rank, up the case at the north end, and back south down the tower pipes to the great pipe. That pipe stands beside the console, so you can see it from the start.
+(Some empty rows are removed from the plan above; the coordinates in the table are exact.) The route goes up the keyboard on the east side, through the pipe rank, up the case at the north end, and back south down the tower pipes to the great pipe. That pipe stands west of the keyboard and can be seen from the start pad.
 
 ## Hard: `kz_twin_cranes` (tier 5, Hard)
 
