@@ -72,23 +72,10 @@ and push progress (copies research notes, report and eval workspace into this fo
 - Blind A/B: dev/v1.2.0/blind/blind.py <cases> builds /tmp/.../blind/<case>/{A,B} and a prompt; mapping saved in workspace/iteration-1/<case>/blind_mapping.json; result in <case>/comparison.json.
 - Then: aggregate (skill-creator scripts.aggregate_benchmark), analyst notes, static viewer (eval-viewer/generate_review.py --static).
 
-## Job table (update when a job finishes; a fresh session re-runs anything not DONE)
-Run prompt template: see any `Agent` prompt in this file's history, or: "Read <workspace>/skill-new/SKILL.md (or skill-snapshot/ for old_skill) and follow it; working dir <workspace>/iteration-1/<case>/<config>/outputs/; task = the prompt in <case>/eval_metadata.json; write the final reply to response.md".
-Grading: prompt = dev/v1.2.0/blind/grader_prompt.txt with CASE and ASSERTIONS filled from eval_metadata.json.
-Blind A/B: `python3 dev/v1.2.0/blind/blind.py <case>` then give a fresh agent the generated prompt file.
+## Job table (rebuild it with the status command below; a fresh session re-runs anything missing)
+Status command: `cd level-design-workspace/iteration-1 && for c in */; do c=${c%/}; echo $c $(ls $c/*/outputs/response.md $c/*/grading.json $c/comparison.json 2>/dev/null | wc -l); done` (11 = run old+new, graded both, compared... count: 2 responses + 2 gradings + 1 comparison = 5 per case)
+Grading prompt: dev/v1.2.0/blind/grader_prompt.txt (fill CASE / ASSERTIONS from eval_metadata.json). Blind A/B: `python3 dev/v1.2.0/blind/blind.py <case>`, then a fresh agent with the generated prompt file.
 
-| Case | old_skill run | with_skill run | grading | blind A/B |
-|---|---|---|---|---|
-| level-design-facts-check | DONE | DONE | DONE (5/5 vs 5/5) | todo |
-| critique-seeded-defects | DONE | DONE | todo | todo |
-| boring-level-make-it-fun | DONE | DONE | todo | todo |
-| platformer-walljump-world2 | DONE | DONE | todo | todo |
-| soulslike-lift-jump-detour | DONE | DONE | todo | todo |
-| tactics-flooded-subway-map | DONE | DONE | todo | todo |
-| soulslike-vertical-castle-district | DONE | resumed (interrupted once) | todo | todo |
-| fps-memorable-campaign-level | DONE | resumed (interrupted once) | todo | todo |
-| sokoban-ice-teaching-levels | DONE | resumed (interrupted once) | todo | todo |
-| movement-map-difficulty-tiers | DONE | resumed (interrupted once) | todo | todo |
-| original-puzzle-mechanic-set | DONE | resumed (interrupted once) | todo | todo |
+Blind A/B results so far (winner): boring=NEW, sokoban=NEW, lift=NEW, tactics=NEW, KZ=NEW; critique=OLD (safety-first order, go/no-go; fixed in skill since), facts=OLD (near tie), walljump=OLD (new run hand-claimed an alternative wall-jump model that fails; rule added since). Pending: castle, FPS, original-puzzle.
 
-A run is DONE when `<case>/<config>/outputs/response.md` exists. Timings of interrupted runs only cover the resumed part.
+Fixes made after the runs (not in the tested snapshot, need a re-run to measure): critique verdict + safety-first order; ambiguous rules -> script every reading; jump_links skip-scan distance fix; puzzle_repair.py.
