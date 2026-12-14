@@ -2,3 +2,5 @@ level-design-workspace/
 __pycache__/
 *.pyc
 dist/
+research_notes/
+reports/

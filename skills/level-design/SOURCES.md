@@ -2,6 +2,8 @@
 
 Every source the level-design skill cites, grouped by topic. One line per source: **status · date checked** — name — URL — the rule it supports → files that use it. Reference files cite briefly (author, work, year); URLs live only here.
 
+Entries in §28 were checked in 2026-12; all others in 2026-10.
+
 **Status legend.** **Verified** = the page, paper or file was read in full (or the relevant section). **Partially verified** = known only from a search extract, abstract, table of contents, a secondary report of someone else's statement, or a genre case-study source seen only as a search summary. **Unverified** = could not be reached, or the quoted text was not found; do not quote it as fact. **Contested** = sources disagree. All entries were checked in 2026-10. Rules with no source behind their numbers are tagged **[convention]** in the reference files and do not appear here.
 
 **How to use.** Before quoting a source, check its status. Only Verified sources may be quoted word for word; Partially verified ones are paraphrased with "reportedly" or "according to"; Unverified ones are not cited as fact. Research-strength wording rules for fun claims are in `references/fun-checks.md`.
@@ -34,6 +36,7 @@ Every source the level-design skill cites, grouped by topic. One line per source
 25. Genre: casual and mobile
 26. 3D traversal, jump puzzles and movement maps
 27. Open items (re-check list)
+28. Ideation, signature moments and simulated play (added in 1.2.0)
 
 ## 1. Core canon and reference books
 
@@ -464,3 +467,29 @@ Most entries here were first found via search; verified items were re-read in `v
 - DOOM "locked in a room with YOU" (possibly in the GDC 2018 talk video, unchecked).
 - Genre case-study sources marked "search summary" were seen only as search summaries and were not re-read.
 - Jedi: Survivor GDC 2024 traversal talk; Titanfall 2 action-blocks talk; primary Respawn sources on climbable-surface language; Guild Wars 2 wiki jumping-puzzle list (down when checked).
+
+## 28. Ideation, signature moments and simulated play (added in 1.2.0)
+
+Already listed above and also used by `ideation.md` / `playthrough-sim.md`: Titanfall 2 action blocks and Effect and Cause (VICE, Game Developer), Clockwork Mansion deep dive, Traynor GDC 2024 slides, Teikari on Baba Is You, Blow at IndieCade, Roohi et al. 2021, Todd et al. 2023, ScriptDoctor 2025, ChatGPT4PCG 2.
+
+- **Verified · 2026-12** — Nintendo, Ask the Developer Vol. 11: Super Mario Bros. Wonder, Parts 1–3 (2023) — <https://www.nintendo.com/sg/interview/aqmx/index.html> — "over 2,000!" idea notes; prototypes on the spot; Tezuka's "no different from previous games" veto → the course transforms; "take everything to the extreme"; trusted core rules (Sato); Kondo's musical courses; Elephant Mario derived from goals; badges "the top picks from more than 50 prototypes" (also /02.html, /03.html) → `ideation.md`
+- **Verified · 2026-12** — Game Developer, Hazelden on A Monster's Expedition puzzle design — <https://www.gamedeveloper.com/game-platforms/the-relaxing-open-world-puzzle-design-of-i-a-monster-s-expedition-i-> — "choosing a single interaction… that I want you to have to do"; "a game of whack a mole" against bypasses; designed misdirection (the log); bypasses recycled into new puzzles → `ideation.md`
+- **Partially verified · 2026-12** — Knoblich et al. 1999 (JEP:LMC) and Knoblich, Ohlsson & Raney 2001 (Memory & Cognition), insight problem solving — <https://www.kognition.uni-koeln.de/literature/Knoblich_etal_1999.pdf> — Insight via constraint relaxation and chunk decomposition after an impasse; narrow constraints relax more easily (some wording from search extracts; mechanism well established) (also https://link.springer.com/content/pdf/10.3758/BF03195762.pdf) → `ideation.md`
+- **Partially verified · 2026-12** — Jansson & Smith 1991, design fixation (via review) — <https://www.academia.edu/104142029/Fixation_or_Inspiration_Creative_Problem_Solving_in_Design> — Designers shown an example reproduce its features, flaws included → `ideation.md`
+- **Verified · 2026-12** — Dow et al. 2010, Parallel prototyping (ACM TOCHI) — <https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf> — n = 33: parallel prototyping beat serial on quality and divergence; counterpoint Murphy et al. 2022 (engineering prototyping, inconclusive): https://edrl.engr.wisc.edu/wp-content/uploads/sites/142/2022/02/Murphy2022_Article_ComparingParallelAndIterativeP.pdf → `ideation.md`
+- **Verified · 2026-12** — EXOK, Celeste Chapter 9 (Farewell) design — <https://exok.com/posts/2019-11-25-chapter-9-design/> — Planned as "30-50 new screens"; grew because "it just wouldn't feel whole"; ends on the longest checkpoint-free sequence → `ideation.md`
+- **Verified · 2026-12** — Dave Johnston, Making Dust2 — <https://www.johnsto.co.uk/design/making-dust2> — Paper figure-of-eight; "tight choke-points"; first build "lacked any character" until spaces were reworked → `ideation.md`
+- **Verified · 2026-12** — Half-Life 2 developer commentary (transcript) — <https://combineoverwiki.net/wiki/Developer_commentary/Half-Life_2> — Strider glimpse "is a promise"; players missed that gates had opened; "you can still just walk right up the front"; testers misread the airboat's changed state; simple mechanics pulled from complex ones → `ideation.md`, `playthrough-sim.md`
+- **Partially verified · 2026-12** — Wikipedia: Sapienza (Hitman), citing RPS and PCGamesN — <https://en.wikipedia.org/wiki/Sapienza_(Hitman)> — "Swiss cheese design"; snail-house walls; daytime contrast with Paris; opportunities → `ideation.md`
+- **Partially verified · 2026-12** — Destructoid, It Takes Two (Fares) — <https://www.destructoid.com/every-scene-is-unique-in-the-co-op-adventure-it-takes-two/> — "Most of the levels in this game will have May and Cody using a new mechanic" → `ideation.md`
+- **Partially verified · 2026-12** — GameSpot, Super Mario Bros. Wonder devs on breaking the rules — <https://www.GameSpot.com/articles/super-mario-bros-wonder-devs-on-breaking-the-rules-of-mario-to-inspire-new-ideas/1100-6517696/> — Courses work with and without the Wonder effect (search summary) → `ideation.md`
+- **Verified · 2026-12** — Desurvire, Caplan & Toth 2004, HEP heuristics (CHI) — <https://hci.rwth-aachen.de/materials/conferences/CHI2004/2p1509.pdf> — 43 heuristics; expert review found more issues but pacing/replay problems "would only be found from observing the actual players playing"; n = 4 users, one evaluator; GP13 first action "painfully obvious" → `playthrough-sim.md`
+- **Verified · 2026-12** — Game Developer, Faliszek: playtesters aren't idiots (2008) — <https://www.gamedeveloper.com/game-platforms/valve-s-faliszek-playtesters-aren-t-idiots-it-s-you> — "Nobody saw the ladder. The entire playtest broke." → `playthrough-sim.md`
+- **Partially verified · 2026-12** — Game Developer, Sid Meier on interesting decisions (GDC 2012) — <https://gamedeveloper.com/design/gdc-2012-sid-meier-on-how-to-see-games-as-sets-of-interesting-decisions> — A decision is interesting when it has a trade-off and depends on the situation → `playthrough-sim.md`
+- **Verified · 2026-12** — Xiao & Yang 2024, LLM agents as difficulty testers — <https://arxiv.org/html/2410.02829v1> — r = .624 (Wordle), .871 / .710 (Slay the Spire bosses); near-optimal solver r = .075; use for relative difficulty → `playthrough-sim.md`
+- **Partially verified · 2026-12** — Holmgård et al., procedural personas (MiniDungeons) — <https://arxiv.org/pdf/1802.06881> — Persona agents differing only in utility weights as automated critics → `playthrough-sim.md`
+- **Verified · 2026-12** — Wenger & Kenett 2025, LLM creativity homogeneity — <https://arxiv.org/html/2501.19361v1> — Population variability 0.459 (LLMs) vs 0.738 (humans); "very creative" prompt 0.576 → `ideation.md`
+- **Verified · 2026-12** — MORTAR 2026, quality-diversity mechanic generation — <https://arxiv.org/html/2601.00105v1> — MAP-Elites archive with LLM mutation; skill-ordering fitness; QD 31.18 vs 17.64 (LLM selection) vs 9.86 (random) → `ideation.md`
+- **Partially verified · 2026-12** — Verbalized sampling (arXiv 2510.01171, 2025) — <https://arxiv.org/html/2510.01171v1> — Asking for several answers with probabilities raised diversity 1.6–2.1× (abstract-level) → `ideation.md`
+- **Partially verified · 2026-12** — Meincke et al. 2024, ideas from LLM brainstorming — <https://arxiv.org/abs/2402.01727> — Chain-of-thought brainstorming gave the most diverse ideas (abstract-level) → `ideation.md`
+- **Verified · 2026-12** — 3D GameDev Arena (arXiv 2611.24073, preprint, 2026) — <https://arxiv.org/html/2611.24073v1> — Agent playtesting ranked systems opposite to human players; 59.4 vs 59.8 functional, 69.24 vs 25.86 human preference; live build checks beat unit-test-heavy debugging → `playthrough-sim.md`

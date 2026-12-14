@@ -1,5 +1,7 @@
 # Worked example: the lift-shaft detour
 
+> **Format example, not an idea to reuse.** This file shows how to write and check a jump-sequence spec. Don't copy its setting, its alcove-and-drop structure or its numbers into a design; generate your own idea first (`references/ideation.md` §3, §12). If your draft ends up resembling this example, change its core idea.
+
 An optional, Elden Ring-style detour in a third-person action game. The lift carries the player from the courtyard (LB) to the ramparts on the main path. Riding it, the player can see a lit alcove part-way up the shaft. If they step off the lift at the right moment, a short chain of jumps leads to the alcove, and a drop from it loops back to the courtyard. This file is valid input for `scripts/jump_links.py`; run `python3 -I scripts/jump_links.py assets/example-jump-sequence.md`.
 
 **Kit (assumed: measure it in a gym before you build)**

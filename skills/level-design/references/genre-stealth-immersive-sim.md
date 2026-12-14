@@ -60,6 +60,8 @@ Core refs: affordances and the guidance rule in `principles.md`; loops and gatin
 - **Sound surfaces.** [convention] Thief-style material noise (metal and tile loud, carpet and grass quiet) turns floors into routing information. A quiet route must look quiet.
 - **Audio as feedback.** AI barks reveal state and position; let players hear guards before seeing them at blind corners. [convention]
 
+- **Check sightlines on grid blockouts.** Mark guard posts and observation points as glyphs and run `scripts/grid_paths.py map.txt --points "GO" --los-block "#" --sight 12`: which observation points see which guards, how many cells each guard covers, and route costs around them. Vision cones, light and sound are not modelled; say so.
+
 ## 6. Vertical route layers (roofs, vents, sewers)
 
 Height is the stealth genre's second map. See `verticality.md` for the eight functions; here the key ones are survey, hidden routes and position.

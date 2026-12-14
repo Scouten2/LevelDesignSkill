@@ -24,13 +24,14 @@ A layout is a hypothesis; only blockout plus playtest confirms it (TLDB). Each s
 
 | Stage | Artefact | What it must prove | Gate |
 |---|---|---|---|
-| 0 Concepts | 3 one-line concepts, one chosen with a reason | The idea is not the first cliché that came to mind | G0 |
+| 0 Idea | Seed list, 3 concepts developed in parallel, idea card (`ideation.md`) | One idea that changes how the player relates to the space; not the first cliché; a signature moment | G0 |
 | 1 Brief | One-page brief (`assets/level-brief-template.md`) | Purpose, verbs, pillars, teaching inventory, risks, kill criteria | G0 |
 | 2 Bubble diagram | Mermaid graph, floor index per node | Topology, critical path, loops, gates; `graph_check.py` passes | G1 |
 | 3 Beat chart | Extended table (§5) | Rhythm, teaching order, retry budget; `beat_lint.py` passes | G1 |
 | 4 Top-down + section | Plan at stated scale; side view for ≥2 floor planes | Sizes in player metrics; sightlines; reveals | G1 |
 | 5 Blockout spec | Grey geometry or grids, verb-per-space table | Fun in grey (§6); metrics fit | G2 |
 | 5b Machine checks | Script output, verbatim | Lint, solve/reach, metrics (`grid-conventions.md` §5) | G1/G2 |
+| 5c Play-through | Persona walk, visibility audit, decision census, memorability (`playthrough-sim.md`) | Players can find, read and attempt everything; the idea lands | G1/G2 |
 | 6 Playtest → iterate | Hypothesis cards with results, change log | Hypotheses confirmed or the space changed | G2/G3 |
 | 7 Art pass | Final assets and lighting, precious list honoured | Art carries play; nothing proven was lost | G4 |
 
@@ -40,6 +41,8 @@ Studio variants worth copying:
 - **Bethesda (Burgess):** passes across all levels, see §11.
 
 ## 2. Stage 0: three divergent concepts, cliché check, no famous levels
+
+The full procedure (seed lenses, veto tests, idea card, development ledger, signature-moment patterns) is in `ideation.md`; this section keeps the short version and the cliché list it uses.
 
 LLM ideation fixates on its first output, and prompts in level-generation contests kept reproducing one structure until diversity was scored (fixation study 2026; ChatGPT4PCG 2). Before any brief:
 1. Write **three concepts**, one sentence each, that differ in at least two of: **key insight** (the mechanic interaction or truth the level is about), **topology** (linear, loop, hub, vertical stack, open), **pacing shape** (slow build, two peaks, constant pressure, quiet-then-burst). Draft each from a different perspective, e.g. explorer, speedrunner, nervous first-timer [convention].

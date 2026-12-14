@@ -29,6 +29,7 @@ Mermaid flowchart subset (one statement per line; chains like A --> B --> C allo
   A -- text --> B               text-on-link form is accepted (text is parsed like a label)
   %% start: A   %% goal: Z      set start/goal (else {start}/{goal} tags, else nodes named
                                 start/goal, else start = first node)
+  A[Bonfire]:::cp               a ':::class' style suffix after a node is accepted and ignored
   Ignored: flowchart/graph header, classDef, class, style, linkStyle, click, direction,
   subgraph/end, other %% comments, trailing ';'. '&' fan-out is not supported.
 
@@ -217,9 +218,18 @@ def read_node(line, i, g):
                 raise InputError("unterminated node shape in: %s" % line)
             label, items, tags = parse_label_text(raw)
             g.add_node(nid, label, items, tags)
-            return nid, k + len(close)
+            return nid, skip_class(line, k + len(close))
     g.add_node(nid)
-    return nid, i
+    return nid, skip_class(line, i)
+
+
+def skip_class(line, i):
+    """Skip a Mermaid style suffix such as ':::checkpoint' after a node."""
+    if line.startswith(":::", i):
+        m = ID_RE.match(line, i + 3)
+        if m:
+            return m.end()
+    return i
 
 
 def read_link(line, i):

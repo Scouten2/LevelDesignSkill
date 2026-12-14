@@ -86,7 +86,7 @@ Design structure as a graph first, geometry second (Dormans, mission and space, 
 Every system in the LLM level-generation literature that works pairs the model with external checks; multi-round feedback lifted Word2World from 60% to 90% playable worlds, while ScriptDoctor's ten rounds still left most games trivially short. Run this loop on every grid or graph you deliver:
 
 1. **Lint** — `python3 -I scripts/grid_lint.py level.txt --legend puzzle --expect @=1 --closed`. On failure, do one format-repair pass using the exact errors ("row 7 has 19 chars, expected 20").
-2. **Solve / reach / graph** — `grid_puzzle_solve.py` (puzzles), `platformer_reach.py --kit kit.json` (platformers), `graph_check.py` (dungeons, hubs, open-world gating).
+2. **Solve / reach / graph** — `grid_puzzle_solve.py` (Sokoban-family puzzles), `rule_solve.py rules.py` (puzzles with custom rules; never hand-write a one-off solver), `platformer_reach.py --kit kit.json` (platformers), `graph_check.py` (dungeons, hubs, open-world gating).
 3. **Metrics** — solver `--metrics`, `level_metrics.py`, `beat_lint.py` on the beat chart.
 4. **Repair** — change the design to fix what failed, feeding back *numbers*, not adjectives ("gap at (31,12) uses 96% of max jump", "solvable without the key").
 5. **Cap at 3 automated rounds** [convention]; then stop and report what still fails rather than looping.

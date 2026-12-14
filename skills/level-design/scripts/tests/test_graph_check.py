@@ -84,6 +84,15 @@ class TestGraphCheck(unittest.TestCase):
         self.assertEqual(d["vistas"][0]["from"], "A")
         self.assertEqual(d["unobtainable_items"][0]["reason"], "not placed in any node")
 
+    def test_mermaid_class_suffix(self):
+        src = ("flowchart TD\n%% start: A\n%% goal: C\n"
+               'A["Bonfire F0"]:::cp --> B[Hall]\nB -->|req:key| C[Boss]:::boss\n'
+               'B --> K["Vault {item:key}"]:::loot\nclassDef cp fill:#f90\n')
+        code, d = run("-", stdin=src)
+        self.assertEqual(code, 0, d)
+        self.assertEqual(d["nodes"], 4)
+        self.assertFalse([w for w in d["warnings"] if "unparsed" in w])
+
     def test_parse_errors(self):
         p = subprocess.run([sys.executable, "-I", SCRIPT, "-", "--format", "json"],
                            capture_output=True, text=True, input="{bad")
