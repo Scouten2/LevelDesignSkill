@@ -71,6 +71,7 @@ Green, Khalifa, Barros, Nealen and Togelius (FDG 2018) define a level that teach
 - `--teaches double_jump|wall_jump|dash` removes the move; `--teaches jump_height=X` or `jump_distance=X` reduces it. PASS = goal reachable with the full kit and not reachable with the reduced one.
 - Pick X just below the requirement you intend to teach: if the level teaches "jump 3 tiles high", test `jump_height=2.9`. In the checker a step h tiles tall needs `jump_height` ≥ h (an exact match lands), and take-off and landing snap to whole tiles.
 - A FAIL means a bypass: a stepping stone, a wall-jump cheese, an enemy bounce or an alternate route. Find it from the reduced run's frontier and reachable set.
+- **Ambiguous kit, several runs.** If the user hasn't said how a move works (single-wall vs two-wall wall jump, air control, coyote time), write one kit file per plausible reading and run `platformer_reach.py` (and `--teaches`) on each. Report the level as working only under the readings that pass, and never extend a pass to another reading by hand.
 - Run it per Learn beat, not only per level, by cutting the beat into its own chunk.
 
 ## 5. Retry budget with `beat_lint.py`

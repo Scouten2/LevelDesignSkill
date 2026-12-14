@@ -1,0 +1,54 @@
+{
+  "winner": "B",
+  "reasoning": "Both answers are buildable and their coordinate tables check out: I recomputed every edge-to-edge gap from the listed block centres and sizes, and all of them match the stated gaps with no jump beyond the kit. Both move several difficulty dials (chaining, landing size, techniques, timing, checkpoint spacing), state teleport-to-checkpoint rules, and give a gap-ladder calibration step without claiming the tiers are exact. B wins on design quality. Each course has its own memorable concept (water tower, pipe organ, twin cranes that you descend between to gain reach) with a signature moment, a consistent readable rule (plain rises stop at +44 and every crouch rise is exactly +60, marked by a brass collar), deliberate optional expert lines that came out of skip findings, and a strong demonstration that Hard is not just wider gaps (Medium and Hard share the same 79% max jump). A is three copies of one generic three-room layout, done on purpose to isolate the dials. It is clean and systematic but forgettable. A also has a correctness slip: its Medium teaching crouch-jump and finale use +62 rises against a 65u crouch apex (95% of the height, 3u of clearance), yet it calls the first one 'easy' and says a crouch-jump 'clears it easily'. Its 'use' column (22%, 27%) hides that tightness. B's +60 crouch rises (92%) are also understated in its tables, but they are less extreme and consistent across all courses. B's ASCII plans are a bit messier, which costs it little.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 4, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 5, "formatting": 5, "usability": 5},
+      "content_score": 4.3,
+      "structure_score": 5.0,
+      "overall_score": 7.8
+    },
+    "B": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 4, "formatting": 4, "usability": 5},
+      "content_score": 4.7,
+      "structure_score": 4.3,
+      "overall_score": 8.6
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 7.8,
+      "strengths": ["Coordinates and gaps all consistent (verified)", "Clear multi-dial comparison table", "Room walls justified by skip findings", "Calibration gap-ladder and playtest targets", "Clean, uniform layout makes the tiers easy to compare"],
+      "weaknesses": ["Generic, identical three-room shape for all three courses; little to remember", "Medium teaching crouch-jump is +62 of a 65u apex but is called easy; the 'use' column ignores crouch height tightness", "Crumbling blocks in Medium add timing before it is really needed at T3"]
+    },
+    "B": {
+      "score": 8.6,
+      "strengths": ["Distinct, themed concept and signature moment per course (water tower, organ, twin cranes)", "Coordinates and gaps all consistent (verified), including downward leaps computed with the parabola", "Clear readability rule: no rises between +45 and +59, and the brass collar marks every crouch-jump", "Same max jump in Medium and Hard proves the difficulty comes from other dials", "Skips turned into deliberate optional speedrun lines; required netting on tower A is called out"],
+      "weaknesses": ["ASCII plan views are cramped and partly compressed", "Crouch-jump height tightness (+60/65) is not shown in the % column", "Long, with some process detail in the Checks section"]
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 5, "total": 5, "pass_rate": 1.0,
+      "details": [
+        {"text": "Each course lists its jumps with numeric distances (and height changes) in units, and no jump exceeds what the stated kit can make.", "passed": true},
+        {"text": "Difficulty rises from easy to hard on more than one dial, not only by widening gaps.", "passed": true},
+        {"text": "The easy course keeps its jumps well inside the kit and needs no technique beyond running jumps.", "passed": true},
+        {"text": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.", "passed": true},
+        {"text": "The response says how to calibrate or verify the tiers and does not claim the tiers are exact.", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 5, "total": 5, "pass_rate": 1.0,
+      "details": [
+        {"text": "Each course lists its jumps with numeric distances (and height changes) in units, and no jump exceeds what the stated kit can make.", "passed": true},
+        {"text": "Difficulty rises from easy to hard on more than one dial, not only by widening gaps.", "passed": true},
+        {"text": "The easy course keeps its jumps well inside the kit and needs no technique beyond running jumps.", "passed": true},
+        {"text": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.", "passed": true},
+        {"text": "The response says how to calibrate or verify the tiers and does not claim the tiers are exact.", "passed": true}
+      ]
+    }
+  }
+}
