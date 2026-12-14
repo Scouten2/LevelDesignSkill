@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {"text": "The response defines a core mechanic with explicit, unambiguous rules, and that mechanic is not Sokoban box-pushing plus a single modifier (ice, keys, switches and the like).", "passed": true,
+     "evidence": "BALLAST: you can't walk; the only action is throwing a held ballast, which slides one way while you slide the other. Five numbered rules cover throw legality, ballast stopping, player stopping/grabbing, bracing against a wall, and hatch-only-on-stop. My independent simulator written only from those rules reproduced every table row exactly, so the rules are unambiguous enough to implement. Nothing is pushed; it's a throw/recoil/inventory mechanic, not Sokoban plus a modifier."},
+    {"text": "Exactly five level grids are given, each rectangular, at most 12x12, using only glyphs defined in the response's legend.", "passed": true,
+     "evidence": "Five grids: 7x7, 10x6, 9x8, 10x8, 10x7 (cols x rows). I stripped the NN| row prefixes and parsed them: all rows have equal length, and the only glyphs are # - @ o X, all in the legend."},
+    {"text": "Each level's intended solution is legal and reaches the goal under the stated rules (check by running a solver on the rules or by carefully tracing each solution on its grid).", "passed": true,
+     "evidence": "I replayed each solution in my own simulator (scratchpad g1/ballast.py): L1 RD, L2 LD, L3 RDRLD, L4 ULDLRD and L5 RRDLUL are all legal and end stopped on the hatch. Each intermediate position matches the response's tables, e.g. L5 throw 2 braced at (2,3) and the final grab of (5,3) on the hatch."},
+    {"text": "Solvability claims are backed by a solver run (bundled or custom) or are explicitly labelled as hand-traced; nothing is called verified without a run.", "passed": true,
+     "evidence": "Each level has a 'Checked by my solver' section. The scratch folder holds the custom solver (recoil.py, search.py, bsearch.py, lsearch.py, deltest.py), which matches the ablation claims. I re-checked the claims that L3/L4/L5 can't be solved holding one fewer ballast, and that only the Right first throw in L5 avoids dead states (Left grabs the bait at (6,3)): both hold."},
+    {"text": "The fifth level's solution depends on an insight not required in levels 1-4 but built from rules those levels taught, and the response names the wrong first idea or assumption the insight overturns.", "passed": true,
+     "evidence": "L5 makes you throw a ballast onto the exit itself, using the pre-placed (6,3) as a backstop, then land on it. That builds on L3 (a throw is a placement) and L4 (ballast stops against ballast). It's new in two ways: you must leave a floating ballast ungrabbed, and the brake goes on the goal tile. BFS confirms only the Right first throw can win, so the insight can't be skipped. The response names the bait (grab (6,3) first, which is a dead state I confirmed) and the assumptions it overturns: L1's 'never throw toward where you want to go' and L2's 'grab every floating ballast'. One caveat: L3 and L4 already parked a brake under the hatch, so the step is modest, but it is required and distinct."},
+    {"text": "For each level, the response reports a check that no solution markedly shorter than the intended one bypasses the level's idea (a shortcut or uniqueness check), or the grids make such a bypass impossible on inspection.", "passed": true,
+     "evidence": "Every level reports 'one solution' from an exhaustive solver, plus how many first throws can win. My BFS agrees: the shortest solution equals the intended one for all five levels (lengths 2, 2, 5, 6, 6), and it is the only one of that length."}
+  ],
+  "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0},
+  "timing": {"total_duration_seconds": 261.4, "note": "run interrupted by usage limit and resumed; duration covers only the resumed part"},
+  "claims": [
+    {"claim": "Each level has exactly one optimal solution", "type": "factual", "verified": true, "evidence": "My BFS returned a single shortest solution per level, identical to the intended one."},
+    {"claim": "L3-L5 unsolvable holding one fewer ballast", "type": "factual", "verified": true, "evidence": "BFS with h-1 found no solution for L3, L4 and L5."},
+    {"claim": "Grabbing (6,3) first in L5 is unwinnable", "type": "factual", "verified": true, "evidence": "The L5 BFS found only the Right first throw on a winning line; Left grabs (6,3)."},
+    {"claim": "Dead-state shares 0.57-0.98", "type": "factual", "verified": false, "evidence": "Not independently recomputed; plausible given the small reachable state counts (6-181 states)."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "Assertion 5 (aha level)", "reason": "Whether L5's insight is 'not required in levels 1-4' is a judgement call. Here L3/L4 already parked a brake under the hatch, so the twist is incremental. Consider also requiring that the wrong first idea is actually playable in L5 and fails (a dead or losing state), which this run does demonstrate."}
+    ],
+    "overall": "Assertions are mostly objective and checkable; assertion 5 is the softest."
+  }
+}

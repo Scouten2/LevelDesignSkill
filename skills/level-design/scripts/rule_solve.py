@@ -47,6 +47,15 @@ Reports per level (breadth-first search over the whole reachable state space):
   forced_steps      steps along the shortest solution with exactly one move that keeps the
                     level winnable (narrow-path moments)
   branching         mean number of legal moves per reachable state
+  costly_choices    steps on the shortest solution where some legal move loses the level or
+                    costs >= 4 extra moves: the decisions that matter. WARN when a 20+ move
+                    solution has <= 10% of them [convention] (a long walk with few decisions)
+  explorer_solve_rate  share of 400 seeded walks by an aimless explorer (random legal moves,
+                    preferring unvisited states, up to 3x optimal moves) that win. WARN at
+                    >= 10% [convention] on levels of 6+ moves: fine for teaching levels, but an
+                    insight level players can stumble through has no impasse. Human-like
+                    difficulty tracks failure of plausible play, not of optimal search (Xiao &
+                    Yang 2024); this is the cheap floor of that test
   intended          legal? wins? its length vs optimal. FAIL if a solution exists at <= 75%
                     of the intended length [convention] (a shortcut skips the idea); a WARN if
                     any shorter solution exists
@@ -63,6 +72,7 @@ import argparse
 import importlib.util
 import json
 import os
+import random
 import sys
 import time
 import traceback
@@ -331,6 +341,25 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
             i = [j for mm, j in outs if mm == m][0]
         r["trap_exposure"] = trap if not g["capped"] else None
         r["forced_steps"] = forced
+        # steps on the shortest solution where some legal move costs >= COSTLY extra moves or loses
+        costly, i = 0, 0
+        for m in sol:
+            outs = g["succ"][i] or []
+            d_here = dist[i]
+            if any(j == -1 or (j >= 0 and (dist[j] is None or dist[j] - (d_here - 1) >= COSTLY))
+                   for _, j in outs):
+                costly += 1
+            i = [j for mm, j in outs if mm == m][0]
+        r["costly_choices"] = costly
+        r["explorer_solve_rate"] = explorer_rate(g, sol, RANDOM_TRIALS)
+        if r["explorer_solve_rate"] is not None and r["explorer_solve_rate"] >= RANDOM_WARN and len(sol) >= 6:
+            r["warns"].append("an aimless explorer (random moves, preferring unvisited states) solves this level "
+                              "in %d%% of tries within %d moves: fine for a teaching level, but an insight level "
+                              "this easy to stumble through has no impasse" %
+                              (round(100 * r["explorer_solve_rate"]), random_len(sol)))
+        if len(sol) >= 20 and costly <= len(sol) // 10:
+            r["warns"].append("long solution (%d moves) with only %d costly choice(s): mostly walking; shorten it "
+                              "or add decisions" % (len(sol), costly))
     elif g["capped"]:
         r["status"] = "unknown"
     else:
@@ -353,6 +382,41 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
         else:
             r["without"] = {"status": "unsolvable"}
     return r
+
+
+RANDOM_TRIALS = 400
+RANDOM_WARN = 0.10
+COSTLY = 4
+
+
+def random_len(sol):
+    return min(500, max(10, 3 * len(sol)))
+
+
+def explorer_rate(g, sol, trials):
+    """Share of seeded aimless-explorer walks that reach a win within 3x optimal moves.
+
+    The explorer has no goal model: at each step it picks a random legal move, preferring
+    moves into states it hasn't visited on this walk (players explore; they don't dither)."""
+    if not sol:
+        return None
+    rnd = random.Random(12345)
+    wins = set(g["wins"])
+    n_ok, L = 0, random_len(sol)
+    for _ in range(trials):
+        i, seen = 0, {0}
+        for _ in range(L):
+            outs = g["succ"][i] if i < len(g["succ"]) else None
+            outs = [(m, j) for m, j in (outs or []) if j >= 0]
+            if not outs:
+                break
+            fresh = [o for o in outs if o[1] not in seen]
+            _, i = rnd.choice(fresh or outs)
+            seen.add(i)
+            if i in wins:
+                n_ok += 1
+                break
+    return round(n_ok / float(trials), 3)
 
 
 def check_intended(rules, s0, moves, r):
@@ -456,6 +520,8 @@ def main(argv=None):
             print("dead_fraction: %s | trap_exposure: %s of %d steps | forced_steps: %d" % (
                 "unknown" if r["dead_fraction"] is None else r["dead_fraction"],
                 "unknown" if r["trap_exposure"] is None else r["trap_exposure"], r["optimal"], r["forced_steps"]))
+            print("costly_choices: %s of %d steps | explorer_solve_rate: %s" % (
+                r["costly_choices"], r["optimal"], r["explorer_solve_rate"]))
             print("first moves: " + ", ".join("%s->%s" % (f["move"], f["result"]) for f in r["first_moves"]))
         if "intended" in r:
             it = r["intended"]
@@ -471,13 +537,14 @@ def main(argv=None):
             print("FAIL: " + f)
     if len(results) > 1:
         print("\nSet (in the given order):")
-        print("%-28s %8s %8s %6s %6s %6s" % ("level", "optimal", "states", "dead", "traps", "unique"))
+        print("%-28s %8s %8s %6s %6s %6s %7s" % ("level", "optimal", "states", "dead", "traps", "unique", "explore"))
         for r in results:
-            print("%-28s %8s %8s %6s %6s %6s" % (
+            print("%-28s %8s %8s %6s %6s %6s %7s" % (
                 os.path.basename(r["level"])[:28], r.get("optimal", "-"), r["states"],
                 r.get("dead_fraction", "-") if r.get("dead_fraction") is not None else "-",
                 r.get("trap_exposure", "-") if r.get("trap_exposure") is not None else "-",
-                ("yes" if r.get("optimal_count") == 1 else "no") if r["status"] == "solvable" else "-"))
+                ("yes" if r.get("optimal_count") == 1 else "no") if r["status"] == "solvable" else "-",
+                r.get("explorer_solve_rate", "-") if r.get("explorer_solve_rate") is not None else "-"))
         for w in set_warns:
             print("WARN: " + w)
     print("\n" + NOT_MODELLED)

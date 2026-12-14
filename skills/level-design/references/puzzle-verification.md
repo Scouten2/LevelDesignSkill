@@ -39,7 +39,7 @@ So: never claim solvable, unique or hard without a script run or a labelled hand
 | 1 | Lint | `python3 -I scripts/grid_lint.py L.txt --legend puzzle --expect @=1 --closed` | exit 0 | One format-repair pass using the exact errors |
 | 2 | Solve | `python3 -I scripts/grid_puzzle_solve.py L.txt` | `solvable` | Unsolvable: fix. `unknown`: shrink |
 | 2a | Repair | `python3 -I scripts/puzzle_repair.py L.txt [--intended MOVES]` | `FOUND` | Unsolvable or shortcut: try the smallest wall edits first; keep the fix only if the puzzle's insight survives |
-| 2b | Solve (new rules) | `python3 -I scripts/rule_solve.py rules.py L1.txt L2.txt … --intended … --without rules_off.py` | `PASS` | For mechanics `grid_puzzle_solve.py` doesn't model: write the rules once from `assets/rule-solve-template.py`; `--without` proves the mechanic is needed; the set table ranks the levels |
+| 2b | Solve (new rules) | `python3 -I scripts/rule_solve.py rules.py L1.txt L2.txt … --intended … --without rules_off.py` | `PASS`; for insight levels also `explorer_solve_rate` < 0.10 and a playable wrong first move; no "long walk" warning | For mechanics `grid_puzzle_solve.py` doesn't model: write the rules once from `assets/rule-solve-template.py`; `--without` proves the mechanic is needed; the set table ranks the levels |
 | 3 | Bypass | `... --forbid RULE` (each key rule) | `unsolvable` | Cheese: block the route, re-run 2–3 |
 | 4 | Shortcut | `... --intended MOVES` | Legal, solves, no shorter solution (or a shorter one you keep) | Valve rule (§5) |
 | 5 | Classes | `... --classes` | 1 class for introduce/gate slots | Close alternatives or move the slot |

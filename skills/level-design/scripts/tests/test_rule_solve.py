@@ -44,6 +44,23 @@ class RuleSolveTests(unittest.TestCase):
         self.assertGreater(lv["trap_exposure"], 0)
         self.assertEqual(r["result"], "PASS")
 
+    def test_explorer_and_costly_choices(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            lv = os.path.join(d, "corridor.txt")
+            with open(lv, "w") as f:
+                f.write("############\n#@--$-----.#\n############\n")
+            code, r = run_json([ICE, lv])
+            lvr = r["levels"][0]
+            corridor_rate = lvr["explorer_solve_rate"]
+            self.assertGreater(corridor_rate, 0.0)                      # a corridor is stumbled through
+        code, r = run_json([ICE, os.path.join(PUZ, "two_box.txt")])
+        lvr = r["levels"][0]
+        self.assertGreater(lvr["costly_choices"], 0)                 # pushes can lose the level
+        self.assertLess(lvr["explorer_solve_rate"], corridor_rate)
+        self.assertLess(lvr["explorer_solve_rate"], 0.10)
+        self.assertFalse(any("explorer" in w for w in lvr["warns"]))
+
     def test_unsolvable(self):
         code, r = run_json([ICE, os.path.join(PUZ, "unsolvable_corner.txt")])
         self.assertEqual(code, 1)
