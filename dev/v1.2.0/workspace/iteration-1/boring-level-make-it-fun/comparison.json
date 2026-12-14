@@ -1,0 +1,86 @@
+{
+  "winner": "B",
+  "reasoning": "Both answers diagnose the same three root causes, back them with the playtest numbers, and pass all 8 expectations. Both also give a beat chart, a topology, a 10-day plan with cut order, playtest hypotheses and an assumptions list. B wins narrowly on the qualities that matter most for 'make it genuinely fun'. It builds the level around one memorable hero moment: the rising Cistern, where flooding lifts your platform tier by tier and sweeps the floor wave. It gives the bow a structural job rather than a hope: rope sluices sit beyond whip range at 14+ m, and arrow racks prevent softlocks. It adds a real route choice (drain vs fill in the Lock Chamber) and states the rules and how the idea could fail. A is the more conservative and more rigorously specified answer. It has metric bands, a hand-traced softlock-free Twin Sluices puzzle, a cap of 3 melee chasers, a Spillway section, and a cheapest-first day-1 schedule. Its arenas (Sluice Yard, enemy-controlled Spillway, Dam Crest waves) are good but closer to genre defaults, and its bow use still relies mostly on archers on high ground. B's risks are real but flagged and scheduled first: an expensive Cistern with moving-platform combat, 1.2 expected deaths in one room against a 0.6 baseline, and a whip-into-current code question. Both are buildable; B is more likely to be remembered.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 4, "formatting": 4, "usability": 5},
+      "content_score": 4.7,
+      "structure_score": 4.3,
+      "overall_score": 9.0
+    },
+    "B": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 5, "formatting": 4, "usability": 5},
+      "content_score": 5.0,
+      "structure_score": 4.7,
+      "overall_score": 9.7
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 9,
+      "strengths": [
+        "Clear diagnosis with evidence, player impact, fix and cost for each problem",
+        "Explicit metric bands (critical, never-use, clearly impossible) derived from the jump, whip and run stats",
+        "Twin Sluices puzzle hand-traced with its intended solution, likely first try and recovery (no softlock), honestly labelled as not machine-verified",
+        "Enemy-controlled sluice-keeper twist in the Spillway; Dam Crest capped at 3 melee chasers in waves, with a checkpoint per wave",
+        "Day 1 does the cheapest high-impact fixes (open walls, tower silhouette, delete the gate); clear cut order and precious list for art"
+      ],
+      "weaknesses": [
+        "Arena ideas (flood channel, tiered basin, dam-top waves) are solid but close to genre defaults; no single standout moment",
+        "Bow use still depends mostly on archers on high ground; no mechanic needs the bow",
+        "No real route choice on the critical path besides the optional loop",
+        "Plays down corridor length as a cause but still shortens every corridor"
+      ]
+    },
+    "B": {
+      "score": 10,
+      "strengths": [
+        "Names the target 'moment players describe afterwards' (the rising Cistern) and builds the level toward it: teach, develop, combine, crescendo, retire",
+        "Out-of-range rope sluices give the bow a mechanical role; arrow rack prevents softlock; reticle range-feedback check flagged",
+        "Lock Chamber drain/fill route choice, with the shield bearer introduced alone there; Overlook turns the dead end into a shortcut and planning vantage",
+        "States the core idea's rules, failure mode and countermeasure; the simulated playthrough by player type produced concrete fixes (speedrun gating on the rope sluice, flood rescue)",
+        "Risk-first schedule, a 'two days only' fallback list, cut order and art-protection list"
+      ],
+      "weaknesses": [
+        "The Cistern (12 m deep, floating platform, enemies jumping on, three waves) is costly and technically risky for two weeks",
+        "Expected 1.2 deaths in the Cistern raises difficulty well above the 0.6 baseline without discussing it",
+        "Depends on an unconfirmed whip-pull-into-current behaviour (flagged)",
+        "Some rationale is thin (walkway width as 2x jump length)"
+      ]
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0,
+      "details": [
+        {"text": "Identifies three identical flat 25x25 locked arenas, tied to 'same room three times'", "passed": true},
+        {"text": "Water/sluice unused; water manipulation used across the level", "passed": true},
+        {"text": "Goal visibility fix (valve/reservoir/water seen early)", "passed": true},
+        {"text": "Concrete bow and whip uses beyond levers", "passed": true},
+        {"text": "Shield bearer introduced safely before harder use", "passed": true},
+        {"text": "Side branch paid off/cut; 8 s gate and empty corridors fixed", "passed": true},
+        {"text": "Prioritised and scoped to two weeks", "passed": true},
+        {"text": "Re-test plan with hypotheses/metrics", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0,
+      "details": [
+        {"text": "Identifies three identical flat 25x25 locked arenas, tied to 'same room three times'", "passed": true},
+        {"text": "Water/sluice unused; water manipulation used across the level", "passed": true},
+        {"text": "Goal visibility fix (valve/reservoir/water seen early)", "passed": true},
+        {"text": "Concrete bow and whip uses beyond levers", "passed": true},
+        {"text": "Shield bearer introduced safely before harder use", "passed": true},
+        {"text": "Side branch paid off/cut; 8 s gate and empty corridors fixed", "passed": true},
+        {"text": "Prioritised and scoped to two weeks", "passed": true},
+        {"text": "Re-test plan with hypotheses/metrics", "passed": true}
+      ]
+    }
+  }
+}

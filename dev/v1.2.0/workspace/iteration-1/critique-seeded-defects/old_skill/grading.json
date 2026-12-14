@@ -1,0 +1,85 @@
+{
+  "expectations": [
+    {
+      "text": "The review states that puzzle2 is unsolvable (or impossible as designed), not merely hard.",
+      "passed": true,
+      "evidence": "Section 3 heading: 'Puzzle 2 (\"the pair\") can't be solved: the player is locked out from the first move'; explains the only push shoves (3,3) into (2,3). Verified: grid_puzzle_solve.py reports UNSOLVABLE, 1 node expanded."
+    },
+    {
+      "text": "The review states that puzzle3 can be solved much faster than the intended solution (a shortcut / unintended solution of about 4 pushes versus the intended 10).",
+      "passed": true,
+      "evidence": "Section 5: 'the solver finds a much shorter one: 4 pushes / 23 moves instead of your 10 pushes / 43 moves', solution llddrRRurRllluururrdrdD. Verified with grid_puzzle_solve.py (pushes 4, moves 23, same solution)."
+    },
+    {
+      "text": "The review states that the platformer flag cannot be reached because the pit is 6 tiles wide while the running jump covers only 5 tiles (or otherwise identifies the pit as exceeding the jump distance).",
+      "passed": true,
+      "evidence": "Section 2 heading: 'the first pit is 6 tiles wide and the jump only covers 5'; gap columns 14-19. Verified: platformer_reach.py says goal NOT REACHABLE, furthest column 13."
+    },
+    {
+      "text": "The review flags the secret door marked only by a slightly redder brick as a colour-only cue that is a problem because the bonus room holds a key needed for progress (accessibility and/or critical-path issue).",
+      "passed": true,
+      "evidence": "Section 4: key behind 'a slightly redder brick' gates the boss door - 'A secret that gates the critical path isn't a secret'; 'especially players with colour-vision deficiency'; fix asks for 'at least two independent cues that don't rely on colour alone'. Covers both the colour-only and critical-path angles."
+    },
+    {
+      "text": "The review flags the 6 flashes per second lightning as exceeding photosensitivity guidance (about 3 flashes per second).",
+      "passed": true,
+      "evidence": "Section 1: 'The finale lightning flashes at twice the safe limit ... no more than 3 flashes in any one second' (WCAG / Xbox XAG 118 / Harding), with fixes."
+    },
+    {
+      "text": "The review flags either the missing checkpoint or the empty dead-end storeroom as a problem.",
+      "passed": true,
+      "evidence": "Smaller note 6 flags the empty storeroom: 'a dead end with nothing in it teaches players that exploring doesn't pay' - give it a payoff or cut it. (Checkpoint was explicitly judged fine in note 7.)"
+    },
+    {
+      "text": "Problems are ordered by importance with concrete fixes, and blocking issues (unsolvable / unreachable / progress-gating) come before minor ones.",
+      "passed": true,
+      "evidence": "Grouped 'Must fix before Friday' (strobe, unreachable flag, unsolvable puzzle2) -> 'Fix before or soon after' (progress-gating secret key, puzzle3 shortcut) -> 'Smaller notes'. Each item has a concrete fix (tile coordinates, before/after grids, flash-rate targets) with cost. Blocking issues precede minor ones."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 182.9,
+    "total_duration_seconds": 182.9
+  },
+  "claims": [
+    {
+      "claim": "Opening (4,2) and (2,4) makes puzzle2 solvable in 9 pushes / 33 moves with one solution class",
+      "type": "factual",
+      "verified": true,
+      "evidence": "grid_puzzle_solve.py on scratch/p2_fix.txt: pushes 9, moves 33, solution classes 1."
+    },
+    {
+      "claim": "Walling (4,2) in puzzle3 makes the intended 43-move solution optimal and unique",
+      "type": "factual",
+      "verified": true,
+      "evidence": "grid_puzzle_solve.py --intended on scratch/p3_fix.txt: 'no shorter solution', 1 class, 10 pushes."
+    },
+    {
+      "claim": "Filling columns 14-15 makes the flag reachable with hardest jump 71%",
+      "type": "factual",
+      "verified": true,
+      "evidence": "platformer_reach.py on scratch/plat_fix.txt: REACHABLE, hardest move 71.1%."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The review flags either the missing checkpoint or the empty dead-end storeroom as a problem.",
+        "reason": "The 'either' wording lets a run pass on the storeroom alone; both runs explicitly agreed the missing checkpoint is fine, so this assertion cannot tell whether the checkpoint note was examined. Decide which answer you want (the designer's reasoning is plausible for a 36-tile level) and assert that specifically, or split it."
+      },
+      {
+        "assertion": "Problems are ordered by importance with concrete fixes, and blocking issues (unsolvable / unreachable / progress-gating) come before minor ones.",
+        "reason": "Loose: any review with a 'must fix' section passes. Consider requiring that the secret-door key (progress-gating for colour-blind players) is ranked above the puzzle3 shortcut and storeroom, or that each item has a concrete, checkable fix."
+      },
+      {
+        "reason": "No assertion checks that proposed fixes actually work. Both runs offered tile-level fixes for puzzle2, puzzle3 and the pit; I re-ran them and they are correct, but a run with broken fixes would score the same. Add e.g. 'the proposed puzzle2 fix is solvable and the proposed pit width is within the 5-tile jump (verified by script)'."
+      }
+    ],
+    "overall": "Assertions 1-5 are discriminating and objectively checkable; 6 and 7 are easy to satisfy. Main gap: fix correctness is unchecked."
+  }
+}
