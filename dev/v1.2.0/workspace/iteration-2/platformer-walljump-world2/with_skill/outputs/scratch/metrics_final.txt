@@ -1,0 +1,5 @@
+level_final.txt (platformer legend): 100x20
+  wall density 0.478, open floor ratio 0.521, regions 1, corridor ratio 0.025, dead-end cells 0
+  gaps: 0 columns, max width 0; hazards 6; enemies 0; mean harshness 0.060; worst 10-col window from col 73: 6
+  linearity (std-dev of ground height): 5.906
+Not modelled: playability, solvability, difficulty, jump physics, sightlines, verticality beyond ground height, art or theme; metrics describe layout shape only.

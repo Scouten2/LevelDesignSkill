@@ -1,0 +1,47 @@
+platformer_reach: level_final.txt  (100x20 tiles; kit H=3.5 D=5, player 1x2, no air control, wall jump)
+Start (3,18). Reachable standing positions: 93.
+Goal: REACHABLE
+Easiest route: 50 moves, 35 non-walk; hardest move uses 63% of the envelope (every route needs at least this).
+  (16,18)->(18,17) jump           dx=1 (19.1%) dh=+1 (28.6%) usage 28.6%
+  (18,17)->(16,16) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (16,16)->(18,15) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (18,15)->(16,14) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (16,14)->(18,13) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (18,13)->(16,12) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (16,12)->(19,12) wall_jump      dx=2 (40%) dh=+0 (0%) usage 40% fall 0.88
+  (19,12)->(22,12) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (22,12)->(25,12) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (25,12)->(28,12) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (28,12)->(31,12) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (31,12)->(34,12) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (34,12)->(37,10) jump           dx=2 (42%) dh=+2 (57.1%) usage 57.1%
+  (37,10)->(35,8) wall_jump      dx=1 (24.2%) dh=+2 (57.1%) usage 57.1%
+  (35,8)->(38,6) wall_jump      dx=2 (48.3%) dh=+2 (57.1%) usage 57.1% fall 0.62
+  (38,6)->(42,6) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (42,6)->(46,6) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (46,6)->(50,6) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (50,6)->(55,14) jump           dx=4 (52.2%) dh=-8 (0%) usage 52.2% fall 9.75
+  (56,14)->(59,14) jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6% fall 0.88
+  (59,14)->(58,12) jump           dx=0 (0%) dh=+2 (57.1%) usage 57.1%
+  (58,12)->(60,10) wall_jump      dx=1 (24.2%) dh=+2 (57.1%) usage 57.1%
+  (60,10)->(58,8) wall_jump      dx=1 (24.2%) dh=+2 (57.1%) usage 57.1%
+  (58,8)->(61,6) wall_jump      dx=2 (48.3%) dh=+2 (57.1%) usage 57.1% fall 0.62
+  (61,6)->(63,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (63,6)->(67,6) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (67,6)->(72,12) jump           dx=4 (55.2%) dh=-6 (0%) usage 55.2% fall 8.62
+  (72,12)->(74,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (74,12)->(77,10) jump           dx=2 (42%) dh=+2 (57.1%) usage 57.1%
+  (77,10)->(75,8) wall_jump      dx=1 (24.2%) dh=+2 (57.1%) usage 57.1%
+  (75,8)->(78,6) wall_jump      dx=2 (48.3%) dh=+2 (57.1%) usage 57.1% fall 0.62
+  (79,6)->(83,4) jump           dx=3 (63%) dh=+2 (57.1%) usage 63% fall 0.62
+  (83,4)->(87,4) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (87,4)->(91,4) jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3% fall 1.75
+  (91,4)->(95,4) [goal] jump           dx=3 (53.3%) dh=+0 (0%) usage 53.3%
+Critical jumps (> 90% of envelope): none
+Collectibles: 15/15 reachable
+Checkpoints reached: (72,12), (54,14)
+Softlock pits: none
+Frontier: furthest column 99
+Teaches wall_jump: PASS (full kit reaches goal: yes; reduced kit reaches goal: no)
+Not modelled: enemy movement/AI (E is a static hazard or ignored), moving platforms, lifts, springs, conveyors and crumbling/breakable blocks (missing ones show up as frontier stops - a known false-positive class), acceleration/momentum (instant run speed), slopes, swimming (W = empty), ledge overhang (tile-snapped take-off/landing), corner correction, jump buffering, reaction-time windows, camera, diagonal dashes, timing of hazards.
+RESULT: PASS

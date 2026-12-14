@@ -1,0 +1,13 @@
+platformer_reach: level_final_spikebuffer.txt  (100x20 tiles; kit H=3.5 D=5, player 1x2, air control, wall jump)
+Start (3,18). Reachable standing positions: 81.
+Goal: NOT REACHABLE
+Critical jumps (> 90% of envelope): none
+Collectibles: 13/14 reachable; UNREACHABLE: o (80,4)
+Checkpoints reached: (54,18), (75,18)
+Frontier: furthest column 81; nearest reached cells to goal (95,4): (81,18), (80,18), (79,18), (78,18), (77,18)
+Teaches wall_jump: FAIL (full kit reaches goal: no; reduced kit reaches goal: no)
+FAIL: goal not reachable from start
+FAIL: coin collectible at (80,4) unreachable
+FAIL: teaches wall_jump: goal unreachable even with the full kit
+Not modelled: enemy movement/AI (E is a static hazard or ignored), moving platforms, lifts, springs, conveyors and crumbling/breakable blocks (missing ones show up as frontier stops - a known false-positive class), acceleration/momentum (instant run speed), slopes, swimming (W = empty), ledge overhang (tile-snapped take-off/landing), corner correction, jump buffering, reaction-time windows, camera, diagonal dashes, timing of hazards.
+RESULT: FAIL

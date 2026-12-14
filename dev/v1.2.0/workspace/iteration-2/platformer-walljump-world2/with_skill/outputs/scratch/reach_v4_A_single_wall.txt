@@ -1,0 +1,81 @@
+platformer_reach: level_v4.txt  (100x20 tiles; kit H=3.5 D=5, player 1x2, air control, wall jump)
+Start (3,18). Reachable standing positions: 178.
+Goal: REACHABLE
+Easiest route: 83 moves, 69 non-walk; hardest move uses 28.6% of the envelope (every route needs at least this).
+  (16,18)->(18,17) jump           dx=1 (19.1%) dh=+1 (28.6%) usage 28.6%
+  (18,17)->(18,16) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (18,16)->(18,15) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (18,15)->(18,14) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (18,14)->(18,13) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (18,13)->(20,12) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6% fall 0.75
+  (20,12)->(22,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (22,12)->(24,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (24,12)->(26,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (26,12)->(28,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (28,12)->(30,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (30,12)->(32,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (32,12)->(34,12) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (34,12)->(35,13) fall           dx=0 (0%) dh=-1 (0%) usage 0%
+  (35,13)->(37,12) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (37,12)->(37,11) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (37,11)->(37,10) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (37,10)->(37,9) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (37,9)->(37,8) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (37,8)->(37,7) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (37,7)->(39,6) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6% fall 0.75
+  (39,6)->(41,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (41,6)->(43,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (43,6)->(45,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (45,6)->(47,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (47,6)->(49,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (49,6)->(51,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (51,6)->(54,18) jump           dx=2 (23.8%) dh=-12 (0%) usage 23.8% fall 15.5
+  (54,18)->(56,18) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (56,18)->(58,18) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (58,18)->(60,17) jump           dx=1 (19.1%) dh=+1 (28.6%) usage 28.6%
+  (60,17)->(60,16) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,16)->(60,15) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,15)->(60,14) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,14)->(60,13) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,13)->(60,12) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,12)->(60,11) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,11)->(60,10) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,10)->(60,9) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,9)->(60,8) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,8)->(60,7) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (60,7)->(62,6) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6% fall 0.75
+  (63,6)->(65,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (65,6)->(67,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (67,6)->(69,6) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (69,6)->(72,12) jump           dx=2 (27.6%) dh=-6 (0%) usage 27.6% fall 7.75
+  (72,12)->(75,18) jump           dx=2 (27.6%) dh=-6 (0%) usage 27.6% fall 5.12
+  (75,18)->(77,18) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (77,18)->(79,18) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (79,18)->(81,17) jump           dx=1 (19.1%) dh=+1 (28.6%) usage 28.6%
+  (81,17)->(81,16) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (81,16)->(79,15) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (79,15)->(79,14) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (79,14)->(79,13) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (79,13)->(79,12) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (79,12)->(81,11) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (81,11)->(81,10) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (81,10)->(81,9) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (81,9)->(79,8) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (79,8)->(79,7) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (79,7)->(79,6) wall_jump      dx=0 (0%) dh=+1 (28.6%) usage 28.6%
+  (79,6)->(81,5) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6%
+  (81,5)->(83,4) wall_jump      dx=1 (21.7%) dh=+1 (28.6%) usage 28.6% fall 0.75
+  (83,4)->(85,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (85,4)->(87,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (87,4)->(89,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (89,4)->(91,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (91,4)->(93,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.88
+  (93,4)->(95,4) [goal] jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8%
+Critical jumps (> 90% of envelope): none
+Collectibles: 15/15 reachable
+Checkpoints reached: (54,18), (75,18)
+Softlock pits: none
+Frontier: furthest column 99
+Teaches wall_jump: PASS (full kit reaches goal: yes; reduced kit reaches goal: no)
+Not modelled: enemy movement/AI (E is a static hazard or ignored), moving platforms, lifts, springs, conveyors and crumbling/breakable blocks (missing ones show up as frontier stops - a known false-positive class), acceleration/momentum (instant run speed), slopes, swimming (W = empty), ledge overhang (tile-snapped take-off/landing), corner correction, jump buffering, reaction-time windows, camera, diagonal dashes, timing of hazards.
+RESULT: PASS
