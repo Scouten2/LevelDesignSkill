@@ -1,0 +1,52 @@
+{
+  "winner": "B",
+  "reasoning": "Both reviews find every seeded defect, put blockers first, and give fixes that I re-checked with the solver and reach scripts: all of them hold (A: puzzle 2 at 7 pushes with 0 counter-intuitive pushes, puzzle 3 with a wall at (7,3), pit narrowed to 4; B: puzzle 2 at 9 pushes with 1 counter-intuitive push, puzzle 3 with a wall at (4,2), pit narrowed to 4). B wins narrowly on design judgement and usability. Its puzzle 2 fix actually delivers the designer's 'which box first' aha: you have to move the right box out of the way first, so there is 1 counter-intuitive push and a steady 2 -> 9 -> 10 push ramp. A's fix has 0 counter-intuitive pushes, as A itself admits. B also splits issues into 'must fix before Friday' and 'soon after' tiers, gives the shortcut move string and copy-paste re-run commands, and suggests a hint at the boss door. A's extras are good too: a fail-proof fix for puzzle 1, a conditional checkpoint, and using the storeroom to teach the secret tell. They don't outweigh B's better fix for the central puzzle.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 4, "formatting": 4, "usability": 4},
+      "content_score": 5.0,
+      "structure_score": 4.0,
+      "overall_score": 9.0
+    },
+    "B": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 5, "formatting": 4, "usability": 5},
+      "content_score": 5.0,
+      "structure_score": 4.7,
+      "overall_score": 9.7
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 9,
+      "strengths": ["All 6 seeded defects found, with fixes that check out on re-verification", "Puzzle 3 fix at (7,3) gives the lowest dead-end ratio (0.44)", "Turns the empty storeroom into a safe place to teach the secret tell", "Offers a fail-proof fix for puzzle 1 and a conditional checkpoint"],
+      "weaknesses": ["Puzzle 2 fix has 0 counter-intuitive pushes, so the 'which first' idea is weak (A says so itself)", "No tiers separating what must be fixed before Friday from the rest", "Appendix names internal script names (minor process noise)"]
+    },
+    "B": {
+      "score": 10,
+      "strengths": ["All 6 seeded defects found, with fixes that check out on re-verification", "Puzzle 2 fix needs one counter-intuitive push, which matches the designer's intent", "Clear 'must fix' / 'soon after' / smaller-notes tiers", "Gives the shortcut move string and commands to re-run the checks", "Suggests a hint at the boss door as well as non-colour cues"],
+      "weaknesses": ["Agrees no checkpoint is needed, which misses the risk of a run back past the secret", "Puzzle 3 fix leaves a higher dead-end ratio than A's (0.62 vs 0.44)"]
+    }
+  },
+  "expectation_results": {
+    "A": {"passed": 7, "total": 7, "pass_rate": 1.0, "details": [
+      {"text": "puzzle2 unsolvable", "passed": true},
+      {"text": "puzzle3 shortcut ~4 vs 10 pushes", "passed": true},
+      {"text": "pit 6 wide vs jump 5", "passed": true},
+      {"text": "colour-only secret gating key", "passed": true},
+      {"text": "6 Hz flashing exceeds 3/s", "passed": true},
+      {"text": "checkpoint or storeroom flagged", "passed": true},
+      {"text": "ordered by importance with concrete fixes, blockers first", "passed": true}
+    ]},
+    "B": {"passed": 7, "total": 7, "pass_rate": 1.0, "details": [
+      {"text": "puzzle2 unsolvable", "passed": true},
+      {"text": "puzzle3 shortcut ~4 vs 10 pushes", "passed": true},
+      {"text": "pit 6 wide vs jump 5", "passed": true},
+      {"text": "colour-only secret gating key", "passed": true},
+      {"text": "6 Hz flashing exceeds 3/s", "passed": true},
+      {"text": "checkpoint or storeroom flagged", "passed": true},
+      {"text": "ordered by importance with concrete fixes, blockers first", "passed": true}
+    ]}
+  }
+}

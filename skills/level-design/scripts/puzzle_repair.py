@@ -12,8 +12,9 @@ Usage:
          [--max-nodes 200000] [--max-seconds 120] [--json]
 
 Goal of the search:
-  no --intended   make the level solvable; candidates are ranked by most pushes, then most
-                  moves (a fix that keeps the puzzle deep beats one that trivialises it)
+  no --intended   make the level solvable; candidates with the fewest edits are ranked by
+                  depth kept (counter-intuitive pushes, then entanglement excess), then pushes:
+                  a fix that keeps the puzzle's insight beats one that only makes it solvable
   --intended M    make M a legal, solving and optimal solution (no shortcut). Cells M walks
                   through or pushes into are never walled. Ranked by fewest edits, then by
                   closeness of the new optimum to M
@@ -171,10 +172,25 @@ def main(argv=None):
                               "grid": new})
         if found:
             break
+    # depth metrics for the leading candidates, so the fix that keeps the puzzle's idea ranks first
+    pre = sorted(found, key=lambda f: (len(f["edits"]), -f["pushes"]))[:max(15, a.top * 3)]
+    for f in pre:
+        try:
+            m = gps.analyse(f["grid"], max_nodes=a.max_nodes, max_seconds=20.0, metrics=True).get("metrics") or {}
+        except gps.UsageError:
+            m = {}
+        f["counter_intuitive_pushes"] = m.get("counter_intuitive_pushes")
+        fm = m.get("first_move_traps")
+        f["first_move_traps"] = fm.get("traps") if isinstance(fm, dict) else fm
+        f["entanglement_excess"] = m.get("entanglement_excess")
+    found = pre
+
+    def depth(f):
+        return (f.get("counter_intuitive_pushes") or 0, f.get("entanglement_excess") or 0)
     if intended:
-        found.sort(key=lambda f: (len(f["edits"]), abs(f["moves"] - len(intended))))
+        found.sort(key=lambda f: (len(f["edits"]), abs(f["moves"] - len(intended)), tuple(-x for x in depth(f))))
     else:
-        found.sort(key=lambda f: (len(f["edits"]), -f["pushes"], -f["moves"]))
+        found.sort(key=lambda f: (len(f["edits"]), tuple(-x for x in depth(f)), -f["pushes"], -f["moves"]))
     report["fixes"] = found[:a.top]
     report["tried"] = tried
     report["seconds"] = round(time.time() - t0, 1)
@@ -199,8 +215,11 @@ def main(argv=None):
     for k, f in enumerate(report["fixes"], 1):
         ed = ", ".join("%s at (%d,%d)" % ("wall" if e["to"] == WALL else "open", e["col"], e["row"]) for e in f["edits"])
         print("\nFix %d: %s -> %d pushes / %d moves: %s" % (k, ed, f["pushes"], f["moves"], f["solution"]))
+        print("  depth: counter-intuitive pushes %s, entanglement excess %s, first-move traps %s" % (
+            f.get("counter_intuitive_pushes"), f.get("entanglement_excess"), f.get("first_move_traps")))
         print(ruled(f["grid"]))
-    print("\nRe-check the chosen fix with grid_puzzle_solve.py --metrics --classes, and make sure it keeps the puzzle's idea.")
+    print("\nFixes with equal edits are ranked by depth kept (counter-intuitive pushes, entanglement). Pick the one that "
+          "keeps the designer's stated idea, not just the first; re-check it with grid_puzzle_solve.py --metrics --classes.")
     print("RESULT: FOUND %d fix(es)" % len(found))
     return 0
 
