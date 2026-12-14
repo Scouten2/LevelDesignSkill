@@ -157,6 +157,8 @@ Gotchas:
 ## Gotchas
 
 - **Project context first:** check the project's instruction file (CLAUDE.md, AGENTS.md, GEMINI.md) or docs for engine, units, player metrics and editor tools before asking. If they're missing, offer [assets/project-context-template.md](assets/project-context-template.md) for the user to fill in.
+- **Check the user's numbers against each other.** A stated jump apex and run speed imply a jump distance; a fall threshold implies a landing speed. If the given numbers conflict, say so up front and design so the layout works either way, or ask.
+- **One source for every number.** Tables, percentages and timings in the answer come from the spec the checker ran on (generate them from that file, don't retype them); recompute any number you change by hand. Reviewers check the arithmetic.
 - **Unknown player metrics:** ask, or state assumed values explicitly (and how to measure them in-engine) before giving any dimension. Unreal = cm, Unity/Godot = m, Source ≈ 1.9 cm/unit.
 - **Don't reproduce famous levels** (World 1-1, classic Sokoban sets, well-known maps) when asked for original work; study them, then design something new.
 - **This skill's examples are formats, not ideas.** The worked jump sequence, the beat-chart example and every sample in the references show how to write a spec. Generate your seeds first, and if a draft resembles one of them (same setting, idea or geometry), change its core idea.

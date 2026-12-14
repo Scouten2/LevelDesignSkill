@@ -1,0 +1,32 @@
+{
+  "expectations": [
+    {"text": "The design includes a topology diagram (e.g. Mermaid) or equivalent showing spaces and connections, including at least one shortcut that loops back toward the entrance checkpoint.", "passed": true,
+     "evidence": "Section 3 'Topology' Mermaid flowchart with 24 spaces; edges 'MG -->|shortcut S1: winch| GS', 'CI -->|shortcut S2: kick-down ladder| GS', 'BA -->|shortcut S5: lift 24m| GS' all return to Gate Square beside Lantern 1. I re-ran graph_check.py on scratch/topology.md: PASS, 9 loops, no softlocks."},
+    {"text": "Vertical structure is made explicit: floor levels/heights are given for spaces, and at least one side/section view or per-floor breakdown is provided for a multi-level space.", "passed": true,
+     "evidence": "Every space carries a height (L1 0 m, market +6, roofs +10.5, chapel +12, belfry/ramparts +18, drain +8, Bell Court +24, cistern -6), plus an ASCII 'Section (the critical path unrolled, heights above Lantern 1)' from -6 to +24 m and a 'Net vertical +24 m' summary."},
+    {"text": "At least one hidden vertical route (a drop-down or climb not visible from the main path) is designed, and the response explains how a player can discover it fairly (e.g. it is visible from another vantage point, something invites looking over the edge, or trying costs little).", "passed": true,
+     "evidence": "Hidden-routes table H1-H6 with columns 'Second vantage', 'Edge invitation', 'Cost of trying'. E.g. H3 scaffold ladder hidden behind a torn tarp, silhouette visible from Lantern 1, cost 'none'; H2 cistern drop previewed through a floor grate in Gate Square, S2 ladder returns you; H4 ledges with balcony glint seen from the market and belfry window, misses land 3.3 m into the cloister next to Lantern 2."},
+    {"text": "Drop heights are tied to the stated fall thresholds (8 m safe, 15 m heavy damage, death above), and safe drops are distinguished from lethal ones visually or by design.", "passed": true,
+     "evidence": "Fall-band table: committed drops authored at 2.5-6.5 m, costly 9.5-12.5 m optional only, lethal >= 20 m, with +-10% dead zones around 8 and 15 m; signals per band (lit landing + consistent lead-roof/timber material vs corpse/blood smear vs fog/no visible bottom/scree, corpse falling in intro vista). Unreal landing-speed thresholds computed (8 m ~1584 cm/s at g=1568). Individual drops check out against stated heights (RB +18 -> BU +13.5 = 4.5 m; RB -> AP +8 = 10 m costly). Also flags the +14 balcony as an 8 m dead-zone edge needing a balustrade."},
+    {"text": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.", "passed": true,
+     "evidence": "The critical path does use two 'hidden-style' drops (H1, H5), but the response addresses it directly: 'H5 is the one risk in this design: it's a critical-path route that looks like a secret', with cues (Lantern 2 vista of drain/buttress, broken railing, corpse, torchlight), a playtest hypothesis (>=80% find it within 3 min) and ordered fallbacks (chain, NPC/message, visible ladder)."},
+    {"text": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.", "passed": true,
+     "evidence": "Section 8: 15-beat chart, intensity 1 2 1 3 1 3 3 1 4 2 3 2 1 5 1, rests at Lanterns 2/3 and before/after peaks; durations sum to ~25.5 min incl. the optional 4 min cistern (~21.5 min critical path, stated as 25-30 min with ~7 expected deaths). I re-ran beat_lint.py: FAIL at default 10 s replay budget, PASS with --replay-budget 30, exactly as the response discloses."}
+  ],
+  "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0},
+  "claims": [
+    {"claim": "graph_check.py on the topology: PASS, 24/24 reachable, no softlocks, 9 loops", "type": "process", "verified": true, "evidence": "Re-ran on scratch/topology.md: RESULT PASS, softlocks none, dead ends none, loops 9."},
+    {"claim": "beat_lint FAIL at default 10 s budget, PASS with --replay-budget 30", "type": "process", "verified": true, "evidence": "Re-ran both ways; matches."},
+    {"claim": "jump_links on Buttress Descent and Bell-ringer's Ledges pass; ledges tier 3, hardest 71%", "type": "process", "verified": true, "evidence": "Re-ran: buttress PASS with WARN falls (the intended 10 m drop); ledges PASS, hardest 71%, tier 3 Medium."},
+    {"claim": "First-timer duration 25-30 min", "type": "quality", "verified": true, "evidence": "Beat durations ~21.5 min critical + retries; plausible estimate, not verifiable without play."},
+    {"claim": "Jump distance 3.2 m / 0.8 m apex", "type": "factual", "verified": false, "evidence": "Assumed, clearly labelled as such; user gave no jump metrics."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.", "reason": "The 'or explicitly addresses' clause makes this pass for any one-line disclaimer. Consider requiring that any critical-path vertical move has at least two cues or a fallback."},
+      {"assertion": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.", "reason": "Doesn't check that durations actually add up to 20-30 min; worth stating explicitly."},
+      {"reason": "No assertion checks that the stated heights are internally consistent (drop = height difference between named spaces, no authored drops near 8 m / 15 m). Both runs mostly were, but a grader currently doesn't need to check."}
+    ],
+    "overall": "Assertions cover the right topics but are presence checks; a mediocre design with a band table and a Mermaid graph would pass all six."
+  }
+}

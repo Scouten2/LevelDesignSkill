@@ -1,0 +1,75 @@
+{
+  "winner": "B",
+  "reasoning": "Both answers are strong and pass every expectation: Mermaid topology with loopback shortcuts, section views with heights, fall bands tied to 8/15 m with dead zones, cued hidden routes, and paced beat charts. B wins on the 'original and memorable' axis that a senior designer would weight. Its fallen bell tower is one idea that carries the whole level: walk on it, walk inside it on its walls, exit through its underside, roll the bell down it as a shortcut, then climb the upright stump. That gives a clear 'tell a friend' moment, and B is tighter and less noisy. A is more thorough for production (vertical-connection table, Unreal landing velocities, jump spec tables, explicit fallbacks for its critical-path 'secret' drop, a boss that tests the drop lesson). But its spiral castle with a bell keep, raised bridge and an 'above you all along' lift openly echoes Undead Burg/Parish, it adds two bonfires where the user asked for one, and it is longer with more process noise. B has small flaws: a cramped ASCII section, some inconsistent jump percentages (for example 2.0 m called 80% of a 3.0 m jump), and minor height mismatches (a 4.5 m drop from +12 onto the +6 terraces). These do not outweigh its stronger concept.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 4, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 4, "formatting": 4, "usability": 5},
+      "content_score": 4.3,
+      "structure_score": 4.3,
+      "overall_score": 8.6
+    },
+    "B": {
+      "content": {"correctness": 4, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 5, "formatting": 4, "usability": 5},
+      "content_score": 4.3,
+      "structure_score": 4.7,
+      "overall_score": 9.0
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 8.6,
+      "strengths": [
+        "Very buildable: derived dimensions, Unreal fall-damage velocities, vertical-connection table with AI nav-link notes",
+        "Explicitly handles the risk of a critical-path drop that looks like a secret (H5), with ranked fallbacks and a playtest threshold",
+        "Boss phase 2 (drop into the bell pit to dodge the toll) tests the drop lesson the level teaches",
+        "Jump specs with node coordinates, % of jump and failure landings; dead-zone trap at the +14 balcony called out"
+      ],
+      "weaknesses": [
+        "The concept is close to a genre default: spiral castle, bell keep, and a lift reveal it openly takes from Undead Parish",
+        "Three bonfires against the requested single entrance checkpoint (justified, but a bigger deviation)",
+        "Long, with process noise ('Checked by script', a beat_lint FAIL passed with a relaxed budget, checker jargon)"
+      ]
+    },
+    "B": {
+      "score": 9.0,
+      "strengths": [
+        "Original and memorable core idea (a fallen tower walked on, inside and under, then climbed upright) with a clear signature moment, the bell roll",
+        "Concept development is explicit (introduce, develop, twist, conclude) and names its disorientation risk with countermeasures",
+        "Four hidden vertical routes, each with a vantage point, take-off cue, reward and loop back; four shortcuts with timings",
+        "Concise and readable; build notes say what art must keep; playtest questions have numeric pass criteria"
+      ],
+      "weaknesses": [
+        "The ASCII plan and section are cramped and hard to read",
+        "Some jump percentages don't match the stated 3.0 m jump, and a few heights don't add up (4.5 m drop from +12 to +6)",
+        "Critical-path cue risk at the crack and window is noted only in playtest questions, with no fallback ladder",
+        "Adds a second bonfire (justified, with a one-bonfire alternative)"
+      ]
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 6, "total": 6, "pass_rate": 1.0,
+      "details": [
+        {"text": "Topology diagram with a shortcut looping back to the entrance checkpoint", "passed": true},
+        {"text": "Floor heights and a section/per-floor view", "passed": true},
+        {"text": "Hidden vertical route with fair discovery explained", "passed": true},
+        {"text": "Drop heights tied to 8/15 m thresholds; safe and lethal distinguished", "passed": true},
+        {"text": "Critical path does not depend on a hidden route, or the risk is addressed", "passed": true},
+        {"text": "Beat chart covering 20-30 min with varying intensity and rests", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 6, "total": 6, "pass_rate": 1.0,
+      "details": [
+        {"text": "Topology diagram with a shortcut looping back to the entrance checkpoint", "passed": true},
+        {"text": "Floor heights and a section/per-floor view", "passed": true},
+        {"text": "Hidden vertical route with fair discovery explained", "passed": true},
+        {"text": "Drop heights tied to 8/15 m thresholds; safe and lethal distinguished", "passed": true},
+        {"text": "Critical path does not depend on a hidden route, or the risk is addressed", "passed": true},
+        {"text": "Beat chart covering 20-30 min with varying intensity and rests", "passed": true}
+      ]
+    }
+  }
+}

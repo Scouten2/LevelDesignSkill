@@ -1,0 +1,80 @@
+{
+  "winner": "B",
+  "reasoning": "Both are strong, blockout-ready designs that pass most expectations. B wins on the core ask, an original and memorable idea. Its 'gravity is altitude' ring-station premise directly rescales every stated verb: jump height and distance double per band, the grapple's role changes with height, heavies' shields can be hopped and drones become equals in the air. It escalates through five distinct uses, including a reversed gradient on the descent and a two-band finale, and ends on a well-promised signature (the engine core falling down spoke B, then the player jumping in after it). A's Metronome (a periodic spinal gun that cuts the yard, tracks the player, is entered through its muzzle and finally fired by the player) is clever and escalates well. But the idea at its core is a timed lethal lane, a pattern A itself admits is old, and it changes the player's verbs only indirectly. A is the more rigorous document: it correctly flags that 120 cm per jump and 500 cm total distance are inconsistent at default gravity (I verified about 485 cm/s take-off, about 1 s airtime, about 6.4 m per jump at sprint), and it has a coordinate plan view plus two sections. B has a minor maths slip: the time spent above a 2.2 m shield at 0.5 g is about 0.6 s, not 1.4 s. B also needs a riskier zero-g prototype. B's relative band scaling still holds whatever the real jump distance is, though, and its originality and fun outweigh A's extra rigour. The margin is narrow.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 4, "formatting": 4, "usability": 5},
+      "content_score": 5.0,
+      "structure_score": 4.3,
+      "overall_score": 8.6
+    },
+    "B": {
+      "content": {"correctness": 4, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 5, "formatting": 5, "usability": 4},
+      "content_score": 4.3,
+      "structure_score": 4.7,
+      "overall_score": 8.8
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 8.6,
+      "strengths": [
+        "Catches the real inconsistency between the stated jump height and distance, and designs every grapple-only gate around height so the design holds either way",
+        "Coordinate plan view, two sections, floor planes, a lane kill-volume spec and a BP_Metronome implementation note: very buildable",
+        "Clear escalation from fearing the beat to using it, being hunted by it, entering it and finally firing it; the muzzle-grapple timeline is worked through in seconds",
+        "Strong kill criteria, a cut list and a day-by-day blockout order with the riskiest part (the Turn) first"
+      ],
+      "weaknesses": [
+        "The central idea is a periodic lethal lane, a genre-familiar hazard; it changes timing more than how the player's verbs work",
+        "The finale ('you fire the superweapon at the carrier') is a common genre closer",
+        "Dense and table-heavy; the originality section spends words on famous levels"
+      ]
+    },
+    "B": {
+      "score": 8.8,
+      "strengths": [
+        "A highly original systemic idea that rescales every verb (jump, grapple, slide-flank) and changes how each enemy type plays",
+        "Five distinct developments, each adding a variable: introduce, combat use, air combat vs drones, 0 g twist, reversed gradient, two-band finale",
+        "Signature core-fall moment promised in the opening vista; gauge modules (3.6 m rack, 7.5 m gap) let players read their own weight from objects they already know",
+        "Clear risk handling: zero-g gym first, a fallback to 0.05 g, and a paper play-through that found and fixed real issues (the grapple skipping the lesson, a drop on the damage threshold)"
+      ],
+      "weaknesses": [
+        "Doesn't notice the contradiction in the stated jump metrics; fall-damage values are invented (though it flags them)",
+        "Minor numeric error: hang time above a 2.2 m shield at 0.5 g is about 0.6 s, not 1.4 s",
+        "Zero-g movement adds a new movement system, contradicting its own 'no new system' claim, and is costly; only a schematic section and a flowchart, with no plan view per space"
+      ]
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 6,
+      "total": 7,
+      "pass_rate": 0.86,
+      "details": [
+        {"text": "Central idea stated in one specific sentence", "passed": true},
+        {"text": "Central idea uses a stated verb to change movement or reading of space", "passed": false},
+        {"text": "Idea developed through 4+ distinct beats, each adding something new", "passed": true},
+        {"text": "Beat chart covers 15-20 min, alternating combat, traversal and rest", "passed": true},
+        {"text": "Key dimensions numeric and tied to the stated metrics", "passed": true},
+        {"text": "Topology diagram, plan or section usable for blockout", "passed": true},
+        {"text": "Signature moment named and foreshadowed", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 7,
+      "total": 7,
+      "pass_rate": 1.0,
+      "details": [
+        {"text": "Central idea stated in one specific sentence", "passed": true},
+        {"text": "Central idea uses a stated verb to change movement or reading of space", "passed": true},
+        {"text": "Idea developed through 4+ distinct beats, each adding something new", "passed": true},
+        {"text": "Beat chart covers 15-20 min, alternating combat, traversal and rest", "passed": true},
+        {"text": "Key dimensions numeric and tied to the stated metrics", "passed": true},
+        {"text": "Topology diagram, plan or section usable for blockout", "passed": true},
+        {"text": "Signature moment named and foreshadowed", "passed": true}
+      ]
+    }
+  }
+}
