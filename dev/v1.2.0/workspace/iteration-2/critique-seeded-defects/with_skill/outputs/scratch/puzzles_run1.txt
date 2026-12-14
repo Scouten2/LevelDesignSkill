@@ -1,0 +1,104 @@
+### puzzle1
+   0123456
+00|#######
+01|#-----#
+02|#-@$-.#
+03|#-----#
+04|#######
+grid_lint: puzzle legend, 7x5 (cols x rows) - PASS
+  [ok] rectangular: all rows 7 wide
+  [ok] known_glyphs: all glyphs in the puzzle legend
+  [ok] one_player_start: found 1 player start(s) (@+) at (2,2)
+  [ok] box_goal_balance: 1 boxes, 1 goals
+  [ok] closed: player region is sealed
+  counts: #=20 $=1 -=12 .=1 @=1
+Not modelled: playability, solvability or reachability (use grid_puzzle_solve.py / platformer_reach.py), glyph semantics beyond counts, objects stacked on special tiles (no combined glyphs), anything written outside the grid except key-object lines.
+grid_puzzle_solve: SOLVABLE
+  engine: push-level A* (push-optimal; moves minimised among push-optimal solutions)
+  size 7x5, boxes 1, goals 1
+  rules detected: push; forbidden: none; used in solution: push
+  pushes 2, moves 2 (pushes optimal; moves fewest among push-optimal solutions)
+  solution: RR
+  nodes expanded 2, 0.00 s
+  metrics (Jarusek & Pelanek proxies, for ordering levels):
+    counter-intuitive pushes: 0
+    box changes: 0 (minimum over all solutions); entanglement excess: 0 [boxes starting off a goal = 1]
+    first-move traps: 2 of 4 first pushes ((3,2)U (3,2)D)
+    dead-end ratio: 0.636 (undo need, not difficulty); states explored 4
+    moves per cell: 0.057
+  solution classes (up to reordering): 1
+    class 1: (3,2)R (4,2)R
+Not modelled: real-time elements, pulling/other push variants, multiple avatars, objects starting on ice/switch/key tiles, undo cost, readability; difficulty metrics are proxies validated only on 4-box Sokoban.
+### puzzle2
+   0123456
+00|#######
+01|#.--###
+02|#-#-###
+03|#-$$-@#
+04|#-#-###
+05|#.--###
+06|#######
+grid_lint: puzzle legend, 7x7 (cols x rows) - PASS
+  [ok] rectangular: all rows 7 wide
+  [ok] known_glyphs: all glyphs in the puzzle legend
+  [ok] one_player_start: found 1 player start(s) (@+) at (5,3)
+  [ok] box_goal_balance: 2 boxes, 2 goals
+  [ok] closed: player region is sealed
+  counts: #=34 $=2 -=10 .=2 @=1
+Not modelled: playability, solvability or reachability (use grid_puzzle_solve.py / platformer_reach.py), glyph semantics beyond counts, objects stacked on special tiles (no combined glyphs), anything written outside the grid except key-object lines.
+grid_puzzle_solve: UNSOLVABLE
+  engine: push-level A* (push-optimal; moves minimised among push-optimal solutions)
+  size 7x7, boxes 2, goals 2
+  rules detected: push; forbidden: none; used in solution: -
+  nodes expanded 1, 0.00 s
+  metrics (Jarusek & Pelanek proxies, for ordering levels):
+    counter-intuitive pushes: n/a
+    box changes: n/a (n/a); entanglement excess: n/a
+    first-move traps: 0 of 0 first pushes
+    dead-end ratio: 1.0 (undo need, not difficulty); states explored 1
+    moves per cell: n/a
+  solution classes (up to reordering): 0
+Not modelled: real-time elements, pulling/other push variants, multiple avatars, objects starting on ice/switch/key tiles, undo cost, readability; difficulty metrics are proxies validated only on 4-box Sokoban.
+### puzzle3
+   012345678
+00|#########
+01|#----#-##
+02|#--#----#
+03|#----#--#
+04|#--@###-#
+05|#-#---$-#
+06|#--$-.-.#
+07|#########
+grid_lint: puzzle legend, 9x8 (cols x rows) - PASS
+  [ok] rectangular: all rows 9 wide
+  [ok] known_glyphs: all glyphs in the puzzle legend
+  [ok] one_player_start: found 1 player start(s) (@+) at (3,4)
+  [ok] box_goal_balance: 2 boxes, 2 goals
+  [ok] closed: player region is sealed
+  counts: #=38 $=2 -=29 .=2 @=1
+Not modelled: playability, solvability or reachability (use grid_puzzle_solve.py / platformer_reach.py), glyph semantics beyond counts, objects stacked on special tiles (no combined glyphs), anything written outside the grid except key-object lines.
+grid_puzzle_solve: SOLVABLE
+  engine: push-level A* (push-optimal; moves minimised among push-optimal solutions)
+  size 9x8, boxes 2, goals 2
+  rules detected: push; forbidden: none; used in solution: push
+  pushes 4, moves 23 (pushes optimal; moves fewest among push-optimal solutions)
+  solution: llddrRRurRllluururrdrdD
+  nodes expanded 8, 0.00 s
+  metrics (Jarusek & Pelanek proxies, for ordering levels):
+    counter-intuitive pushes: 0
+    box changes: 1 (minimum over all solutions); entanglement excess: 0 [boxes starting off a goal = 2]
+    first-move traps: 0 of 4 first pushes
+    dead-end ratio: 0.409 (undo need, not difficulty); states explored 79
+    moves per cell: 0.319
+  solution classes (up to reordering): 1
+    class 1: (6,5)R (7,5)D; (3,6)R (4,6)R
+Not modelled: real-time elements, pulling/other push variants, multiple avatars, objects starting on ice/switch/key tiles, undo cost, readability; difficulty metrics are proxies validated only on 4-box Sokoban.
+grid_puzzle_solve: SOLVABLE
+  engine: push-level A* (push-optimal; moves minimised among push-optimal solutions)
+  size 9x8, boxes 2, goals 2
+  rules detected: push; forbidden: none; used in solution: push
+  pushes 4, moves 23 (pushes optimal; moves fewest among push-optimal solutions)
+  solution: llddrRRurRllluururrdrdD
+  nodes expanded 8, 0.00 s
+  intended: legal, solves in 43 moves / 10 pushes; SHORTCUT: optimum is 4 pushes / 23 moves (shorter by 6 pushes, 20 moves)
+Not modelled: real-time elements, pulling/other push variants, multiple avatars, objects starting on ice/switch/key tiles, undo cost, readability; difficulty metrics are proxies validated only on 4-box Sokoban.
