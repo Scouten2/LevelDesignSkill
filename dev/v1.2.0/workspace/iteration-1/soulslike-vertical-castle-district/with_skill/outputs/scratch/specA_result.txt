@@ -1,0 +1,39 @@
+jump_links: specA_stump.md  (13 nodes, 22 links, units m)
+link             move          gap   rise    use  band     notes
+SA->G            walk            -      -     0%  intro    critical
+G->SA            walk            -      -     0%  intro    
+G->F18           walk            -      -     0%  intro    critical
+F18->G           walk            -      -     0%  intro    
+F18->L20         walk            -      -     0%  intro    critical
+L20->F18         walk            -      -     0%  intro    
+L20->B21         jump         1.75    0.5    70%  routine  critical, across, replay 0
+B21->L22         jump         1.65    0.5    66%  routine  critical, across, replay 1
+L22->F24         walk            -      -     0%  intro    critical
+F24->L22         walk            -      -     0%  intro    
+F24->C30         ladder          0      6     0%  intro    
+C30->F24         ladder          0     -6     0%  intro    
+C30->BB          jump         1.65      0    55%  routine  across, replay 0
+BB->CN           jump            2    0.5    80%  skill    across, replay 1
+F24->CR          walk            -      -     0%  intro    critical
+CR->F24          walk            -      -     0%  intro    
+CR->CL           ladder        0.5     -6     0%  intro    
+CL->SA           walk            -      -     0%  intro    
+SA->CL           walk            -      -     0%  intro    
+CR->YD           drop          0.5     -6     0%  intro    critical, fall:committed
+CN->F24          drop            0   -6.5     0%  intro    fall:committed
+BB->F24          drop            0     -6     0%  intro    fall:committed
+PASS  consistency
+PASS  reachability
+PASS  critical-max
+PASS  softlock
+PASS  respawn
+PASS  fail-stated
+PASS  falls
+PASS  depth-axis
+PASS  skip-scan
+PASS  visibility
+Easiest route: SA -walk-> G -walk-> F18 -walk-> L20 -jump-> B21 -jump-> L22 -walk-> F24 -walk-> CR -drop-> YD
+Hardest link 70%; longest rest-free chain > 75%: 0; techniques: jump
+Tier estimate [convention]: 2 Easy (hardest link 70%); calibrate in a gym
+Not modelled: walls and ceilings between nodes (the skip scan assumes open air: list blocked pairs), sightlines (Visible from is taken as written), camera occlusion, lift and mover timing beyond the Window column, momentum, air control and speed boosts beyond the parabola, readability of surfaces, input precision and latency; numbers are only as good as the table.
+RESULT: PASS

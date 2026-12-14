@@ -1,0 +1,32 @@
+jump_links: specB_corbel.md  (9 nodes, 15 links, units m)
+link             move          gap   rise    use  band     notes
+SPN->SPE         walk            -      -     0%  intro    
+SPE->SPN         walk            -      -     0%  intro    
+SPN->CB1         drop            0   -3.5     0%  intro    fall:committed
+CB1->CB2         walk            -      -     0%  intro    
+CB2->CB1         walk            -      -     0%  intro    
+CB2->DB          jump         2.55     -1    69%  routine  across, replay 0
+DB->AT           walk            -      -     0%  intro    critical
+AT->DB           walk            -      -     0%  intro    
+AT->ST           walk            -      -     0%  intro    
+SH->ST           drop         5.75   -5.5     0%  intro    fall:committed
+ST->SPN          walk            -      -     0%  intro    
+MT->SPN          walk            -      -     0%  intro    
+SPE->CB2         drop          3.5   -2.3     0%  intro    fall:committed
+SPE->CB1         drop          6.5   -5.3     0%  intro    fall:committed
+SPE->DB          sprint_jum   5.13   -3.3    79%  skill    across, replay 0
+PASS  consistency
+PASS  reachability
+PASS  critical-max
+PASS  softlock
+PASS  respawn
+PASS  fail-stated
+PASS  falls
+PASS  depth-axis
+PASS  skip-scan
+PASS  visibility
+Easiest route: SPN -drop-> CB1 -walk-> CB2 -jump-> DB -walk-> AT
+Hardest link 69%; longest rest-free chain > 75%: 0; techniques: jump
+Tier estimate [convention]: 2 Easy (hardest link 69%); calibrate in a gym
+Not modelled: walls and ceilings between nodes (the skip scan assumes open air: list blocked pairs), sightlines (Visible from is taken as written), camera occlusion, lift and mover timing beyond the Window column, momentum, air control and speed boosts beyond the parabola, readability of surfaces, input precision and latency; numbers are only as good as the table.
+RESULT: PASS

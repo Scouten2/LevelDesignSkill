@@ -23,6 +23,11 @@ def fix(name):
 
 
 class TestJumpLinks(unittest.TestCase):
+    def test_far_high_pair_not_makeable(self):
+        # a ledge above jump height AND far away must not be flagged as "looks makeable"
+        code, d, c = run(fix("far_high.md"))
+        self.assertEqual(c["skip-scan"]["status"], "PASS", c["skip-scan"])
+
     def test_worked_example_passes(self):
         code, d, c = run(EXAMPLE)
         self.assertEqual(code, 0, c)

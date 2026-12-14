@@ -385,7 +385,10 @@ def usage(m, gap, rise):
     """(fraction of the move used, the move's reach at this rise)."""
     if m["type"] == "jump":
         if rise > m["height"] + EPS:
-            return rise / m["height"], 0.0
+            # out of reach by height; a far-away target is also out of reach by distance, so
+            # report the larger of the two (otherwise distant high ledges read as "makeable")
+            flat = reach(m, 0.0)
+            return max(rise / m["height"], gap / flat if flat > EPS else 0.0), 0.0
         r = reach(m, rise)
         p = gap / r
         if not m["gate"]:

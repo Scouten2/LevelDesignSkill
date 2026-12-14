@@ -43,7 +43,7 @@ Use when the user gives a level description, map image, screenshots, video notes
 | Storytelling | "What happened here" readable from ≥3 associated props, on or framed from the critical path |
 | Accessibility | Run the checklist in `accessibility.md` |
 
-**Step 5 — Output.** Lead with the **top 3 issues by player impact**, then secondary notes, then what works (so it's kept). Each issue:
+**Step 5 — Output.** Open with a one-line verdict the user can act on ("not ready for Friday: 3 blockers, all cheap to fix" / "ready, with two cheap fixes"). Then the **top issues in this order**: (1) anything that can **harm a player or tester** (photosensitive flashing, motion-sickness triggers: `accessibility.md`), however small the design change; (2) **blockers** (unsolvable, unreachable, softlock, progress gated by a cue some players can't perceive); (3) the rest **by player impact**. Then secondary notes, then what works (so it's kept). When a fix changes a grid, show the fixed grid with a column ruler and row indices (`grid-conventions.md`) and the script result for it. Each issue:
 
 ```
 ### <N>. <Problem in one line>

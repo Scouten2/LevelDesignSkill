@@ -85,7 +85,7 @@ Invoke as `python3 -I scripts/<name>.py --help`. Exit codes: 0 pass, 1 fail, 2 b
 - **Grids:** per [references/grid-conventions.md](references/grid-conventions.md): size and scale first, `(col,row)` origin top-left, ruler + row indices for display, legend, key-object list. Multi-floor spaces also get a section (side) view.
 - **Dimensions:** always with units and the metric they derive from ("door 1.3 m = player width × 1.6").
 - **Verification lines:** "Verified by `grid_puzzle_solve.py`: …" or "Hand-traced, not machine-verified."
-- **Critiques:** problem → evidence → player impact → fix → cost (cheap / medium / expensive).
+- **Critiques:** a one-line go/no-go verdict first; then safety issues (flashing, motion sickness) before blockers before everything else; each as problem → evidence → player impact → fix → cost (cheap / medium / expensive).
 - **Revisions:** show a diff of what moved and why, not a silently retyped map.
 - **Evidence:** cite frameworks briefly when they help the user learn more; treat [convention] numbers as tunable defaults, and never present them as research findings.
 
