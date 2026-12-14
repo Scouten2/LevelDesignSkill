@@ -1,0 +1,70 @@
+{
+  "winner": "A",
+  "reasoning": "Both answers list the same ten Taylor principles correctly, describe #7 as player-controlled difficulty via risk/reward routes, and give the same core flash rules (3 per second sliding window, 10% luminance change, ~20%/25% area, saturated red, patterns, Harding test). B frames its flash table as 'You fail if all of these are true at once', which is logically wrong: red flashes, patterns and long-duration flicker are separate failure conditions, not conjuncts with frequency and area. A team building a storm controller from that could misread the rules. A also adds a strong design-side point B lacks: lightning must never be the only way gameplay information is delivered (second channel via sound or persistent light), so a toned-down flash hides nothing. B has nice touches (Burnout Paradise example for #7, red emergency lighting, brightest display settings, release-blocking rule), so the margin is narrow. A's 'talk tip' about #7 being misquoted is slightly redundant.",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 5, "formatting": 5, "usability": 4},
+      "content_score": 5.0,
+      "structure_score": 4.7,
+      "overall_score": 9.7
+    },
+    "B": {
+      "content": {"correctness": 4, "completeness": 5, "accuracy": 4},
+      "structure": {"organization": 4, "formatting": 5, "usability": 5},
+      "content_score": 4.3,
+      "structure_score": 4.7,
+      "overall_score": 9.0
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 9.7,
+      "strengths": [
+        "Accurate principle titles with concise, faithful explanations; #7 correctly framed as risk/reward routes, not difficulty settings",
+        "Flash table covers definition, frequency, area (XAG 20% and WCAG 25%/10 degrees), red, patterns, duration",
+        "Lightning-specific advice: multi-stroke pulses, cross-source counting, night-scene worst case",
+        "Says gameplay must not depend on the flash and to give a second channel",
+        "Default must pass; toggle is extra; verify with Harding after the lighting pass"
+      ],
+      "weaknesses": [
+        "Talk tip about #7 being misquoted repeats the earlier caveat",
+        "Gives no concrete example for #7 such as a specific game's shortcut routes"
+      ]
+    },
+    "B": {
+      "score": 9.0,
+      "strengths": [
+        "Same accurate ten principles, with the Burnout Paradise example for #7",
+        "Notes red emergency lighting relevance, testing at the brightest shipped display settings, and failing flashes blocking release",
+        "Clear practical lightning guidance (stroke counting, strike spacing, reducing flash area or delta)"
+      ],
+      "weaknesses": [
+        "'You fail if all of these are true at once' wrongly makes red, pattern and duration rules conjunctive with frequency and area",
+        "No point about not using the flash as the only carrier of gameplay information"
+      ]
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 5, "total": 5, "pass_rate": 1.0,
+      "details": [
+        {"text": "Taylor's difficulty principle described as player-controlled difficulty, not settings", "passed": true},
+        {"text": "Flashes should not exceed about 3 per second", "passed": true},
+        {"text": "Area limit or luminance-change definition mentioned", "passed": true},
+        {"text": "Saturated red, Harding test, or photosensitivity toggle mentioned", "passed": true},
+        {"text": "No fabricated direct quotes attributed to Taylor", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 5, "total": 5, "pass_rate": 1.0,
+      "details": [
+        {"text": "Taylor's difficulty principle described as player-controlled difficulty, not settings", "passed": true},
+        {"text": "Flashes should not exceed about 3 per second", "passed": true},
+        {"text": "Area limit or luminance-change definition mentioned", "passed": true},
+        {"text": "Saturated red, Harding test, or photosensitivity toggle mentioned", "passed": true},
+        {"text": "No fabricated direct quotes attributed to Taylor", "passed": true}
+      ]
+    }
+  }
+}

@@ -91,6 +91,8 @@ Prevalence of photosensitive epilepsy is about 1 in 4,000, and "eliminating game
 | Patterns | High-contrast alternating bands or grids (contrast difference > 10%) over about 20% of the screen fail |
 | Duration | Lower-intensity flashing can still fail if it continues for an extended period (XAG 118) |
 
+Each row is its own test: content fails if **any one** of them fails (the general-flash rule, the red-flash rule, a harmful pattern, or a long low-intensity run), not only when all fail together. And design so that toning flashes down hides nothing: a flash (lightning that reveals the path, a muzzle flash that shows an enemy) must never be the **only** channel for gameplay information; pair it with sound or a steady light so the reduce-flashing setting costs no information.
+
 Level sources to audit: scripted lightning, strobing alarms, muzzle flashes in dark rooms, explosions, flickering lights, emergency beacons, fast light cuts, striped grates, fences and stair textures filling the view. Fix by slowing to ≤3 Hz, cutting luminance change below 10%, shrinking the flashing area, or removing saturated red. Verify with the Harding FPA test (an implementation of Ofcom's guidelines) or equivalent at G4. A mandatory flash above threshold is a rubric blocker (`review-rubric.md`).
 
 ## 8. Reference implementations

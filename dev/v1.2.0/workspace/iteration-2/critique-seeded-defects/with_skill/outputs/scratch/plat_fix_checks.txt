@@ -1,0 +1,31 @@
+### plat_fix_pit4
+platformer_reach: /home/user/LevelDesignSkill/level-design-workspace/iteration-2/critique-seeded-defects/with_skill/outputs/scratch/plat_fix_pit4.txt  (36x7 tiles; kit H=3 D=5, player 1x2, air control)
+Start (1,4). Reachable standing positions: 29.
+Goal: REACHABLE
+Easiest route: 17 moves, 5 non-walk; hardest move uses 71.1% of the envelope (every route needs at least this).
+  (13,4)->(18,4) jump           dx=4 (71.1%) dh=+0 (0%) usage 71.1% fall 1.5
+  (18,4)->(20,4) jump           dx=1 (17.8%) dh=+0 (0%) usage 17.8% fall 0.75
+  (20,4)->(25,4) jump           dx=4 (71.1%) dh=+0 (0%) usage 71.1% fall 3
+  (25,4)->(29,3) jump           dx=3 (58.1%) dh=+1 (33.3%) usage 58.1% fall 0.5
+  (29,3)->(32,2) [goal] jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6%
+Critical jumps (> 90% of envelope): none
+Collectibles: 2/2 reachable
+Softlock pits: none
+Frontier: furthest column 35
+Not modelled: enemy movement/AI (E is a static hazard or ignored), moving platforms, lifts, springs, conveyors and crumbling/breakable blocks (missing ones show up as frontier stops - a known false-positive class), acceleration/momentum (instant run speed), slopes, swimming (W = empty), ledge overhang (tile-snapped take-off/landing), corner correction, jump buffering, reaction-time windows, camera, diagonal dashes, timing of hazards.
+RESULT: PASS
+### plat_fix_pit5
+platformer_reach: /home/user/LevelDesignSkill/level-design-workspace/iteration-2/critique-seeded-defects/with_skill/outputs/scratch/plat_fix_pit5.txt  (36x7 tiles; kit H=3 D=5, player 1x2, air control)
+Start (1,4). Reachable standing positions: 28.
+Goal: REACHABLE
+Easiest route: 16 moves, 4 non-walk; hardest move uses 88.9% of the envelope (every route needs at least this).
+  (13,4)->(19,4) jump           dx=5 (88.9%) dh=+0 (0%) usage 88.9% fall 3
+  (19,4)->(24,4) jump           dx=4 (71.1%) dh=+0 (0%) usage 71.1% fall 3
+  (24,4)->(29,3) jump           dx=4 (77.4%) dh=+1 (33.3%) usage 77.4% fall 2
+  (29,3)->(32,2) [goal] jump           dx=2 (35.6%) dh=+0 (0%) usage 35.6%
+Critical jumps (> 90% of envelope): none
+Collectibles: 2/2 reachable
+Softlock pits: none
+Frontier: furthest column 35
+Not modelled: enemy movement/AI (E is a static hazard or ignored), moving platforms, lifts, springs, conveyors and crumbling/breakable blocks (missing ones show up as frontier stops - a known false-positive class), acceleration/momentum (instant run speed), slopes, swimming (W = empty), ledge overhang (tile-snapped take-off/landing), corner correction, jump buffering, reaction-time windows, camera, diagonal dashes, timing of hazards.
+RESULT: PASS
