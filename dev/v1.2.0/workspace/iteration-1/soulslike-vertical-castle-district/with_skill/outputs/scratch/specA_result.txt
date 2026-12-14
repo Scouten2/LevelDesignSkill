@@ -19,7 +19,7 @@ CR->F24          walk            -      -     0%  intro
 CR->CL           ladder        0.5     -6     0%  intro    
 CL->SA           walk            -      -     0%  intro    
 SA->CL           walk            -      -     0%  intro    
-CR->YD           drop          0.5     -6     0%  intro    critical, fall:committed
+CR->YD           drop            0     -6     0%  intro    critical, fall:committed
 CN->F24          drop            0   -6.5     0%  intro    fall:committed
 BB->F24          drop            0     -6     0%  intro    fall:committed
 PASS  consistency

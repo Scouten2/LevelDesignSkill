@@ -11,4 +11,5 @@
 | 9 | Climb to the Sacristy, BF2 | climb up; bell-kick shortcut S3 offered | 1 | relief | 0 | y | 0 | 0 | BF2 | 1:30 | bonfire on high ground; tube mouth and bell visible |
 | 10 | Stump climb | idea: conclude (same tower upright) | 4 | determination | 0 | y | 1 | 20 | | 3:00 | windows look down the fallen half; bell-frame beam lit |
 | 11 | Cloister roof: arena preview, kick ladder S4 | rest before boss | 1 | dread, readiness | 0 | y | 0 | 0 | | 1:00 | whole yard visible; ladder kick prompt |
-| 12 | Bell-Warden in the Bell Yard | boss: height and drops | 5 | exhilaration | 0 | n | 3 | 25 | | 4:00 | drop-in commit; boss shadow under leaps |
+| 12 | Bell-Warden in the Bell Yard | boss: height and drops | 5 | exhilaration | 0 | y: floor vs cloister ramps, when to drop | 3 | 25 | | 4:00 | drop-in commit; boss shadow under leaps |
+| 13 | Yard gate opens to BF2; the Close beyond | cool-down, loop closes | 1 | triumph | 0 | y | 0 | 0 | | 0:45 | gate light; BF2 visible through it |

@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Each course lists its jumps with numeric distances (and height changes) in units, and no jump exceeds what the stated kit can make.",
+      "passed": true,
+      "evidence": "Every course has a jump table with Gap and Rise in units plus a block table with sizes and X/Y/Z. Grader script recomputed every edge-to-edge gap and rise from the block coordinates (all match the tables) and checked each against reach = 120*(1+sqrt(1-h/H)) with H=56 (jump) / 65 (crouch-jump): no jump exceeds the kit. Tightest: Hard H3->H4 216u flat (90%), H1->H2 and F1->F2 176u at +32 (89% of 199u). Crouch-jump rises are 60-62u (<= 65). Skill's jump_links.py on the run's scratch tables t1/t3/t5.md: RESULT PASS, reachability PASS for all three."
+    },
+    {
+      "text": "Difficulty rises from easy to hard on more than one dial, such as chained jumps without rest, number of techniques, timing, or checkpoint density, not only by widening gaps.",
+      "passed": true,
+      "evidence": "'How the three differ' table varies hardest jump (50/80/90%), techniques (run+jump -> +crouch-jump and ladders-into-jumps -> everything mixed off crumbling blocks), block tops (128-256 / 128 / 64-96u), hard jumps in a row (none / never 2 above 75% / 5-jump runs), timing (none / 2 s crumble / 0.8 s crumble), checkpoints (every 3-4 / 4-5 / 5 jumps). States explicitly 'Hard isn't Easy with wider gaps.' Tables confirm: Hard has 9 of 14 jumps above 75%, 4 crumbling blocks."
+    },
+    {
+      "text": "The easy course keeps its jumps well inside the kit (most gaps clearly below the 240-unit maximum) and needs no technique beyond running jumps.",
+      "passed": true,
+      "evidence": "Easy gaps are 64-120u, all <= 50% of the move (verified: max 120u flat = 50%; rises <= +24u). 'No crouch-jump is needed anywhere, on purpose.' The only non-jump element is one 96u ladder, which is basic movement in the stated kit rather than a technique."
+    },
+    {
+      "text": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.",
+      "passed": true,
+      "evidence": "Shared rule: teleport floor under everything, trigger above room floor, lands player facing forward. Each jump row has a 'Miss ->' column; checked every row: each miss teleports to the most recent checkpoint (e.g. Easy CP1->A4 'tp CP1', BAL->A8 'tp CP2'; Hard CP2->F1 'tp CP2'). Checkpoint density per course stated in the comparison table. jump_links.py respawn and fail-stated checks PASS on all three."
+    },
+    {
+      "text": "The response says how to calibrate or verify the tiers (for example a gap-ladder test map or a checker run), and does not claim the tiers are exact.",
+      "passed": true,
+      "evidence": "'240 is your maximum, not the distance players make 9 times in 10... Build a gap-ladder test room first (gaps of 120 / 180 / 216 / 230 / 240 u, rises of 40 / 56 / 62 / 65 u)'; 'Test the kit first... If they aren't, shrink Hard's gaps proportionally'; playtest targets labelled 'hypotheses to check'; tiers given as 'estimated tier'; a 'What I checked and what I didn't' section lists unmodelled factors."
+    }
+  ],
+  "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0},
+  "timing": {"executor_duration_seconds": 379.1, "total_duration_seconds": 379.1},
+  "claims": [
+    {"claim": "Checked by script: completable, estimated tiers 1, 3 and 5", "type": "process", "verified": true, "evidence": "Re-ran skill-snapshot jump_links.py on scratch/t1.md, t3.md, t5.md: RESULT PASS for each; consistency, reachability, respawn, fail-stated all PASS."},
+    {"claim": "Easy: every jump at or below 50%", "type": "factual", "verified": true, "evidence": "Recomputed: max is BAL->A8 120u flat = 50%."},
+    {"claim": "Medium: never two jumps above 75% in a row", "type": "factual", "verified": true, "evidence": "Only B6->CP2 (77%) and B9->B10 (80%) exceed 75%, and they are not consecutive."},
+    {"claim": "Hard: 9 of the 14 jumps are above 75%", "type": "factual", "verified": false, "evidence": "The Hard table lists 16 rows (15 jumps + 1 ladder); jumps above 75% are S->H1, H1->H2, H3->H4, L2->K1, K1->K2, K4->CP2, CP2->F1, F1->F2, F3->F4 = 9 of 15 jumps, so the '14' count is slightly off. Minor."},
+    {"claim": "A rise of 32u cuts reach to about 199u", "type": "factual", "verified": true, "evidence": "120*(1+sqrt(1-32/56)) = 198.6u."},
+    {"claim": "Block coordinates match the listed gaps", "type": "factual", "verified": true, "evidence": "Grader script recomputed all edge-to-edge gaps and rises from the block tables: zero mismatches."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The easy course keeps its jumps well inside the kit ... and needs no technique beyond running jumps.", "reason": "'No technique beyond running jumps' is ambiguous about ladders, which are part of the stated kit; both runs use ladders on Easy. Say 'no crouch-jump' explicitly if that is the intent."},
+      {"assertion": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.", "reason": "Easy to satisfy with a one-line 'teleport floor returns you to the checkpoint'. It does not check whether a miss can land somewhere un-triggered (e.g. on an earlier pad), which is the real failure mode in overlapping 3D layouts."}
+    ],
+    "overall": "Assertions are reasonable and checkable; assertion 1 is the most discriminating since it can be verified numerically. No assertion checks for unintended skips between nearby blocks, which both runs had to handle."
+  }
+}

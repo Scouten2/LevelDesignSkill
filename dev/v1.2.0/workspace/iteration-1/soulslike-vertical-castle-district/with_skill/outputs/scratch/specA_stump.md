@@ -32,7 +32,7 @@
 | CN | secret, reward | 8.5x2 | 118 | 26.4 | 30.5 | BB, SA | crown nest at the break |
 | CR | rest | 36x3 | 142 | 49 | 18 | F24 | cloister-roof gallery, arena preview |
 | CL | | 4x4 | 126 | 53 | 12 | SA, CR | Close below the cloister ladder |
-| YD | goal | 36x34 | 142 | 30 | 12 | CR | Bell Yard boss arena |
+| YD | goal | 40x38 | 144 | 30 | 12 | CR | Bell Yard boss arena |
 
 ## Links
 

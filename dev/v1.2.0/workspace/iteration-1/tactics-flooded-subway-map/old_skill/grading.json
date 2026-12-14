@@ -1,0 +1,24 @@
+{
+  "expectations": [
+    {"text": "A top-down map is provided with a stated size in tiles and a legend, and its rows are consistent in width.", "passed": true, "evidence": "ASCII map stated as 'grid 40x20 (cols x rows)' with a glyph legend table. I extracted the 20 rows: all exactly 40 chars, and every glyph used (# - / : ; @ E H O T ^ d e g h o s x ~) appears in the legend. Spot-checked 23 named coordinates (hostages (24,9)/(33,16), all 8 enemies, ladders, doors, breaker (25,18)) - all match the grid."},
+    {"text": "Cover placement is described or shown so that there are at least two distinct approach routes to the hostages, with flanking opportunities.", "passed": true, "evidence": "Collapsed slab (29-30, 8-11) splits the platform into north and south lanes; north and south flooded track beds act as covered flanking trenches ('full cover against anyone on the platform'), with ladders at named tiles; turn 2 'a soldier who takes the ladder (14,4) into the north track bed gets onto Pod 1's flank'; train rear door (28,16) as a south-trench approach to H2. Full/half cover O/o placed throughout."},
+    {"text": "The 8-turn limit is analysed against movement/distances (e.g. tiles per move, turns needed to reach the hostages and extract), not just stated.", "passed": true, "evidence": "States 7 tiles/move, 14/dash; route-length table (Deploy->H1 29, Deploy->H2 37, H2->EVAC B 10, H2->EVAC A 37 '~3 dash turns, too late'); full route 58 tiles = ~52% of 8-turn max movement, ~1 turn slack; flood deadlines (T4/T6) tied to split plan. My BFS with water cost 2 gives Deploy->H1 29 (matches), Deploy->H2 38 (claimed 37), close enough given their ladder rules."},
+    {"text": "Enemy groups and any reinforcements are placed or telegraphed so the player can anticipate them (not unannounced spawns behind the squad).", "passed": true, "evidence": "Three pods placed at exact tiles with activation lines at cols 6/14/23 (one pod at a time); reinforcements: 'At the end of the enemy phase on turn 4, a red strobe and hatch noise mark the shaft... turn 5, 2 troopers drop onto the gantry next to EVAC B. They don't act until... turn 6' - ahead of the squad, at a known evac zone."},
+    {"text": "The flooded terrain or elevation is used as a gameplay factor (movement cost, cover, sightlines or high ground), not just decoration.", "passed": true, "evidence": "Shallow water 2 move/tile, deep water swim 3/tile with no shooting and blocks carried hostages; rising flood (east T4, mid T6) is the timer that closes routes; trenches give cover vs platform and reduced spotting; gantry tier +1 high ground sees into trenches; breaker box electrifies south water."}
+  ],
+  "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0},
+  "timing": {"executor_duration_seconds": 478.8, "total_duration_seconds": 478.8},
+  "claims": [
+    {"claim": "Grid is 40x20 and rectangular, uses only legend glyphs", "type": "factual", "verified": true, "evidence": "Checked: 20 rows x 40 cols, all glyphs in legend."},
+    {"claim": "2 hostages and 8 enemies", "type": "factual", "verified": true, "evidence": "Counted 2 'h' and 8 'e' at the listed coordinates."},
+    {"claim": "Route lengths Deploy->H1 29, Deploy->H2 37, H2->EVAC B 10", "type": "factual", "verified": true, "evidence": "Independent BFS (water cost 2, no ladder restriction) gives 29, 38, 11-12; small differences attributable to their ladder/gantry rules."},
+    {"claim": "Activation lines at cols 6, 14, 23 from a 12-tile LOS script", "type": "factual", "verified": false, "evidence": "Not independently recomputed; scratch/sight.txt exists as evidence of a check."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The 8-turn limit is analysed against movement/distances", "reason": "Passes on any route table; it doesn't require the numbers to be correct or the timer to be shown as tight-but-feasible. Consider requiring that stated distances match the map within a tolerance and that slack is quantified."},
+      {"assertion": "Cover placement ... at least two distinct approach routes", "reason": "Easy to satisfy by prose; could require the routes to be traceable on the grid (named tiles) and both actually walkable."}
+    ],
+    "overall": "Assertions are reasonable but mostly presence checks; both runs pass easily, so they don't discriminate between versions."
+  }
+}

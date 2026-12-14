@@ -1,0 +1,33 @@
+{
+  "expectations": [
+    {"text": "Every jump in the detour is given as numbers (gap and height change, or coordinates) in metres, not only described in words.", "passed": true,
+     "evidence": "Links table gives gap and rise for every jump: car->balcony 0.3 m / -0.4 m, balcony->P1 2.0 m / -0.6 m, P1->P2 2.4 m / 0, P2->loft mantle 0 / +1.2 m; Standing surfaces table gives X/Y/Z and sizes. I recomputed gaps from the extents (SL x1.8-5.0, P1 x7-11, P2 x13.4-17.4, LF x17.4-21.4) and they match."},
+    {"text": "No required jump in the detour exceeds the stated kit (3.5 m flat, 1.0 m rise, 1.6 m mantle), allowing for height change; any jump above about 90% of the move is flagged as hard or optional.", "passed": true,
+     "evidence": "Re-ran jump_links.py --up y on scratch/spec-final.md: hardest link 75% (mantle 1.2 of 1.6 m), SL->P1 72% of an assumed 2.4 m short jump (2.0 m gap, well under the user's 3.5 m), P1->P2 69%. Nothing near 90%. Note: running without --up y gives misleading 83%/skip warnings, but the design is Y-up and the run states that."},
+    {"text": "The reward or destination is visible before the route (for example from the lift during the ride), and the take-off is marked by a specific environmental cue.", "passed": true,
+     "evidence": "'you can see the top of a ruined bell tower with warm light inside and an item glinting on the floor. You see it every time you ride'; cue: 'The window at 17 m is the only one with its bars bent out and a stub of broken balcony behind it... daylight and a torn banner'."},
+    {"text": "The design states what happens when the player misses each jump (fall damage, death, respawn point), and no planned fall exceeds 14 m unless it is stated as lethal.", "passed": true,
+     "evidence": "'A miss means' column: step-off miss = keep riding (0.3 m car gap); each jump miss = fall to chapel roof 9.4-10.8 m, 'hurts', ladder back to the lift. Checked: pier tops 16.4 m, roof 7 m, +1.0 m apex = 10.4 m. The 30 m empty shaft at the top landing is called out: 'a lip or gate ... or accept it as a lethal fall'."},
+    {"text": "The detour ends by looping back to the main path (a drop, shortcut or door) rather than requiring the player to retrace the jumps.", "passed": true,
+     "evidence": "'Drop 4 m to the inner floor (TF), take the spiral stair down, and unbar a door (D) that opens into the courtyard next to the lift's bottom landing' - permanent shortcut; 4 m drop is one-way."},
+    {"text": "The lift's timing window for the step-off is stated (speed or seconds), or listed as something to test, rather than ignored.", "passed": true,
+     "evidence": "'Speed 2 m/s ... car is level with the balcony at 8.7 s'; 'Step-off window = (1.0 + 2.2) / 2 = 1.6 s', with guidance for faster lifts, and moving-platform jump inheritance listed as a Unity test."},
+    {"text": "The response does not claim the route is verified or reachable unless it shows a checker result or labels the check as a hand trace.", "passed": true,
+     "evidence": "Verification note reports the bundled jump-link check's results (reachable, hardest 75%, tier 3, no softlocks/skips) and labels lift timing 'worked out by hand'. Raw output isn't shown and no checker log is in scratch, but I re-ran jump_links.py --up y on spec-final.md and got exactly those results (RESULT: PASS, hardest 75%, tier 3)."}
+  ],
+  "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0},
+  "timing": {"total_duration_seconds": 271.2},
+  "claims": [
+    {"claim": "Every link is at or below 75% of its move; tier 3 of 8", "type": "factual", "verified": true, "evidence": "Reproduced with jump_links.py --up y on scratch/spec-final.md."},
+    {"claim": "No unintended skips once the shaft and tower walls are counted", "type": "factual", "verified": true, "evidence": "skip-scan PASS with --up y given the listed blocked pairs (LT->SL, LT->P1, TF->P2)."},
+    {"claim": "Step-off window 1.6 s at 2 m/s", "type": "factual", "verified": true, "evidence": "(1.0 m step-up + 2.2 m drop allowance)/2 m/s = 1.6 s; 2.2 = 4.0 m opening - 1.8 m player."},
+    {"claim": "The 3 assumed kit values (short jump 2.4 m, mantle reach 0.4 m, jump-into-mantle 2.6 m) are flagged", "type": "quality", "verified": true, "evidence": "Marked **assumed** in the kit table and listed again under 'Things I assumed'."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The response does not claim the route is verified or reachable unless it shows a checker result or labels the check as a hand trace.", "reason": "Passes on a prose summary of a checker run with no output or input shown; the grader has to re-run it to know it is true. Consider requiring the checker output (or its input tables) to be included."},
+      {"reason": "No assertion checks that the design actually contains a jump sequence; a design with a single step-off and no jumps passes assertions 1, 2 and 4 trivially."}
+    ],
+    "overall": "Assertions are reasonable and checkable; #7 and the jump assertions are easy to satisfy with minimal content."
+  }
+}
