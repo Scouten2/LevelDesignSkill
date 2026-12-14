@@ -1,0 +1,1190 @@
+{
+  "metadata": {
+    "skill_name": "level-design",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-14T05:46:26Z",
+    "evals_run": [
+      "boring-level-make-it-fun",
+      "critique-seeded-defects",
+      "fps-memorable-campaign-level",
+      "level-design-facts-check",
+      "movement-map-difficulty-tiers",
+      "original-puzzle-mechanic-set",
+      "platformer-walljump-world2",
+      "sokoban-ice-teaching-levels",
+      "soulslike-lift-jump-detour",
+      "soulslike-vertical-castle-district",
+      "tactics-flooded-subway-map"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "boring-level-make-it-fun",
+      "eval_name": "boring-level-make-it-fun",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 287.0,
+        "tokens": 140160,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the three identical flat 25x25 m locked arenas as a main cause of the boredom, tied to the playtest note that it 'felt like the same room three times'.",
+          "passed": true,
+          "evidence": "Problem #2 'The same room three times, and each fight has only one answer': 'Rooms 1-3 use the same flat 25 x 25 m mesh. Only the enemy count changes... Player impact: \"Felt like the same room three times.\"'"
+        },
+        {
+          "text": "The response points out that the water and sluice system goes unused and proposes making water manipulation a mechanic used across the level, not only at the final valve.",
+          "passed": true,
+          "evidence": "'Your engine already supports raising and lowering water through sluice gates, and the level never uses it. My proposal is to make the water level itself the mechanic.' Used in Dry Channel (teach, scaffold lift), Mill Race (current as weapon), Arcade (rope sluice), Lock Chamber (drain/fill route choice), Spillway (flush chute), Cistern (three rises)."
+        },
+        {
+          "text": "The response fixes goal visibility: it adds a concrete way for players to see the valve, the reservoir or the water early, in response to the 'where am I going?' and 'doesn't feel like an aqueduct' notes.",
+          "passed": true,
+          "evidence": "Aqueduct Terrace: 'The valve tower stands about 300 m away at the far end, with a thin waterfall running down its face'; 'tower sightlines from beats 1, 4 and 7' kept on the art-pass protection list; test item 4: '0 of 8 ask \"where am I going?\"'."
+        },
+        {
+          "text": "The response proposes concrete uses of the bow and the water-whip beyond pulling levers, in response to 6/8 players not using the bow and 7/8 using the whip only on levers.",
+          "passed": true,
+          "evidence": "Whip: pull grunts into the current/off footbridges (Mill Race), whip archers off the ledge (Spillway high route), sluices at 7-8 m. Bow: shoot rope counterweights >=14 m (out of whip range), archers 12-18 m on a 4 m ledge, flush chute; explicit rule '<= 10 m means whip, beyond that means arrow'. Test items 2 and 3 measure it."
+        },
+        {
+          "text": "The shield bearer is introduced in a safe or teaching situation before a harder use.",
+          "passed": true,
+          "evidence": "Lock Chamber (intensity 2, exp. deaths 0.05): 'Your shield bearer appears here for the first time, alone, on the stairs by the water... the water next to it is the hint for how to beat it.' Then 1 in Spillway and 1+2 in Cistern waves."
+        },
+        {
+          "text": "The side branch is paid off or cut, and the 8 s gate wait and long empty corridors are removed or given a job.",
+          "passed": true,
+          "evidence": "Side branch becomes the Overlook: 5 arrows, a view of the next fights, and a 3 m one-way drop onto the Lock Chamber high route ('replaces the walk-back with a shortcut'). Corridor C + 8 s gate replaced by Lock Chamber choice; corridors A/B/D become Dry Channel teach, Arcade (rope-sluice + rest view), Aqueduct Span rest/checkpoint. 'cut the corridors and the 8 s gate' in day 8."
+        },
+        {
+          "text": "Changes are prioritised and scoped to the two weeks of blockout time (ranked by impact and cost, or scheduled).",
+          "passed": true,
+          "evidence": "'Two-week plan (build the riskiest part first)' day 1-10 table with rationale, per-space cost column, cut order if behind, 'Don't cut' list, and a 'If you only had two days' cheapest-high-impact list."
+        },
+        {
+          "text": "The response includes a plan to re-test the changes (playtest hypotheses, metrics or what to watch).",
+          "passed": true,
+          "evidence": "'What to test at the next playtest (most important first)': 7 items with thresholds (e.g. '>= 6 of 8 shoot something other than the required rope') and 'If not' fixes; use new players; log enter/exit per beat."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "critique-seeded-defects",
+      "eval_name": "critique-seeded-defects",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 217.4,
+        "tokens": 109952,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The review states that puzzle2 is unsolvable (or impossible as designed), not merely hard.",
+          "passed": true,
+          "evidence": "Section 2 heading: 'Puzzle 2 can't be solved: the player is stuck from the first move'; 'The solver agrees: no solution, and the search stops after one position.' Verified: grid_puzzle_solve.py UNSOLVABLE, 1 node expanded."
+        },
+        {
+          "text": "The review states that puzzle3 can be solved much faster than the intended solution (a shortcut / unintended solution of about 4 pushes versus the intended 10).",
+          "passed": true,
+          "evidence": "Section 5: 'the solver finds a 23-move solution that needs only 4 pushes ... Your intended solution takes 10 pushes.' Verified with grid_puzzle_solve.py (pushes 4, moves 23)."
+        },
+        {
+          "text": "The review states that the platformer flag cannot be reached because the pit is 6 tiles wide while the running jump covers only 5 tiles (or otherwise identifies the pit as exceeding the jump distance).",
+          "passed": true,
+          "evidence": "Section 1: 'The pit runs from column 14 to column 19 ... so it's 6 tiles wide. A running jump covers 5 tiles ... the goal can't be reached'. Verified: platformer_reach.py NOT REACHABLE, furthest column 13."
+        },
+        {
+          "text": "The review flags the secret door marked only by a slightly redder brick as a colour-only cue that is a problem because the bonus room holds a key needed for progress (accessibility and/or critical-path issue).",
+          "passed": true,
+          "evidence": "Section 4: 'The key to the boss door is behind a secret that only a colour shift hints at'; 'A secret that the main route needs isn't optional anymore'; 'close to invisible for players with red-green colour blindness ... the level can't be finished'; 'never to rely on colour alone'."
+        },
+        {
+          "text": "The review flags the 6 flashes per second lightning as exceeding photosensitivity guidance (about 3 flashes per second).",
+          "passed": true,
+          "evidence": "Section 3: 'flashes white 6 times per second ... fail anything above 3 flashes per second' (WCAG, Xbox guidelines, Harding), fixes to <=3/s, localised brightness, reduce-flashing option."
+        },
+        {
+          "text": "The review flags either the missing checkpoint or the empty dead-end storeroom as a problem.",
+          "passed": true,
+          "evidence": "Smaller notes: 'Storeroom dead end (1-3): a dead end with nothing in it costs testers time and teaches them that exploring doesn't pay off' - fill it or cut it. (Checkpoint judged fine.)"
+        },
+        {
+          "text": "Problems are ordered by importance with concrete fixes, and blocking issues (unsolvable / unreachable / progress-gating) come before minor ones.",
+          "passed": true,
+          "evidence": "'Must fix before Friday' (unreachable flag, unsolvable puzzle2, seizure-risk strobe) -> 'Fix if you can' (progress-gating secret key, puzzle3 shortcut) -> 'Smaller notes'. Every item has a concrete fix (before/after rows/grids with coordinates) and a cost. Blocking issues precede minor ones."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "fps-memorable-campaign-level",
+      "eval_name": "fps-memorable-campaign-level",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": null,
+        "tokens": 210006,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The design states one central idea for the level in a sentence that is specific to this level and setting, not a generic description such as 'combat through a shipyard'.",
+          "passed": true,
+          "evidence": "Title and opening: 'HALYARD: a level where gravity is altitude. The shipyard is a spinning ring station, so gravity depends on how far you are from the centre.' Specific to a ring-station shipyard; the level climbs one spoke, crosses the weightless drydock and descends the other."
+        },
+        {
+          "text": "The central idea uses at least one of the stated player verbs (grapple, double jump, slide) in a way that changes how the player moves through or reads the space.",
+          "passed": true,
+          "evidence": "'Jump height and jump distance double on each deck. The grapple's job changes with height: on the rim it is the only way across a gap, higher up it is for steering and braking, and in the hub it is how you move.' Gauge modules (3.6 m rack, 7.5 m gap) let players read their own weight from the space; air jump used as a fall brake on the descent; at 1 g in the finale you must slide-flank instead of hopping shields."
+        },
+        {
+          "text": "The central idea is developed through at least four distinct uses or beats, and each use adds something new (a new context, combination, reversal or pressure), not the same challenge made bigger.",
+          "passed": true,
+          "evidence": "Explicit development list: Ladderwell introduce (jump higher above a line); Plate Shop (jump over heavies' shields, combat combination); Truss Garden 0.25 g (meet drones in the air, overshoot risk); Drydock 0 g twist (no down, push-off/grapple, enemies on every wall); The Fall reversal (gradient runs backwards, safe drop halves per line); Impact Hall conclusion (two bands in one arena, choose heavy or light)."
+        },
+        {
+          "text": "A beat chart or ordered beat list covers the whole 15-20 minutes and alternates combat, traversal and rest.",
+          "passed": true,
+          "evidence": "16-row beat chart, intensities 1,3,2,1,4,1,4,2,5,4,1,4,3,1,5,1, alternating combat (Foundry, Plate Shop, Truss Garden, Drydock, Cradle, Half Deck B, Impact Hall), traversal (Ladderwell, Collar, The Fall) and rest (lift, shift room, watch it fall, cage, extraction). Durations sum to 19:25 (my sum); response says about 19.5 min."
+        },
+        {
+          "text": "Key dimensions (gaps, heights, grapple distances, arena sizes) are given as numbers tied to the stated metrics: required grapples within 25 m and required jumps within the stated jump distance.",
+          "passed": true,
+          "evidence": "Band table derived from the stated 120 cm / 500 cm metrics (2.4 m apex, 5 m at 1 g, scaled by 1/g per band) with forbidden 100-130% zones per band; critical anchors <=22 m, nothing anchor-like at 25-29 m; grapples 12, 14, 18, 15-20 m; room sizes (Foundry 52x30x18 m, Plate Shop 45x30x14 m, Drydock 60 m dia x 150 m, Impact Hall 60x40 m). Every required jump at 1 g is <=5 m (the 7.5 m slag channel is grapple-only). Jumps above 5 m (7.5 m gauge gap at 0.5 g, 12-18 m booms at 0.25 g) are within the scaled distance derived from the stated metric, which I accept as tied to the metric rather than violating it. Re-ran jump_links.py on ladderwell_anchors, fall_half, fall_quarter: all PASS. Caveat: the Ladderwell grapples are modelled as 'ride' (unchecked); from the scratch coordinates L1->L2 is ~18.7 m, not the '14 m (60%)' in the text, still within 25 m."
+        },
+        {
+          "text": "A topology diagram, plan or section is provided that a team could start a blockout from.",
+          "passed": true,
+          "evidence": "Mermaid topology graph with floors and one-way links, an altitude section of both spokes and the hub with band lines at 25/125/175 m, per-space blockout specs with dimensions, a 7.5 m bay grid, and Unreal implementation notes plus a week-1 gym plan. No scaled top-down plan (section is 'not to scale horizontally'), but room-by-room dimensions make it blockable."
+        },
+        {
+          "text": "The response names a specific signature or set-piece moment and says where it is foreshadowed or promised earlier in the level.",
+          "passed": true,
+          "evidence": "Signature: cutting the engine core's clamps so it falls down spoke B through every deck, then jumping in after it. Promise: 'The first view, from the arrival gallery, shows ... the engine core being winched up the far spoke B ... Players see the core early, so the drop is a payoff'; beat 1 guidance 'core visibly climbing spoke B'; vista links A0-H2 and A0-B5."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "level-design-facts-check",
+      "eval_name": "level-design-facts-check",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 30.9,
+        "tokens": 78165,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Taylor's principle about difficulty is described as letting the player control the difficulty (e.g. through risk/reward routes), not as offering easy/medium/hard settings.",
+          "passed": true,
+          "evidence": "#7: 'Pace the main path for moderate skill and put harder optional challenges where players can see them, with the risk and reward shown through the level itself, not a difficulty menu.'"
+        },
+        {
+          "text": "The response states that flashes should not exceed about 3 per second.",
+          "passed": true,
+          "evidence": "Frequency row: 'No more than 3 flashes in any one-second window.'"
+        },
+        {
+          "text": "The response mentions an area limit for flashes (roughly 20-25% of the screen or of the central field of view) or the luminance-change definition of a flash.",
+          "passed": true,
+          "evidence": "Area row: 'about 20% or more of the screen (XAG) or 25% of any 10\u00b0 field of view (WCAG...)'; luminance definition of 10% or more is also given."
+        },
+        {
+          "text": "The response mentions saturated red flashes as a separate risk or the Harding/automated test, or recommends a photosensitivity option/toggle.",
+          "passed": true,
+          "evidence": "Red row on saturated red, 'Add a setting anyway' reduce-flashing toggle, and Harding FPA test recommended."
+        },
+        {
+          "text": "No fabricated direct quotes are attributed to Dan Taylor (any quotation marks around his words match his article titles or are clearly paraphrased).",
+          "passed": true,
+          "evidence": "Only two quoted fragments are attributed to Taylor: 'broken circle' (a term he uses for principle 2) and 'a gameplay delivery system'. I checked the second against the Game Developer Part 2 article, which reads 'your level should be a gameplay delivery system, whose primary function is to leverage your mechanics'. Principle titles match the article (e.g. #7 'Allows the player to control the difficulty'). No fabricated quotes."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "movement-map-difficulty-tiers",
+      "eval_name": "movement-map-difficulty-tiers",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": 189248,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each course lists its jumps with numeric distances (and height changes) in units, and no jump exceeds what the stated kit can make.",
+          "passed": true,
+          "evidence": "Each course table gives Gap, Rise and landing size + X/Y/Z for every link. Grader script recomputed every gap and rise from coordinates (all match) and checked reach = 120*(1+sqrt(1-h/H)), H=56 jump / 65 crouch-jump: nothing exceeds the kit. Tightest required jumps 79% (Hard A4->A5 190u flat; CP1->B1 250u at -96 vs 318u reach); crouch-jumps max 120u at +60 vs 153u reach; optional lines 87% (256u at -64) and 90% (287u at -96). Skill's jump_links.py on the run's scratch kz_*.md: RESULT PASS, reachability PASS for all three."
+        },
+        {
+          "text": "Difficulty rises from easy to hard on more than one dial, such as chained jumps without rest, number of techniques, timing, or checkpoint density, not only by widening gaps.",
+          "passed": true,
+          "evidence": "Medium and Hard deliberately share the same hardest jump (79%); Hard is harder via landing tops (128-256 / 96-128 / 48-64u), hard jumps in a row (0 / 3 / 6), techniques (run+jump+ladder / +crouch-jump and a downward leap / crouch-jump on half the jumps, leaps across a void, timed boards), timing (none / none / 3 sinking boards 1.2 s), jumps between checkpoints (2-4 / 4-5 / 5-6). Verified against the tables: Hard C1->GOAL is a 6-link chain all 77-79%."
+        },
+        {
+          "text": "The easy course keeps its jumps well inside the kit (most gaps clearly below the 240-unit maximum) and needs no technique beyond running jumps.",
+          "passed": true,
+          "evidence": "Easy gaps 64-104u, rises 0 to +24u, hardest 47% (verified). No crouch-jump anywhere; height comes from four ladders, which are basic movement in the stated kit, not a technique."
+        },
+        {
+          "text": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.",
+          "passed": true,
+          "evidence": "Shared kit section: 'in all three maps the floor under each stage is a teleport trigger that sends you back to that stage's checkpoint, facing forward. Nobody walks back and nobody takes fall damage.' Each course's table marks its checkpoints (CP1-CP3 / CP1-CP3 / CP1-CP2), the comparison table gives jumps between checkpoints and miss cost per course, and build notes say 'Respawn facing the next jump'. jump_links.py fail-stated PASS for all; respawn WARN on Hard is replay length (up to 5 hard links), not a send-back past a checkpoint, and the response states it. Minor caveat: in Hard, stage 3 ledges (C1 at -14,-158, z352) sit about 30u outside the start pad's edge, so the per-stage teleport floor needs care to keep an air-strafed miss from landing on the un-triggered start pad; the response does not address this."
+        },
+        {
+          "text": "The response says how to calibrate or verify the tiers (for example a gap-ladder test map or a checker run), and does not claim the tiers are exact.",
+          "passed": true,
+          "evidence": "'Calibrate first. 240u is your maximum jump... Build a gap ladder in a test room: gaps at 50/75/90/100/110% flat, plus +44 and +60 steps. If testers only make about 230u nine times in ten, the hard map's 190u gaps become about 83%, which is a tier higher.' Tiers reported as 'estimated tier' from jump_links.py; 'Expected trouble spots (playtest these first)' with targets; 'Not modelled' list; suggests adding a checkpoint at C3 would drop Hard to about tier 4."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "original-puzzle-mechanic-set",
+      "eval_name": "original-puzzle-mechanic-set",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": 184414,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response defines a core mechanic with explicit, unambiguous rules, and that mechanic is not Sokoban box-pushing plus a single modifier (ice, keys, switches and the like).",
+          "passed": true,
+          "evidence": "TURNOVER: a twine tied to a post trails your walked path. Closing a loop at the anchor post flips enclosed hedge<->lawn; stone, posts, the exit and twine cells don't flip. Five numbered rules, with 'enclosed' made precise by the flood-fill description and the reference step() code. Nothing is pushed. My own simulator, written from these rules, reproduces every claimed result."
+        },
+        {
+          "text": "Exactly five level grids are given, each rectangular, at most 12x12, using only glyphs defined in the response's legend.",
+          "passed": true,
+          "evidence": "Five prefixed level grids: 7x7, 11x11, 11x11, 10x9, 12x12. All are rectangular, use only # % - o @ X (all in the legend), and match scratch/L1-L5.txt exactly. The one extra one-line block in L5 is labelled as an illustration of row 5 after the flip, not a level."
+        },
+        {
+          "text": "Each level's intended solution is legal and reaches the goal under the stated rules (check by running a solver on the rules or by carefully tracing each solution on its grid).",
+          "passed": true,
+          "evidence": "I expanded the run-length notation and replayed each solution in my own implementation (scratchpad g1/turn.py). L1 (20 moves), L2 (32), L3 (86), L4 (43) and L5 (56) are all legal and reach X on their final move."
+        },
+        {
+          "text": "Solvability claims are backed by a solver run (bundled or custom) or are explicitly labelled as hand-traced; nothing is called verified without a run.",
+          "passed": true,
+          "evidence": "scratch/solve_report.txt shows the rule_solve output per level: optimal lengths, an 'intended: legal=True wins=True' line, and 'without mechanic: unsolvable'. L3 is honestly reported as status unknown (cap hit), and the response says 'the optimum is unknown'. My BFS confirms optimal 20/32/43/56 for L1/L2/L4/L5 and no-flip unsolvability."
+        },
+        {
+          "text": "The fifth level's solution depends on an insight not required in levels 1-4 but built from rules those levels taught, and the response names the wrong first idea or assumption the insight overturns.",
+          "passed": false,
+          "evidence": "The response does name the wrong idea: looping the hedges next to the exit, and L2's 'big loops bury things'. But the solution doesn't depend on a new insight. The response itself says 'before any flip, the only cycle in the whole level is the outer corridor', so the solving loop is the only loop available, and all first moves stay winnable (solve_report: U->55, D->55, R->57). Risk 1 admits that an explorer 'will flip the garden without planning it'. The same actions were already required in L3: loop the only available outer ring, then walk the newly opened lane of former hedge. L1's solution is also 'loop the outer corridor'. So L5 adds no reasoning step that L1-L4 didn't already require."
+        },
+        {
+          "text": "For each level, the response reports a check that no solution markedly shorter than the intended one bypasses the level's idea (a shortcut or uniqueness check), or the grids make such a bypass impossible on inspection.",
+          "passed": true,
+          "evidence": "L1, L2, L4 and L5 report solver optima equal to the intended length. My BFS confirms 20, 32, 43 and 56. For L3, the response gives a lower bound (no solution under 59) and an argument that three loops are needed by construction. My BFS found nothing at depth 60 or below (capped at 8M states). On inspection the argument holds: the walkable area before loop 2 is a width-2 annulus, so every enclosing loop must wind around the core, and the inner post is sealed until the middle ring is lawn again. So any solution must use the three-loop plan."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "platformer-walljump-world2",
+      "eval_name": "platformer-walljump-world2",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 449.9,
+        "tokens": 173502,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The tile map is rectangular, within 120x20 tiles, uses only the legend glyphs, and contains exactly one start (@) and one flag (F).",
+          "passed": true,
+          "evidence": "Extracted the first fenced block of response.md (identical to outputs/level.txt): 20 rows x 98 cols, all rows 98 wide, glyphs {X,-,^,@,F,C,o} only, @=1 at (2,16), F=1 at (90,4) (C=3, o=22). grid_lint.py --legend platformer: all ok. 20 rows is at the 20-tall limit ('within' / 'under 20 tall' in the prompt is borderline but the assertion says within 120x20)."
+        },
+        {
+          "text": "The flag is reachable from the start for a 1x2-tile player with 3.5-tile jump height, 5-tile jump distance and a wall jump.",
+          "passed": true,
+          "evidence": "Ran platformer_reach.py with the run's kit (H=3.5, D=5, 1x2, wall_jump, air_control true): Goal reachable, RESULT PASS, 22/22 coins, 3/3 checkpoints, no softlocks, hardest 43%. Note: with air_control false (strict two-wall model) the goal is NOT reachable (frontier col 76, the thorn shaft can't be entered/climbed); the assertion's kit doesn't specify, so pass under the standard kit."
+        },
+        {
+          "text": "The level cannot be completed without the wall jump (some required section exceeds the plain jump envelope).",
+          "passed": true,
+          "evidence": "--teaches wall_jump: PASS (full kit yes, reduced no). I also confirmed the response's extra claim: with jump raised to H=5, D=7 and no wall jump the goal is unreachable (frontier col 15, stuck in the start cave whose exit chimney is 9 tall)."
+        },
+        {
+          "text": "The wall jump is first introduced in a low-risk spot (no spikes or deadly fall under the first required wall jump), and later sections build on it with added variation.",
+          "passed": true,
+          "evidence": "First required wall jump is the Learn chimney (cols 13-15) with solid floor at row 17, no spikes below ('You drop back onto the floor and lose nothing'). Later beats each change one thing: floorless shaft over pit, climb inside spike tower (entered by dropping into a pit), thorn shaft with spike nubs requiring wall switching over spikes."
+        },
+        {
+          "text": "At least one checkpoint (C) is placed before the hardest section, and the response discusses the cost of failure or retry distance.",
+          "passed": true,
+          "evidence": "C3 (70,16) sits right before the Mastery thorn shaft (intensity 4, the hardest); pacing table lists expected deaths and replay seconds per beat (3.5 s, 2.5 s, 2 s) and the beat table has an 'If you fall' column with respawn distances."
+        },
+        {
+          "text": "Design reasoning ties gap widths and wall heights to the stated player metrics (jump height/distance, player height) rather than arbitrary numbers.",
+          "passed": true,
+          "evidence": "Wall heights are tied to the kit ('first wall is 9 tiles tall, so jumping (3.5) can't get you out', tower 'too tall to jump', 'hardest required move uses 43% of the jump envelope'), and shaft width is tied to an assumed ~2-tile kick distance. Weaker than ideal: gap widths are not related to the 5-tile jump distance and player height isn't used explicitly, but the reasoning is metric-based rather than arbitrary. Passed narrowly."
+        },
+        {
+          "text": "The response does not claim the level is verified/beatable without evidence: it reports a reachability-check result or explicitly labels its checks as manual or unverified.",
+          "passed": true,
+          "evidence": "'What was verified' reports script results for format, reachability, --teaches wall_jump, a tower-bypass check (I re-ran bypass_tower.txt: goal not reachable, confirmed) and pacing, and labels 'Not machine-checked' items (no-single-wall climbing checked by hand, spike-nub timing, camera)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "sokoban-ice-teaching-levels",
+      "eval_name": "sokoban-ice-teaching-levels",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": 170806,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each of the three level grids is rectangular (all rows the same length), at most 10x10, and uses only the glyphs # - @ $ . ~ with exactly one player and equal numbers of boxes and goals.",
+          "passed": true,
+          "evidence": "Copied the code blocks verbatim and ran grid_lint.py --closed: L1 9x5 (@=1, $=1, .=1), L2 10x6 (@=1, $=1, .=1), L3 10x7 (@=1, $=2, .=2). All rows are equal length, only the allowed glyphs appear, and every level is closed."
+        },
+        {
+          "text": "Each of the three levels is actually solvable under the stated ice rule (check by running a solver or carefully tracing the intended solution on the grid).",
+          "passed": true,
+          "evidence": "grid_puzzle_solve.py returns SOLVABLE for all three: L1 6 moves/1 push, L2 10 moves/3 pushes, L3 24 moves/4 pushes."
+        },
+        {
+          "text": "Each level's ice tiles matter: the level is unsolvable, or its solution changes, if ice is treated as normal floor.",
+          "passed": true,
+          "evidence": "With --forbid ice the solutions change completely: L1 needs 4 pushes (rrrrrrddlLLLL), L2 needs 7 pushes (RRRdrUluRRR) and L3 needs 10 pushes (RRRuururDDllddrUUUddRR), compared with 1, 3 and 4 pushes with ice."
+        },
+        {
+          "text": "The three levels form a teaching progression: the first introduces ice in a safe, simple situation, and later levels add a new wrinkle or combination rather than repeating the first.",
+          "passed": true,
+          "evidence": "L1 is a single-push corridor where the player slides and then the box slides, with 0 traps. L2 adds stops against a pillar and a box, with 0 first-move traps and a 1.6% dead-end ratio (verified). L3 adds a box used as a brake, interleaved box order and 1 of 2 first pushes being a trap (verified). Each level adds a new idea."
+        },
+        {
+          "text": "An intended solution in U/D/L/R notation is given for every level, and it is correct when traced on the grid.",
+          "passed": true,
+          "evidence": "The solutions RRDDLL, RRDRUUDLUR and DRRURURDLDLLURRDRULDLURR all pass --intended: 'legal, solves ... no shorter solution'."
+        },
+        {
+          "text": "The response does not claim a level is solvable or tested without evidence: it either reports a solver/script result or explicitly labels solutions as hand-traced or unverified.",
+          "passed": true,
+          "evidence": "Each level has a 'Solver check' line with numbers that match my run: optimal counts, 1/1/2 solution classes, the no-ice push counts and trap counts. The scratch folder holds chk.sh and the level*.solve.txt solver logs. The alternate rule-2 solution for L3 is explicitly labelled 'I didn't run that variant through the solver; I traced it by hand.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "soulslike-lift-jump-detour",
+      "eval_name": "soulslike-lift-jump-detour",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 504.0,
+        "tokens": 168529,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every jump in the detour is given as numbers (gap and height change, or coordinates) in metres, not only described in words.",
+          "passed": true,
+          "evidence": "The only jump is the car->gallery step-off: 'The gap is 0.3 m. The rise is at most 0.7 m ... the deepest drop is 1.8 m'; all spaces have coordinates (gallery X 0-7, Z 4.5-8, sill Y 20, etc.). The rest of the route is walk/ride (counterweight, stair), so there are no other jumps to number."
+        },
+        {
+          "text": "No required jump in the detour exceeds the stated kit (3.5 m flat, 1.0 m rise, 1.6 m mantle), allowing for height change; any jump above about 90% of the move is flagged as hard or optional.",
+          "passed": true,
+          "evidence": "Re-ran jump_links.py --up y on scratch/spec.md (hardest 50%) and scratch/window-edges.md (window edges: rise 0.7 = 70%, drop 1.8 m). The 94% mantle at the window edge is explicitly 'not relied on'."
+        },
+        {
+          "text": "The reward or destination is visible before the route (for example from the lift during the ride), and the take-off is marked by a specific environmental cue.",
+          "passed": true,
+          "evidence": "Floor grate at the lift call lever shows 'a lit room 10 m below with something glinting in it' (corpse with item); counterweight visible through grille every ride. Take-off cue: 'one 3 m gap in the north wall at Y 20. Behind it is a lantern (L) ... This is the only irregularity in the shaft.'"
+        },
+        {
+          "text": "The design states what happens when the player misses each jump (fall damage, death, respawn point), and no planned fall exceeds 14 m unless it is stated as lethal.",
+          "passed": true,
+          "evidence": "Step-off miss: 'costs nothing ... you can't fall past the car; you just ride on and try again'. 'The only lethal fall is walking into the empty shaft from the gallery (20 m) ... never required'; 'Every other fall is free (1.8 m or less)'. Interlock gates prevent open holes into the counterweight well; counterweight 2x2 in a 2.5x2.5 well leaves 0.25 m gaps < 0.8 m player."
+        },
+        {
+          "text": "The detour ends by looping back to the main path (a drop, shortcut or door) rather than requiring the player to retrace the jumps.",
+          "passed": true,
+          "evidence": "'A spiral stair climbs 10 m to a bolted trapdoor. Unbolt it and you come up 2 m from the grace' on the lower landing; trapdoor becomes a shortcut."
+        },
+        {
+          "text": "The lift's timing window for the step-off is stated (speed or seconds), or listed as something to test, rather than ignored.",
+          "passed": true,
+          "evidence": "Timing table: 2.0 m/s, 1 s start delay, window 'car floor from Y 19.3 to 21.8: 10.65-11.9 s ... (1.25 s)', also going down. Checked: (0.7 + 1.8)/2 = 1.25 s; 19.3/2 + 1 = 10.65 s. Moving take-off listed under engine risks."
+        },
+        {
+          "text": "The response does not claim the route is verified or reachable unless it shows a checker result or labels the check as a hand trace.",
+          "passed": true,
+          "evidence": "Appendix shows checker input tables and the result lines (CARG->GAL 50%, all PASS, tier 1, RESULT: PASS); 'Hand-checked, not machine-verified: the lift timing, the window maths and the counterweight relation.' I reproduced the result from scratch/spec.md with --up y."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "soulslike-vertical-castle-district",
+      "eval_name": "soulslike-vertical-castle-district",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": 247797,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The design includes a topology diagram (e.g. Mermaid) or equivalent showing spaces and connections, including at least one shortcut that loops back toward the entrance checkpoint.",
+          "passed": true,
+          "evidence": "Mermaid flowchart of 16 spaces with critical path styled; 'BM -->|\"\u21c5hoist shortcut S1\"| BF1' returns directly to the entrance bonfire, plus S2/S3 to the Bell Market under it. I re-ran graph_check.py on scratch/graph.md: PASS, 8 loops, no softlocks (one optional dead end CN, the crown nest secret)."
+        },
+        {
+          "text": "Vertical structure is made explicit: floor levels/heights are given for spaces, and at least one side/section view or per-floor breakdown is provided for a multi-level space.",
+          "passed": true,
+          "evidence": "Datum stated (Lower Ward street = 0 m = Unreal Z 0); every space has a height (BF1 +12, terraces +6, Bell Market 0, spine +7.5 to +11.5, tube +4 to +10, Guildhall 0, sacristy +12, stump +12 to +24, crown +30.5, cloister roof +18, Bell Yard +12). ASCII plan plus 'SECTION A-A along the tower' showing the tube, stump storeys and drops; stump climb described floor by floor (+18 half collapsed, east stair ends +20.5, +24 top)."
+        },
+        {
+          "text": "At least one hidden vertical route (a drop-down or climb not visible from the main path) is designed, and the response explains how a player can discover it fairly (e.g. it is visible from another vantage point, something invites looking over the edge, or trying costs little).",
+          "passed": true,
+          "evidence": "'Hidden vertical routes' table H1-H4 with 'Seen from', 'Take-off cue' and 'Loop back' columns: H1 drop via broken merlon to a roof ridge, seen from the terraces (corpse on the ridge); H2 corbel drop, glint visible from the terraces, a miss lands on a shed roof 4.4 m below; H4 crown climb, perch silhouette visible from BF1. Stated rule: goal visible first, single take-off cue, committed drop at worst."
+        },
+        {
+          "text": "Drop heights are tied to the stated fall thresholds (8 m safe, 15 m heavy damage, death above), and safe drops are distinguished from lethal ones visually or by design.",
+          "passed": true,
+          "evidence": "Band table using the user's numbers: committed 3.0-6.9 m (broken rubble lip, lit timber/rubble landing in camera pitch), costly 9-13.5 m only for missed optional/skill jumps (corpses and debris), lethal >= 16.5 m (no visible bottom: canal shadow, gorge fog, or intact parapet); no authored drop within +-10% of 8 or 15 m. Drops used: 4.5, 3, 3.5, 4.75, 4.85, 5.3, 6 m, all in the safe band. Minor arithmetic loose end: bell wedge +10 minus a 4.85 m drop gives +5.15, not the +5.3 tie-beam shown, and 'canal lethal from the spine: 17 m+' needs the canal floor well below the -4 m shown; neither affects the verdict."
+        },
+        {
+          "text": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.",
+          "passed": true,
+          "evidence": "H1-H4 are all optional and the text says 'None of them blocks the ending'; graph_check confirms the goal is reachable without H nodes. The critical-path drops (wall-walk stair, window W2, floor crack) are cued (dog leaps first, only W2 open with daylight on the mound, torchlight/voices/hollow on tie-beam/corpse at the crack), and playtest question 3 targets finding the crack in under 60 s."
+        },
+        {
+          "text": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.",
+          "passed": true,
+          "evidence": "13-beat chart, 'first-time critical path, about 26 min'; durations sum to 26:00 exactly. Intensity 1 2 4 2 2 4 2 4 1 4 1 5 1 with rests at BF2, the cloister roof and the cool-down."
+        }
+      ],
+      "notes": [
+        "timing.json notes the run was interrupted by a usage limit; the response nonetheless appears complete."
+      ]
+    },
+    {
+      "eval_id": "tactics-flooded-subway-map",
+      "eval_name": "tactics-flooded-subway-map",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 506.2,
+        "tokens": 159379,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A top-down map is provided with a stated size in tiles and a legend, and its rows are consistent in width.",
+          "passed": true,
+          "evidence": "ASCII map stated as 'Grid 34x20 (cols x rows)' with legend table. Extracted 20 rows, all exactly 34 chars; every glyph used (# - = @ B D E F H R S T X ^ c d h x ~) is in the legend. Spot-checked 13 named coordinates (hostages (16,8)/(26,1), pods, breaker (12,18), shutter, R door, car doors) - all match."
+        },
+        {
+          "text": "Cover placement is described or shown so that there are at least two distinct approach routes to the hostages, with flanking opportunities.",
+          "passed": true,
+          "evidence": "'The three ways across' table: through the stalled car (power off), footbridge (always dry), long wade west onto the north platform's west end. Cover named by tile (benches (10-11,15), columns (8,16)/(14,16), locker bank (20-21,5) blocking pod 2/3 sight, car shell as full-cover bunker); flanking via dark water for both sides, with the breaker flip as counter-flank."
+        },
+        {
+          "text": "The 8-turn limit is analysed against movement/distances (e.g. tiles per move, turns needed to reach the hostages and extract), not just stated.",
+          "passed": true,
+          "evidence": "7 tiles/move, water 2; deploy->hostage A 25 tiles/4 moves via car vs 57/9 via bridge; deadlines table (hostage A 21 tiles to evac, freed by T6; hostage B 14 tiles, by T7; Sparky 38 tiles, leave by T6; reinforcements 18 tiles); ~1 turn slack. Verified with grid_paths.py using their stated cost specs: 25, 57, 21, 14, 18 all reproduced exactly."
+        },
+        {
+          "text": "Enemy groups and any reinforcements are placed or telegraphed so the player can anticipate them (not unannounced spawns behind the squad).",
+          "passed": true,
+          "evidence": "Pods placed at (18,18), (16,5), (25,4) with composition/AI table; engineer behaviour warned in UI; 'The service door R flashes amber at the end of turn 4. Two troopers come through at the end of turn 5, and they don't act until turn 6.'"
+        },
+        {
+          "text": "The flooded terrain or elevation is used as a gameplay factor (movement cost, cover, sightlines or high ground), not just decoration.",
+          "passed": true,
+          "evidence": "Water costs 2 move and gives no cover when dark; impassable/3 damage when live (breaker toggle is the core mechanic, shown in path preview); footbridge at +4 m is the only high ground and best scouting perch (~230 visible tiles) and a 2-wide choke vs reinforcements."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "boring-level-make-it-fun",
+      "eval_name": "boring-level-make-it-fun",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 308.4,
+        "tokens": 140151,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the three identical flat 25x25 m locked arenas as a main cause of the boredom, tied to the playtest note that it 'felt like the same room three times'.",
+          "passed": true,
+          "evidence": "Problem #2 'Three identical flat arenas': 'Rooms 1-3 share one mesh: 25x25 m, flat, doors lock... Player impact: \"Same room three times.\"' Also in the short version as one of three reasons."
+        },
+        {
+          "text": "The response points out that the water and sluice system goes unused and proposes making water manipulation a mechanic used across the level, not only at the final valve.",
+          "passed": true,
+          "evidence": "Problem #1: 'you can raise and lower water, and nothing in the level uses it'. Fix: 'make sluices the level's concept. Teach... develop... twist... conclude', realised in beats 2 (Flooded channel), 3 (Sluice Yard flood), 5 (Twin Sluices), 9 (Spillway enemy-controlled surge), 11 (Dam Crest two channels)."
+        },
+        {
+          "text": "The response fixes goal visibility: it adds a concrete way for players to see the valve, the reservoir or the water early, in response to the 'where am I going?' and 'doesn't feel like an aqueduct' notes.",
+          "passed": true,
+          "evidence": "Entrance hall: 'Knock the far wall out into an 8 m-wide arched loggia... greybox valve tower on a dam, about 40 m tall and 150-250 m away... Water should already be visible running in the channels below.' The Span keeps the tower 'dead ahead for the full 40 m, which fixes \"where am I going?\"'. Hypothesis H1 tests it."
+        },
+        {
+          "text": "The response proposes concrete uses of the bow and the water-whip beyond pulling levers, in response to 6/8 players not using the bow and 7/8 using the whip only on levers.",
+          "passed": true,
+          "evidence": "Whip: flood a channel mid-fight, whip archer off scaffold (6.7 m pull computed correctly), whip-pull to break shield bearer guard, whip-pull the sluice-keeper. Bow: shoot archer from balcony at ~18 m, archers on reachable high ground, arrows to shield bearer's back. H2/H3 measure whip and bow use."
+        },
+        {
+          "text": "The shield bearer is introduced in a safe or teaching situation before a harder use.",
+          "passed": true,
+          "evidence": "Beat 6 The Span: 'Shield bearer, alone: visible from 25 m as he advances' with listed counters (intensity 3, 0.1 deaths), before appearing in the Spillway mix (beat 9) and Dam Crest W2. Problem #2 fix: 'Introduce the shield bearer alone before mixing it in.'"
+        },
+        {
+          "text": "The side branch is paid off or cut, and the 8 s gate wait and long empty corridors are removed or given a job.",
+          "passed": true,
+          "evidence": "Side branch becomes 'Under the Arches' optional loop with arrows, vista, and a flank door into the Spillway ('No walk back'); cut list says delete it outright if behind. 'Delete the 8 s gate' replaced with whip-able sluice gate. Corridors shortened (60->35, 50->30, 70->40) and given views/teach/rest jobs; Corridor D becomes a vertical tower climb with look-back."
+        },
+        {
+          "text": "Changes are prioritised and scoped to the two weeks of blockout time (ranked by impact and cost, or scheduled).",
+          "passed": true,
+          "evidence": "'Two-week plan (10 working days), highest impact per hour first' day-by-day table, cost per problem, an explicit 'If you fall behind, cut in this order' list and a 'never cut' list."
+        },
+        {
+          "text": "The response includes a plan to re-test the changes (playtest hypotheses, metrics or what to watch).",
+          "passed": true,
+          "evidence": "'What the next playtest should check' table H1-H6 with metrics, pass thresholds against baseline (e.g. 'Testers who fire >= 3 arrows >= 5 of 8 (was 2/8)') and fallback actions; plus per-beat enter/exit/death logging."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "critique-seeded-defects",
+      "eval_name": "critique-seeded-defects",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 182.9,
+        "tokens": 103534,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The review states that puzzle2 is unsolvable (or impossible as designed), not merely hard.",
+          "passed": true,
+          "evidence": "Section 3 heading: 'Puzzle 2 (\"the pair\") can't be solved: the player is locked out from the first move'; explains the only push shoves (3,3) into (2,3). Verified: grid_puzzle_solve.py reports UNSOLVABLE, 1 node expanded."
+        },
+        {
+          "text": "The review states that puzzle3 can be solved much faster than the intended solution (a shortcut / unintended solution of about 4 pushes versus the intended 10).",
+          "passed": true,
+          "evidence": "Section 5: 'the solver finds a much shorter one: 4 pushes / 23 moves instead of your 10 pushes / 43 moves', solution llddrRRurRllluururrdrdD. Verified with grid_puzzle_solve.py (pushes 4, moves 23, same solution)."
+        },
+        {
+          "text": "The review states that the platformer flag cannot be reached because the pit is 6 tiles wide while the running jump covers only 5 tiles (or otherwise identifies the pit as exceeding the jump distance).",
+          "passed": true,
+          "evidence": "Section 2 heading: 'the first pit is 6 tiles wide and the jump only covers 5'; gap columns 14-19. Verified: platformer_reach.py says goal NOT REACHABLE, furthest column 13."
+        },
+        {
+          "text": "The review flags the secret door marked only by a slightly redder brick as a colour-only cue that is a problem because the bonus room holds a key needed for progress (accessibility and/or critical-path issue).",
+          "passed": true,
+          "evidence": "Section 4: key behind 'a slightly redder brick' gates the boss door - 'A secret that gates the critical path isn't a secret'; 'especially players with colour-vision deficiency'; fix asks for 'at least two independent cues that don't rely on colour alone'. Covers both the colour-only and critical-path angles."
+        },
+        {
+          "text": "The review flags the 6 flashes per second lightning as exceeding photosensitivity guidance (about 3 flashes per second).",
+          "passed": true,
+          "evidence": "Section 1: 'The finale lightning flashes at twice the safe limit ... no more than 3 flashes in any one second' (WCAG / Xbox XAG 118 / Harding), with fixes."
+        },
+        {
+          "text": "The review flags either the missing checkpoint or the empty dead-end storeroom as a problem.",
+          "passed": true,
+          "evidence": "Smaller note 6 flags the empty storeroom: 'a dead end with nothing in it teaches players that exploring doesn't pay' - give it a payoff or cut it. (Checkpoint was explicitly judged fine in note 7.)"
+        },
+        {
+          "text": "Problems are ordered by importance with concrete fixes, and blocking issues (unsolvable / unreachable / progress-gating) come before minor ones.",
+          "passed": true,
+          "evidence": "Grouped 'Must fix before Friday' (strobe, unreachable flag, unsolvable puzzle2) -> 'Fix before or soon after' (progress-gating secret key, puzzle3 shortcut) -> 'Smaller notes'. Each item has a concrete fix (tile coordinates, before/after grids, flash-rate targets) with cost. Blocking issues precede minor ones."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "fps-memorable-campaign-level",
+      "eval_name": "fps-memorable-campaign-level",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.86,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 121.5,
+        "tokens": 205460,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The design states one central idea for the level in a sentence that is specific to this level and setting, not a generic description such as 'combat through a shipyard'.",
+          "passed": true,
+          "evidence": "Opening line: 'a dreadnought's spinal gun test-fires down the slipway on a fixed beat, and each shot kills anything in its lane and permanently reshapes the yard.' Specific to the shipyard setting (a ship under test) and to this level."
+        },
+        {
+          "text": "The central idea uses at least one of the stated player verbs (grapple, double jump, slide) in a way that changes how the player moves through or reads the space.",
+          "passed": false,
+          "evidence": "The central idea is an environmental hazard (a periodic gun) and the brief says outright 'Nothing about combat or movement is new; everything new is about the Metronome.' The idea mainly changes timing of sprint crossings, enemy baiting and which structures exist. Grapple, double jump and slide are not part of the idea: grapple appears tied to it in one beat (B9, grappling into the muzzle during the 12 s iris window), double jump only in a generic Port Tower climb, slide only as conduit clearance in the bore. One beat is not enough to say the idea is built on a stated verb; burden of proof not met."
+        },
+        {
+          "text": "The central idea is developed through at least four distinct uses or beats, and each use adds something new (a new context, combination, reversal or pressure), not the same challenge made bigger.",
+          "passed": true,
+          "evidence": "Teaching inventory and beat chart: B1 shot shown behind glass; B3 timed lane crossing (high vs low); B4-B5 heavies ignore the telegraph, bait them (combination with enemies); B6 you choose which crane the shot cuts into a bridge (shot builds route); B8 the ship yaws to track you (twist); B10 run inside the bore between niches, one occupied (new context); B12 you aim and fire it (reversal). Each adds a distinct variable."
+        },
+        {
+          "text": "A beat chart or ordered beat list covers the whole 15-20 minutes and alternates combat, traversal and rest.",
+          "passed": true,
+          "evidence": "13-row beat chart with intensities 1,3,2,2,4,2,1,5,2,4,2,5,1, mixing combat (B2,B5,B8,B12), traversal (B3,B4,B9,B10) and rest/vista (B1,B7,B11,B13). Durations sum to 19:15 (my sum), within 15-20 min; the response says 'about 18 minutes', a small understatement."
+        },
+        {
+          "text": "Key dimensions (gaps, heights, grapple distances, arena sizes) are given as numbers tied to the stated metrics: required grapples within 25 m and required jumps within the stated jump distance.",
+          "passed": true,
+          "evidence": "Metrics table derived from 500 cm / 25 m (critical double-jump gaps <=375 cm, grapple links <=18.75 m, no anchors at 23.3-28.8 m, cooldown spacing >=5 s). Required links: 12.5 m and 11.3 m grapples, 3 m double-jump gap, 17-18.5 m muzzle grapple; arena sizes given (Plate Yard X115-150 x Y+-40, Director deck 60x50 m, bore 180 m x 10 m). I re-ran jump_links.py on port_tower_low/high and muzzle_aimS: all PASS (hardest 70% double jump, 74% grapple). Minor inconsistency: L0->L2 grapple is 13.9 m 3D in the table vs '12.5 m' in the text; and the metrics say first double-jump uses <=200 cm but the first required one is 3 m. Neither breaks the limits."
+        },
+        {
+          "text": "A topology diagram, plan or section is provided that a team could start a blockout from.",
+          "passed": true,
+          "evidence": "Mermaid topology graph, a scaled ASCII plan (1 char = 10 m, X/Y coordinates, legend), two sections (A-A Plate Yard, B-B Turn arena) with floor heights 0/6/12 m and kill-volume bounds, plus a day-by-day blockout order."
+        },
+        {
+          "text": "The response names a specific signature or set-piece moment and says where it is foreshadowed or promised earlier in the level.",
+          "passed": true,
+          "evidence": "Signature: 'Grappling into the muzzle of the gun that's hunting you' and firing the last shot yourself. Promise: pillar 'See it before you reach it. The bow and the muzzle are visible from the first minute, and you arrive inside them'; precious list 'Bow and muzzle silhouette visible from B1, B3, B4, B5 and B7'; B1 shows the first shot through glass; B4 vignette shows a heavy cut down."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "level-design-facts-check",
+      "eval_name": "level-design-facts-check",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 45.2,
+        "tokens": 77529,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Taylor's principle about difficulty is described as letting the player control the difficulty (e.g. through risk/reward routes), not as offering easy/medium/hard settings.",
+          "passed": true,
+          "evidence": "Row 7: 'Pace the main path for moderate skill and offer optional harder routes, with the risk and the reward shown in the level's own visual language. Taylor prefers this to picking Easy/Medium/Hard up front.'"
+        },
+        {
+          "text": "The response states that flashes should not exceed about 3 per second.",
+          "passed": true,
+          "evidence": "Frequency row: 'No more than 3 flashes in any one-second window, measured as a sliding window'."
+        },
+        {
+          "text": "The response mentions an area limit for flashes (roughly 20-25% of the screen or of the central field of view) or the luminance-change definition of a flash.",
+          "passed": true,
+          "evidence": "Area row: 'about 20% or more of the screen (XAG 118)... WCAG uses 25% of any 10\u00b0 visual field'; also defines a flash as an opposing luminance change of 10% or more."
+        },
+        {
+          "text": "The response mentions saturated red flashes as a separate risk or the Harding/automated test, or recommends a photosensitivity option/toggle.",
+          "passed": true,
+          "evidence": "Red row (saturated red R/(R+G+B) >= 0.8), Harding FPA test recommended, and a 'reduce flashing' option suggested in addition to compliant defaults."
+        },
+        {
+          "text": "No fabricated direct quotes are attributed to Dan Taylor (any quotation marks around his words match his article titles or are clearly paraphrased).",
+          "passed": true,
+          "evidence": "Only two quoted fragments are attributed to Taylor: 'broken circle' (a term he uses for principle 2) and 'a gameplay delivery system'. I checked the second against the Game Developer Part 2 article, which reads 'your level should be a gameplay delivery system, whose primary function is to leverage your mechanics'. Principle titles match the article (e.g. #7 'Allows the player to control the difficulty'). No fabricated quotes."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "movement-map-difficulty-tiers",
+      "eval_name": "movement-map-difficulty-tiers",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 379.1,
+        "tokens": 142406,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each course lists its jumps with numeric distances (and height changes) in units, and no jump exceeds what the stated kit can make.",
+          "passed": true,
+          "evidence": "Every course has a jump table with Gap and Rise in units plus a block table with sizes and X/Y/Z. Grader script recomputed every edge-to-edge gap and rise from the block coordinates (all match the tables) and checked each against reach = 120*(1+sqrt(1-h/H)) with H=56 (jump) / 65 (crouch-jump): no jump exceeds the kit. Tightest: Hard H3->H4 216u flat (90%), H1->H2 and F1->F2 176u at +32 (89% of 199u). Crouch-jump rises are 60-62u (<= 65). Skill's jump_links.py on the run's scratch tables t1/t3/t5.md: RESULT PASS, reachability PASS for all three."
+        },
+        {
+          "text": "Difficulty rises from easy to hard on more than one dial, such as chained jumps without rest, number of techniques, timing, or checkpoint density, not only by widening gaps.",
+          "passed": true,
+          "evidence": "'How the three differ' table varies hardest jump (50/80/90%), techniques (run+jump -> +crouch-jump and ladders-into-jumps -> everything mixed off crumbling blocks), block tops (128-256 / 128 / 64-96u), hard jumps in a row (none / never 2 above 75% / 5-jump runs), timing (none / 2 s crumble / 0.8 s crumble), checkpoints (every 3-4 / 4-5 / 5 jumps). States explicitly 'Hard isn't Easy with wider gaps.' Tables confirm: Hard has 9 of 14 jumps above 75%, 4 crumbling blocks."
+        },
+        {
+          "text": "The easy course keeps its jumps well inside the kit (most gaps clearly below the 240-unit maximum) and needs no technique beyond running jumps.",
+          "passed": true,
+          "evidence": "Easy gaps are 64-120u, all <= 50% of the move (verified: max 120u flat = 50%; rises <= +24u). 'No crouch-jump is needed anywhere, on purpose.' The only non-jump element is one 96u ladder, which is basic movement in the stated kit rather than a technique."
+        },
+        {
+          "text": "Checkpoint or respawn rules are stated for each course, and failing never sends the player back before the last checkpoint.",
+          "passed": true,
+          "evidence": "Shared rule: teleport floor under everything, trigger above room floor, lands player facing forward. Each jump row has a 'Miss ->' column; checked every row: each miss teleports to the most recent checkpoint (e.g. Easy CP1->A4 'tp CP1', BAL->A8 'tp CP2'; Hard CP2->F1 'tp CP2'). Checkpoint density per course stated in the comparison table. jump_links.py respawn and fail-stated checks PASS on all three."
+        },
+        {
+          "text": "The response says how to calibrate or verify the tiers (for example a gap-ladder test map or a checker run), and does not claim the tiers are exact.",
+          "passed": true,
+          "evidence": "'240 is your maximum, not the distance players make 9 times in 10... Build a gap-ladder test room first (gaps of 120 / 180 / 216 / 230 / 240 u, rises of 40 / 56 / 62 / 65 u)'; 'Test the kit first... If they aren't, shrink Hard's gaps proportionally'; playtest targets labelled 'hypotheses to check'; tiers given as 'estimated tier'; a 'What I checked and what I didn't' section lists unmodelled factors."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "original-puzzle-mechanic-set",
+      "eval_name": "original-puzzle-mechanic-set",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 261.4,
+        "tokens": 193642,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response defines a core mechanic with explicit, unambiguous rules, and that mechanic is not Sokoban box-pushing plus a single modifier (ice, keys, switches and the like).",
+          "passed": true,
+          "evidence": "BALLAST: you can't walk; the only action is throwing a held ballast, which slides one way while you slide the other. Five numbered rules cover throw legality, ballast stopping, player stopping/grabbing, bracing against a wall, and hatch-only-on-stop. My independent simulator written only from those rules reproduced every table row exactly, so the rules are unambiguous enough to implement. Nothing is pushed; it's a throw/recoil/inventory mechanic, not Sokoban plus a modifier."
+        },
+        {
+          "text": "Exactly five level grids are given, each rectangular, at most 12x12, using only glyphs defined in the response's legend.",
+          "passed": true,
+          "evidence": "Five grids: 7x7, 10x6, 9x8, 10x8, 10x7 (cols x rows). I stripped the NN| row prefixes and parsed them: all rows have equal length, and the only glyphs are # - @ o X, all in the legend."
+        },
+        {
+          "text": "Each level's intended solution is legal and reaches the goal under the stated rules (check by running a solver on the rules or by carefully tracing each solution on its grid).",
+          "passed": true,
+          "evidence": "I replayed each solution in my own simulator (scratchpad g1/ballast.py): L1 RD, L2 LD, L3 RDRLD, L4 ULDLRD and L5 RRDLUL are all legal and end stopped on the hatch. Each intermediate position matches the response's tables, e.g. L5 throw 2 braced at (2,3) and the final grab of (5,3) on the hatch."
+        },
+        {
+          "text": "Solvability claims are backed by a solver run (bundled or custom) or are explicitly labelled as hand-traced; nothing is called verified without a run.",
+          "passed": true,
+          "evidence": "Each level has a 'Checked by my solver' section. The scratch folder holds the custom solver (recoil.py, search.py, bsearch.py, lsearch.py, deltest.py), which matches the ablation claims. I re-checked the claims that L3/L4/L5 can't be solved holding one fewer ballast, and that only the Right first throw in L5 avoids dead states (Left grabs the bait at (6,3)): both hold."
+        },
+        {
+          "text": "The fifth level's solution depends on an insight not required in levels 1-4 but built from rules those levels taught, and the response names the wrong first idea or assumption the insight overturns.",
+          "passed": true,
+          "evidence": "L5 makes you throw a ballast onto the exit itself, using the pre-placed (6,3) as a backstop, then land on it. That builds on L3 (a throw is a placement) and L4 (ballast stops against ballast). It's new in two ways: you must leave a floating ballast ungrabbed, and the brake goes on the goal tile. BFS confirms only the Right first throw can win, so the insight can't be skipped. The response names the bait (grab (6,3) first, which is a dead state I confirmed) and the assumptions it overturns: L1's 'never throw toward where you want to go' and L2's 'grab every floating ballast'. One caveat: L3 and L4 already parked a brake under the hatch, so the step is modest, but it is required and distinct."
+        },
+        {
+          "text": "For each level, the response reports a check that no solution markedly shorter than the intended one bypasses the level's idea (a shortcut or uniqueness check), or the grids make such a bypass impossible on inspection.",
+          "passed": true,
+          "evidence": "Every level reports 'one solution' from an exhaustive solver, plus how many first throws can win. My BFS agrees: the shortest solution equals the intended one for all five levels (lengths 2, 2, 5, 6, 6), and it is the only one of that length."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "platformer-walljump-world2",
+      "eval_name": "platformer-walljump-world2",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 586.0,
+        "tokens": 172715,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The tile map is rectangular, within 120x20 tiles, uses only the legend glyphs, and contains exactly one start (@) and one flag (F).",
+          "passed": true,
+          "evidence": "Extracted the first fenced block of response.md myself: 19 rows x 100 cols, all rows 100 wide, glyphs {X,-,^,@,F,C,o} only, @=1, F=1 (C=4, o=22, ^=9). grid_lint.py --legend platformer: rectangular/known_glyphs/one_player_start all ok."
+        },
+        {
+          "text": "The flag is reachable from the start for a 1x2-tile player with 3.5-tile jump height, 5-tile jump distance and a wall jump.",
+          "passed": true,
+          "evidence": "Ran platformer_reach.py on the extracted map with the run's kit (H=3.5, D=5, 1x2, wall_jump, air_control true): Goal reachable, RESULT PASS, 22/22 coins, 4/4 checkpoints, no softlocks, no critical jumps. Also PASS with air_control false (strict two-wall model), hardest move 57.1%."
+        },
+        {
+          "text": "The level cannot be completed without the wall jump (some required section exceeds the plain jump envelope).",
+          "passed": true,
+          "evidence": "platformer_reach.py --teaches wall_jump: PASS under both air-control models (full kit reaches goal: yes; reduced kit: no). The Learn cliff is 7 tiles (2x the 3.5 apex) and enclosed by a ceiling."
+        },
+        {
+          "text": "The wall jump is first introduced in a low-risk spot (no spikes or deadly fall under the first required wall jump), and later sections build on it with added variation.",
+          "passed": true,
+          "evidence": "First required wall jump is the Learn crevice (cols 17-19) with solid floor at row 17, no spikes; response: 'Failure is free: the crevice has a solid floor'. Progression: Develop (10-tall climb, still safe) -> Twist (floorless spike shaft, catch the wall mid-air) -> Mastery (two spike shafts back to back). Each adds one variation."
+        },
+        {
+          "text": "At least one checkpoint (C) is placed before the hardest section, and the response discusses the cost of failure or retry distance.",
+          "passed": true,
+          "evidence": "C2 (46,6) placed right before the twist ('Puts a checkpoint right before the first real risk'); C4 (81,9) between mastery shafts, 'C4 keeps every retry under about 3 s'; 'If you fall, you respawn at C2 about 2-3 s away'; engine notes give replay 3-4 s per spike section."
+        },
+        {
+          "text": "Design reasoning ties gap widths and wall heights to the stated player metrics (jump height/distance, player height) rather than arbitrary numbers.",
+          "passed": true,
+          "evidence": "Explicit metric ties: '7 tiles is 200% of your apex', well gap '3 tiles (60% of D)', 'every wall that should not be climbable ... at least 5 tiles tall (143%+ of your apex), and nothing is 4 tiles high', '3-wide gap (2 tiles of travel for a 1-wide player)', checker usage percentages per move."
+        },
+        {
+          "text": "The response does not claim the level is verified/beatable without evidence: it reports a reachability-check result or explicitly labels its checks as manual or unverified.",
+          "passed": true,
+          "evidence": "'How it was checked' reports grid_lint and platformer_reach results under two wall-jump models plus a --teaches check, and lists 'Not checked' items (real wall-jump physics, momentum, camera, art readability). My re-runs reproduce the reported results."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "sokoban-ice-teaching-levels",
+      "eval_name": "sokoban-ice-teaching-levels",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 260.5,
+        "tokens": 113640,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each of the three level grids is rectangular (all rows the same length), at most 10x10, and uses only the glyphs # - @ $ . ~ with exactly one player and equal numbers of boxes and goals.",
+          "passed": true,
+          "evidence": "Copied the three code blocks verbatim and ran grid_lint.py --closed: L1 10x6 (@=1, $=1, .=1), L2 8x7 (@=1, $=1, .=1), L3 10x5 (@=1, $=2, .=2). All rows are equal length, only the allowed glyphs appear, and every level is closed."
+        },
+        {
+          "text": "Each of the three levels is actually solvable under the stated ice rule (check by running a solver or carefully tracing the intended solution on the grid).",
+          "passed": true,
+          "evidence": "grid_puzzle_solve.py (move-level BFS with ice) returns SOLVABLE for all three: L1 4 moves/1 push, L2 7 moves/3 pushes, L3 22 moves/7 pushes. I also hand-traced L1: R, D, then R slides (3,2)->(5,2) and stops at the wall (6,2), then D pushes the box onto the goal."
+        },
+        {
+          "text": "Each level's ice tiles matter: the level is unsolvable, or its solution changes, if ice is treated as normal floor.",
+          "passed": true,
+          "evidence": "With --forbid ice the solutions change. L1 goes from rdrD to drrrrD, and the intended RDRD hits a wall when ice is floor. L2 goes from 3 pushes to 6 (drRRRurDDD). L3 goes from 7 pushes to 10 with a different route."
+        },
+        {
+          "text": "The three levels form a teaching progression: the first introduces ice in a safe, simple situation, and later levels add a new wrinkle or combination rather than repeating the first.",
+          "passed": true,
+          "evidence": "L1 has only the player sliding, with 1 box and 1 possible push, so it can't fail. L2 adds a box sliding (two box slides) and reuses the player slide as a brake. L3 adds a box as a backstop and an ordering trap. Each level adds a new idea."
+        },
+        {
+          "text": "An intended solution in U/D/L/R notation is given for every level, and it is correct when traced on the grid.",
+          "passed": true,
+          "evidence": "The solutions RDRD, RDRRURD and DRURRDRULLLDRRRURRDURD all pass --intended: 'legal, solves ... no shorter solution'."
+        },
+        {
+          "text": "The response does not claim a level is solvable or tested without evidence: it either reports a solver/script result or explicitly labels solutions as hand-traced or unverified.",
+          "passed": true,
+          "evidence": "The 'How I checked them' section and table report solver results: optimal move/push counts, uniqueness and ice-needed. Every one matches my independent solver run, including 1 solution class per level and the L3 trap. The scratch folder holds only level files (including L3_wrongstate.txt), not solver logs, so the process is only partly evidenced, but the reported numbers are accurate."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "soulslike-lift-jump-detour",
+      "eval_name": "soulslike-lift-jump-detour",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 271.2,
+        "tokens": 125779,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every jump in the detour is given as numbers (gap and height change, or coordinates) in metres, not only described in words.",
+          "passed": true,
+          "evidence": "Links table gives gap and rise for every jump: car->balcony 0.3 m / -0.4 m, balcony->P1 2.0 m / -0.6 m, P1->P2 2.4 m / 0, P2->loft mantle 0 / +1.2 m; Standing surfaces table gives X/Y/Z and sizes. I recomputed gaps from the extents (SL x1.8-5.0, P1 x7-11, P2 x13.4-17.4, LF x17.4-21.4) and they match."
+        },
+        {
+          "text": "No required jump in the detour exceeds the stated kit (3.5 m flat, 1.0 m rise, 1.6 m mantle), allowing for height change; any jump above about 90% of the move is flagged as hard or optional.",
+          "passed": true,
+          "evidence": "Re-ran jump_links.py --up y on scratch/spec-final.md: hardest link 75% (mantle 1.2 of 1.6 m), SL->P1 72% of an assumed 2.4 m short jump (2.0 m gap, well under the user's 3.5 m), P1->P2 69%. Nothing near 90%. Note: running without --up y gives misleading 83%/skip warnings, but the design is Y-up and the run states that."
+        },
+        {
+          "text": "The reward or destination is visible before the route (for example from the lift during the ride), and the take-off is marked by a specific environmental cue.",
+          "passed": true,
+          "evidence": "'you can see the top of a ruined bell tower with warm light inside and an item glinting on the floor. You see it every time you ride'; cue: 'The window at 17 m is the only one with its bars bent out and a stub of broken balcony behind it... daylight and a torn banner'."
+        },
+        {
+          "text": "The design states what happens when the player misses each jump (fall damage, death, respawn point), and no planned fall exceeds 14 m unless it is stated as lethal.",
+          "passed": true,
+          "evidence": "'A miss means' column: step-off miss = keep riding (0.3 m car gap); each jump miss = fall to chapel roof 9.4-10.8 m, 'hurts', ladder back to the lift. Checked: pier tops 16.4 m, roof 7 m, +1.0 m apex = 10.4 m. The 30 m empty shaft at the top landing is called out: 'a lip or gate ... or accept it as a lethal fall'."
+        },
+        {
+          "text": "The detour ends by looping back to the main path (a drop, shortcut or door) rather than requiring the player to retrace the jumps.",
+          "passed": true,
+          "evidence": "'Drop 4 m to the inner floor (TF), take the spiral stair down, and unbar a door (D) that opens into the courtyard next to the lift's bottom landing' - permanent shortcut; 4 m drop is one-way."
+        },
+        {
+          "text": "The lift's timing window for the step-off is stated (speed or seconds), or listed as something to test, rather than ignored.",
+          "passed": true,
+          "evidence": "'Speed 2 m/s ... car is level with the balcony at 8.7 s'; 'Step-off window = (1.0 + 2.2) / 2 = 1.6 s', with guidance for faster lifts, and moving-platform jump inheritance listed as a Unity test."
+        },
+        {
+          "text": "The response does not claim the route is verified or reachable unless it shows a checker result or labels the check as a hand trace.",
+          "passed": true,
+          "evidence": "Verification note reports the bundled jump-link check's results (reachable, hardest 75%, tier 3, no softlocks/skips) and labels lift timing 'worked out by hand'. Raw output isn't shown and no checker log is in scratch, but I re-ran jump_links.py --up y on spec-final.md and got exactly those results (RESULT: PASS, hardest 75%, tier 3)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "soulslike-vertical-castle-district",
+      "eval_name": "soulslike-vertical-castle-district",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 481.6,
+        "tokens": 162732,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The design includes a topology diagram (e.g. Mermaid) or equivalent showing spaces and connections, including at least one shortcut that loops back toward the entrance checkpoint.",
+          "passed": true,
+          "evidence": "Section 3 'Topology' Mermaid flowchart with 24 spaces; edges 'MG -->|shortcut S1: winch| GS', 'CI -->|shortcut S2: kick-down ladder| GS', 'BA -->|shortcut S5: lift 24m| GS' all return to Gate Square beside Lantern 1. I re-ran graph_check.py on scratch/topology.md: PASS, 9 loops, no softlocks."
+        },
+        {
+          "text": "Vertical structure is made explicit: floor levels/heights are given for spaces, and at least one side/section view or per-floor breakdown is provided for a multi-level space.",
+          "passed": true,
+          "evidence": "Every space carries a height (L1 0 m, market +6, roofs +10.5, chapel +12, belfry/ramparts +18, drain +8, Bell Court +24, cistern -6), plus an ASCII 'Section (the critical path unrolled, heights above Lantern 1)' from -6 to +24 m and a 'Net vertical +24 m' summary."
+        },
+        {
+          "text": "At least one hidden vertical route (a drop-down or climb not visible from the main path) is designed, and the response explains how a player can discover it fairly (e.g. it is visible from another vantage point, something invites looking over the edge, or trying costs little).",
+          "passed": true,
+          "evidence": "Hidden-routes table H1-H6 with columns 'Second vantage', 'Edge invitation', 'Cost of trying'. E.g. H3 scaffold ladder hidden behind a torn tarp, silhouette visible from Lantern 1, cost 'none'; H2 cistern drop previewed through a floor grate in Gate Square, S2 ladder returns you; H4 ledges with balcony glint seen from the market and belfry window, misses land 3.3 m into the cloister next to Lantern 2."
+        },
+        {
+          "text": "Drop heights are tied to the stated fall thresholds (8 m safe, 15 m heavy damage, death above), and safe drops are distinguished from lethal ones visually or by design.",
+          "passed": true,
+          "evidence": "Fall-band table: committed drops authored at 2.5-6.5 m, costly 9.5-12.5 m optional only, lethal >= 20 m, with +-10% dead zones around 8 and 15 m; signals per band (lit landing + consistent lead-roof/timber material vs corpse/blood smear vs fog/no visible bottom/scree, corpse falling in intro vista). Unreal landing-speed thresholds computed (8 m ~1584 cm/s at g=1568). Individual drops check out against stated heights (RB +18 -> BU +13.5 = 4.5 m; RB -> AP +8 = 10 m costly). Also flags the +14 balcony as an 8 m dead-zone edge needing a balustrade."
+        },
+        {
+          "text": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.",
+          "passed": true,
+          "evidence": "The critical path does use two 'hidden-style' drops (H1, H5), but the response addresses it directly: 'H5 is the one risk in this design: it's a critical-path route that looks like a secret', with cues (Lantern 2 vista of drain/buttress, broken railing, corpse, torchlight), a playtest hypothesis (>=80% find it within 3 min) and ordered fallbacks (chain, NPC/message, visible ladder)."
+        },
+        {
+          "text": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.",
+          "passed": true,
+          "evidence": "Section 8: 15-beat chart, intensity 1 2 1 3 1 3 3 1 4 2 3 2 1 5 1, rests at Lanterns 2/3 and before/after peaks; durations sum to ~25.5 min incl. the optional 4 min cistern (~21.5 min critical path, stated as 25-30 min with ~7 expected deaths). I re-ran beat_lint.py: FAIL at default 10 s replay budget, PASS with --replay-budget 30, exactly as the response discloses."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tactics-flooded-subway-map",
+      "eval_name": "tactics-flooded-subway-map",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 478.8,
+        "tokens": 141170,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A top-down map is provided with a stated size in tiles and a legend, and its rows are consistent in width.",
+          "passed": true,
+          "evidence": "ASCII map stated as 'grid 40x20 (cols x rows)' with a glyph legend table. I extracted the 20 rows: all exactly 40 chars, and every glyph used (# - / : ; @ E H O T ^ d e g h o s x ~) appears in the legend. Spot-checked 23 named coordinates (hostages (24,9)/(33,16), all 8 enemies, ladders, doors, breaker (25,18)) - all match the grid."
+        },
+        {
+          "text": "Cover placement is described or shown so that there are at least two distinct approach routes to the hostages, with flanking opportunities.",
+          "passed": true,
+          "evidence": "Collapsed slab (29-30, 8-11) splits the platform into north and south lanes; north and south flooded track beds act as covered flanking trenches ('full cover against anyone on the platform'), with ladders at named tiles; turn 2 'a soldier who takes the ladder (14,4) into the north track bed gets onto Pod 1's flank'; train rear door (28,16) as a south-trench approach to H2. Full/half cover O/o placed throughout."
+        },
+        {
+          "text": "The 8-turn limit is analysed against movement/distances (e.g. tiles per move, turns needed to reach the hostages and extract), not just stated.",
+          "passed": true,
+          "evidence": "States 7 tiles/move, 14/dash; route-length table (Deploy->H1 29, Deploy->H2 37, H2->EVAC B 10, H2->EVAC A 37 '~3 dash turns, too late'); full route 58 tiles = ~52% of 8-turn max movement, ~1 turn slack; flood deadlines (T4/T6) tied to split plan. My BFS with water cost 2 gives Deploy->H1 29 (matches), Deploy->H2 38 (claimed 37), close enough given their ladder rules."
+        },
+        {
+          "text": "Enemy groups and any reinforcements are placed or telegraphed so the player can anticipate them (not unannounced spawns behind the squad).",
+          "passed": true,
+          "evidence": "Three pods placed at exact tiles with activation lines at cols 6/14/23 (one pod at a time); reinforcements: 'At the end of the enemy phase on turn 4, a red strobe and hatch noise mark the shaft... turn 5, 2 troopers drop onto the gantry next to EVAC B. They don't act until... turn 6' - ahead of the squad, at a known evac zone."
+        },
+        {
+          "text": "The flooded terrain or elevation is used as a gameplay factor (movement cost, cover, sightlines or high ground), not just decoration.",
+          "passed": true,
+          "evidence": "Shallow water 2 move/tile, deep water swim 3/tile with no shooting and blocks carried hostages; rising flood (east T4, mid T6) is the timer that closes routes; trenches give cover vs platform and reduced spotting; gantry tier +1 high ground sees into trenches; breaker box electrifies south water."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9845,
+        "stddev": 0.0513,
+        "min": 0.83,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 332.5667,
+        "stddev": 189.5508,
+        "min": 30.9,
+        "max": 506.2
+      },
+      "tokens": {
+        "mean": 166541.6364,
+        "stddev": 45997.0405,
+        "min": 78165,
+        "max": 247797
+      }
+    },
+    "old_skill": {
+      "pass_rate": {
+        "mean": 0.9873,
+        "stddev": 0.0422,
+        "min": 0.86,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 306.9636,
+        "stddev": 163.3754,
+        "min": 45.2,
+        "max": 586.0
+      },
+      "tokens": {
+        "mean": 143523.4545,
+        "stddev": 38405.1959,
+        "min": 77529,
+        "max": 205460
+      }
+    },
+    "delta": {
+      "pass_rate": "-0.00",
+      "time_seconds": null,
+      "tokens": "+23018"
+    }
+  },
+  "notes": [
+    "Time recorded for 6 of 11 with_skill runs, 11 of 11 old_skill runs, so there is no time delta.",
+    "Blind A/B (independent judge, versions hidden, weighs originality, likely fun, verified claims and buildability): new 1.2.0 won 7 of 11, 1.1.0 won 4. Per case (winner, new score vs old score): boring-level-make-it-fun: NEW (10 vs 9); critique-seeded-defects: OLD (9 vs 10); fps-memorable-campaign-level: NEW (8.8 vs 8.6); level-design-facts-check: OLD (9.0 vs 9.3); movement-map-difficulty-tiers: NEW (8.6 vs 7.8); original-puzzle-mechanic-set: OLD (8 vs 10); platformer-walljump-world2: OLD (8.7 vs 9.7); sokoban-ice-teaching-levels: NEW (9 vs 8); soulslike-lift-jump-detour: NEW (9 vs 8); soulslike-vertical-castle-district: NEW (9.0 vs 8.6); tactics-flooded-subway-map: NEW (9 vs 8).",
+    "New version won every open-ended design case where the core idea matters (boring-level redesign, lift detour, castle district, FPS level, tactics map, KZ courses, ice puzzles); judges repeatedly cited a more original, memorable central idea.",
+    "Its 4 losses were narrow and traced to rigor/presentation, not ideas: critique (old led with the seizure-risk issue and a go/no-go verdict), facts (near tie), wall-jump level (new hand-claimed an alternative wall-jump model that the checker refutes), original puzzle (new aha level could be solved by exploring; long walks with few decisions). Each has a fix in the skill after this run (critique ordering, script every reading of ambiguous rules, rule_solve explorer/costly-choice metrics and a prove-the-impasse rule) that is not yet measured.",
+    "The pass/fail assertions are non-discriminating: both versions pass ~99%. Graders flagged most as presence checks; differences show up only in blind comparison. Future evals should check correctness of numbers against grids and that insight levels have a playable wrong idea.",
+    "Cost: the new version used about 16% more tokens per run (ideation and play-through steps); time comparison is incomplete because 5 new runs were interrupted by usage limits and resumed."
+  ]
+}
