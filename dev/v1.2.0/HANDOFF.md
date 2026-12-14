@@ -85,3 +85,4 @@ Fixes made after the runs (not in the tested snapshot, need a re-run to measure)
 - Snapshot of current skill: workspace/skill-new2/. Runs: workspace/iteration-2/<case>/with_skill/ (old_skill copied from iteration-1).
 - Cases: critique-seeded-defects, level-design-facts-check, platformer-walljump-world2, original-puzzle-mechanic-set.
 - Then blind A/B vs old_skill (blind.py with W pointed at iteration-2), grade, regenerate viewer with --previous-workspace iteration-1.
+- Iteration-2 results (current skill vs 1.1.0, blind): walljump=NEW (fix worked: both wall-jump models scripted), critique=OLD (narrow: repair lost the designer's 'which box first' intent; since fixed by depth-ranked puzzle_repair + intent rule, deadline grouping), facts=OLD (narrow: flash rules wording; since fixed in accessibility.md). Pending: original-puzzle.

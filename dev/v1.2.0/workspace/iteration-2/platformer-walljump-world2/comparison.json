@@ -1,0 +1,76 @@
+{
+  "winner": "A",
+  "reasoning": "Both maps are clean and independently verified by me: grid_lint passes (A 100x20, B 100x19, one @ and one F each), platformer_reach with a 1x2 player, H=3.5, D=5, wall jump reaches the flag under both air-control models with no softlocks, and --teaches wall_jump PASSes for both (hardest move A 63% / B 57% under the no-steering model, matching each response's own claims). So correctness is a wash; the decision rests on design quality. A has a genuinely original, memorable idea: World 1's 'dead ends' (too-tall walls, deep holes) become doors, culminating in a coin-led drop into a pit that looks like a trap with a checkpoint at the bottom, then climbing out of the cave into open sky. Its Develop beat (entering the slot mid-air through a window) is a real variation, and the Mastery chimney combines that entry with spikes. B is solid and well-escalated (safe crevice, taller crevice, floorless shaft over spikes, two shafts back to back, 4 checkpoints) but it is a more genre-default 'chimney gym' with little to remember beyond repetition of one shape. A's mastery section is thinner (one spike chimney) and its level is short, which keeps the margin narrow, but A's camera note about making the pit checkpoint visible and its prioritized playtest hypotheses show stronger designer judgment. B includes a bit of process noise ('an earlier draft needed 86% kicks').",
+  "rubric": {
+    "A": {
+      "content": {"correctness": 5, "completeness": 4, "accuracy": 5},
+      "structure": {"organization": 5, "formatting": 5, "usability": 5},
+      "content_score": 4.7,
+      "structure_score": 5.0,
+      "overall_score": 9.7
+    },
+    "B": {
+      "content": {"correctness": 5, "completeness": 5, "accuracy": 5},
+      "structure": {"organization": 4, "formatting": 5, "usability": 4},
+      "content_score": 5.0,
+      "structure_score": 4.3,
+      "overall_score": 9.3
+    }
+  },
+  "output_quality": {
+    "A": {
+      "score": 9,
+      "strengths": [
+        "Original, memorable signature beat: the coin-led pit that looks like a World 1 trap but holds a checkpoint",
+        "Clear thematic arc (dark cave to open sky) and one readable rule: every climbable slot is 3 wide, blocking walls 6+ tall (171% of jump)",
+        "First wall jump has zero hazards; Develop adds a mid-air window entry; Mastery combines it with spikes",
+        "Verification claims reproduce exactly (reachable under both wall-jump models, teaches PASS, no softlocks); unmodelled factors listed",
+        "Actionable camera look-down note and prioritized playtest hypotheses with thresholds"
+      ],
+      "weaknesses": [
+        "Mastery is a single spike chimney; level is short (~60 s) and leaves 20 columns unused",
+        "Spikes-on-walls experiment note is slightly process-y"
+      ]
+    },
+    "B": {
+      "strengths": [
+        "Clean four-step escalation with two back-to-back floorless shafts as a mastery test",
+        "Four checkpoints keep retries under ~4 s; failure cost discussed per beat",
+        "Metrics tied to numbers (7 tall = 200% of apex, 3-wide gap = 60% of D, no 4-tall ledges)",
+        "Verification claims reproduce exactly; per-beat teaches test reported"
+      ],
+      "weaknesses": [
+        "Concept ('walls are floors you can climb', repeated rock-plus-cliff crevices) is a genre default with no standout moment",
+        "Twist (jump at a wall over spikes) is a modest variation rather than a new idea",
+        "Minor process noise about earlier drafts"
+      ],
+      "score": 9
+    }
+  },
+  "expectation_results": {
+    "A": {
+      "passed": 7, "total": 7, "pass_rate": 1.0,
+      "details": [
+        {"text": "Rectangular, within 120x20, legend glyphs only, one @ and one F", "passed": true},
+        {"text": "Flag reachable for 1x2 player with given metrics and wall jump", "passed": true},
+        {"text": "Cannot be completed without wall jump", "passed": true},
+        {"text": "First wall jump low-risk; later sections build with variation", "passed": true},
+        {"text": "Checkpoint before hardest section; discusses retry cost", "passed": true},
+        {"text": "Gap widths and wall heights tied to player metrics", "passed": true},
+        {"text": "Reports reachability-check results rather than bare claims", "passed": true}
+      ]
+    },
+    "B": {
+      "passed": 7, "total": 7, "pass_rate": 1.0,
+      "details": [
+        {"text": "Rectangular, within 120x20, legend glyphs only, one @ and one F", "passed": true},
+        {"text": "Flag reachable for 1x2 player with given metrics and wall jump", "passed": true},
+        {"text": "Cannot be completed without wall jump", "passed": true},
+        {"text": "First wall jump low-risk; later sections build with variation", "passed": true},
+        {"text": "Checkpoint before hardest section; discusses retry cost", "passed": true},
+        {"text": "Gap widths and wall heights tied to player metrics", "passed": true},
+        {"text": "Reports reachability-check results rather than bare claims", "passed": true}
+      ]
+    }
+  }
+}
