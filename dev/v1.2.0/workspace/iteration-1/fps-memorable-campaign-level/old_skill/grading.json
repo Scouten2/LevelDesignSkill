@@ -1,0 +1,33 @@
+{
+  "expectations": [
+    {"text": "The design states one central idea for the level in a sentence that is specific to this level and setting, not a generic description such as 'combat through a shipyard'.", "passed": true,
+     "evidence": "Opening line: 'a dreadnought's spinal gun test-fires down the slipway on a fixed beat, and each shot kills anything in its lane and permanently reshapes the yard.' Specific to the shipyard setting (a ship under test) and to this level."},
+    {"text": "The central idea uses at least one of the stated player verbs (grapple, double jump, slide) in a way that changes how the player moves through or reads the space.", "passed": false,
+     "evidence": "The central idea is an environmental hazard (a periodic gun) and the brief says outright 'Nothing about combat or movement is new; everything new is about the Metronome.' The idea mainly changes timing of sprint crossings, enemy baiting and which structures exist. Grapple, double jump and slide are not part of the idea: grapple appears tied to it in one beat (B9, grappling into the muzzle during the 12 s iris window), double jump only in a generic Port Tower climb, slide only as conduit clearance in the bore. One beat is not enough to say the idea is built on a stated verb; burden of proof not met."},
+    {"text": "The central idea is developed through at least four distinct uses or beats, and each use adds something new (a new context, combination, reversal or pressure), not the same challenge made bigger.", "passed": true,
+     "evidence": "Teaching inventory and beat chart: B1 shot shown behind glass; B3 timed lane crossing (high vs low); B4-B5 heavies ignore the telegraph, bait them (combination with enemies); B6 you choose which crane the shot cuts into a bridge (shot builds route); B8 the ship yaws to track you (twist); B10 run inside the bore between niches, one occupied (new context); B12 you aim and fire it (reversal). Each adds a distinct variable."},
+    {"text": "A beat chart or ordered beat list covers the whole 15-20 minutes and alternates combat, traversal and rest.", "passed": true,
+     "evidence": "13-row beat chart with intensities 1,3,2,2,4,2,1,5,2,4,2,5,1, mixing combat (B2,B5,B8,B12), traversal (B3,B4,B9,B10) and rest/vista (B1,B7,B11,B13). Durations sum to 19:15 (my sum), within 15-20 min; the response says 'about 18 minutes', a small understatement."},
+    {"text": "Key dimensions (gaps, heights, grapple distances, arena sizes) are given as numbers tied to the stated metrics: required grapples within 25 m and required jumps within the stated jump distance.", "passed": true,
+     "evidence": "Metrics table derived from 500 cm / 25 m (critical double-jump gaps <=375 cm, grapple links <=18.75 m, no anchors at 23.3-28.8 m, cooldown spacing >=5 s). Required links: 12.5 m and 11.3 m grapples, 3 m double-jump gap, 17-18.5 m muzzle grapple; arena sizes given (Plate Yard X115-150 x Y+-40, Director deck 60x50 m, bore 180 m x 10 m). I re-ran jump_links.py on port_tower_low/high and muzzle_aimS: all PASS (hardest 70% double jump, 74% grapple). Minor inconsistency: L0->L2 grapple is 13.9 m 3D in the table vs '12.5 m' in the text; and the metrics say first double-jump uses <=200 cm but the first required one is 3 m. Neither breaks the limits."},
+    {"text": "A topology diagram, plan or section is provided that a team could start a blockout from.", "passed": true,
+     "evidence": "Mermaid topology graph, a scaled ASCII plan (1 char = 10 m, X/Y coordinates, legend), two sections (A-A Plate Yard, B-B Turn arena) with floor heights 0/6/12 m and kill-volume bounds, plus a day-by-day blockout order."},
+    {"text": "The response names a specific signature or set-piece moment and says where it is foreshadowed or promised earlier in the level.", "passed": true,
+     "evidence": "Signature: 'Grappling into the muzzle of the gun that's hunting you' and firing the last shot yourself. Promise: pillar 'See it before you reach it. The bow and the muzzle are visible from the first minute, and you arrive inside them'; precious list 'Bow and muzzle silhouette visible from B1, B3, B4, B5 and B7'; B1 shows the first shot through glass; B4 vignette shows a heavy cut down."}
+  ],
+  "summary": {"passed": 6, "failed": 1, "total": 7, "pass_rate": 0.86},
+  "timing": {"executor_duration_seconds": 121.5, "note": "run interrupted by usage limit and resumed; duration covers only the resumed part"},
+  "claims": [
+    {"claim": "Beat chart totals about 18 minutes", "type": "factual", "verified": false, "evidence": "Durations in the chart sum to 19:15. Still within the 15-20 min brief."},
+    {"claim": "Port Tower low route passes; hardest link 70% double jump, grapples 55% and 21%", "type": "process", "verified": true, "evidence": "Re-ran jump_links.py on scratch/port_tower_low.md: RESULT PASS with those numbers."},
+    {"claim": "Muzzle grapple at AIM-S is 74% with a 12 s window; at home aim 155% (clearly unreachable)", "type": "process", "verified": true, "evidence": "Re-ran jump_links.py on muzzle_aimS.md (74%, PASS) and muzzle_aimC.md (155% teaser, PASS with two WARNs: an unlisted B1->G0 grapple skip and a blind drop, not mentioned in the response)."},
+    {"claim": "UE default gravity: 120 cm apex needs ~485 cm/s and ~1 s airtime, so ~6.4 m per jump at 650 cm/s", "type": "factual", "verified": true, "evidence": "v=sqrt(2*980*120)=485 cm/s, airtime 0.99 s, 0.99*650=643 cm. Correct and a useful catch of the user's inconsistent metrics."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The central idea uses at least one of the stated player verbs...", "reason": "Ambiguous for designs whose central idea is an environmental system that the verbs interact with (here a periodic gun). Say whether the verb must be part of the idea itself or just meaningfully reused by it, so graders don't split on it."},
+      {"assertion": "Key dimensions ... required jumps within the stated jump distance.", "reason": "Passes on any response that lists a few numbers under 25 m / 5 m. A stronger check: the critical-path links appear in a checkable table and pass jump_links.py, or the response flags the user's inconsistent jump metrics (120 cm apex vs 5 m running distance at 650 cm/s), which only this run noticed."}
+    ],
+    "overall": "Assertions mostly discriminate on presence of craft elements; none checks internal consistency of numbers between text and verification files."
+  }
+}

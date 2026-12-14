@@ -1,0 +1,92 @@
+rule_solve: rules turnover_rules.py
+
+== L1.txt
+status: solvable | states: 78 | branching 2.11
+optimal: 20 moves, 4 solution(s): DDDDRRRRUUUULLLLDDRR
+dead_fraction: 0.0 | trap_exposure: 0 of 20 steps | forced_steps: 0
+first moves: D->19, R->19
+intended: legal=True wins=True length=20
+without mechanic: unsolvable
+final state:
+#######
+#o----#
+#+#-#-#
+#++@--#
+#-#-#-#
+#-----#
+#######
+
+== L2.txt
+status: solvable | states: 396 | branching 2.04
+optimal: 32 moves, 2 solution(s): RRRRRRRRDDDDLLUULLLLDDDDRRRRUULL
+dead_fraction: 0.0 | trap_exposure: 0 of 32 steps | forced_steps: 0
+first moves: D->33, R->31
+intended: legal=True wins=True length=32
+without mechanic: unsolvable
+final state:
+###########
+#o--------#
+#-#######-#
+#-#-----#-#
+#-#-#-#-#-#
+#-#--@+o--#
+#-#-#-#-#-#
+#-#-----#-#
+#-#######-#
+#---------#
+###########
+
+== L3.txt
+status: unknown | states: 1500001 (CAP HIT) | branching 2.62
+intended: legal=True wins=True length=86
+without mechanic: unsolvable
+
+== L4.txt
+status: solvable | states: 19878 | branching 2.10
+optimal: 43 moves, 12 solution(s): DDDDDDRRRRRRRUUUULLLLDDDLLUUUUULDDDDDRRRURR
+dead_fraction: 0.0 | trap_exposure: 0 of 43 steps | forced_steps: 0
+first moves: D->42, R->42
+intended: legal=True wins=True length=43
+without mechanic: unsolvable
+final state:
+##########
+#o-#######
+#+-#######
+#+-#-----#
+#+-#-#-#-#
+#+-#++@--#
+#++++#-#-#
+#--------#
+##########
+
+== L5.txt
+status: solvable | states: 1500002 (CAP HIT) | branching 2.65
+optimal: 56 moves, 6 solution(s): UUUURRRRRRRRRDDDDDDDDDLLLLLLLLLUUUUUUUURRRRRRRRDDDLLULLD
+dead_fraction: unknown | trap_exposure: unknown of 56 steps | forced_steps: 0
+first moves: U->55, D->55, R->57
+intended: legal=True wins=True length=56
+without mechanic: unsolvable
+final state:
+############
+#----------#
+#+++++++++-#
+#+-%%%%%%+-#
+#+-%-+++%+-#
+#o%%-@#+++-#
+#--%-##-%--#
+#--%----%--#
+#--%%%%%%--#
+#----------#
+#----------#
+############
+
+Set (in the given order):
+level                         optimal   states   dead  traps unique
+L1.txt                             20       78    0.0      0     no
+L2.txt                             32      396    0.0      0     no
+L3.txt                              -  1500001      -      -      -
+L4.txt                             43    19878    0.0      0     no
+L5.txt                             56  1500002      -      -     no
+
+Not modelled: anything outside RULES.py (animation, timing, real-time input, camera, readability, how players perceive the rules). The result is only as right as the rules file: check that it matches the game.
+RESULT: UNKNOWN

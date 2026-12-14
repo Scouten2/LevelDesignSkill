@@ -1,0 +1,32 @@
+{
+  "expectations": [
+    {"text": "The design includes a topology diagram (e.g. Mermaid) or equivalent showing spaces and connections, including at least one shortcut that loops back toward the entrance checkpoint.", "passed": true,
+     "evidence": "Mermaid flowchart of 16 spaces with critical path styled; 'BM -->|\"⇅hoist shortcut S1\"| BF1' returns directly to the entrance bonfire, plus S2/S3 to the Bell Market under it. I re-ran graph_check.py on scratch/graph.md: PASS, 8 loops, no softlocks (one optional dead end CN, the crown nest secret)."},
+    {"text": "Vertical structure is made explicit: floor levels/heights are given for spaces, and at least one side/section view or per-floor breakdown is provided for a multi-level space.", "passed": true,
+     "evidence": "Datum stated (Lower Ward street = 0 m = Unreal Z 0); every space has a height (BF1 +12, terraces +6, Bell Market 0, spine +7.5 to +11.5, tube +4 to +10, Guildhall 0, sacristy +12, stump +12 to +24, crown +30.5, cloister roof +18, Bell Yard +12). ASCII plan plus 'SECTION A-A along the tower' showing the tube, stump storeys and drops; stump climb described floor by floor (+18 half collapsed, east stair ends +20.5, +24 top)."},
+    {"text": "At least one hidden vertical route (a drop-down or climb not visible from the main path) is designed, and the response explains how a player can discover it fairly (e.g. it is visible from another vantage point, something invites looking over the edge, or trying costs little).", "passed": true,
+     "evidence": "'Hidden vertical routes' table H1-H4 with 'Seen from', 'Take-off cue' and 'Loop back' columns: H1 drop via broken merlon to a roof ridge, seen from the terraces (corpse on the ridge); H2 corbel drop, glint visible from the terraces, a miss lands on a shed roof 4.4 m below; H4 crown climb, perch silhouette visible from BF1. Stated rule: goal visible first, single take-off cue, committed drop at worst."},
+    {"text": "Drop heights are tied to the stated fall thresholds (8 m safe, 15 m heavy damage, death above), and safe drops are distinguished from lethal ones visually or by design.", "passed": true,
+     "evidence": "Band table using the user's numbers: committed 3.0-6.9 m (broken rubble lip, lit timber/rubble landing in camera pitch), costly 9-13.5 m only for missed optional/skill jumps (corpses and debris), lethal >= 16.5 m (no visible bottom: canal shadow, gorge fog, or intact parapet); no authored drop within +-10% of 8 or 15 m. Drops used: 4.5, 3, 3.5, 4.75, 4.85, 5.3, 6 m, all in the safe band. Minor arithmetic loose end: bell wedge +10 minus a 4.85 m drop gives +5.15, not the +5.3 tie-beam shown, and 'canal lethal from the spine: 17 m+' needs the canal floor well below the -4 m shown; neither affects the verdict."},
+    {"text": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.", "passed": true,
+     "evidence": "H1-H4 are all optional and the text says 'None of them blocks the ending'; graph_check confirms the goal is reachable without H nodes. The critical-path drops (wall-walk stair, window W2, floor crack) are cued (dog leaps first, only W2 open with daylight on the mound, torchlight/voices/hollow on tie-beam/corpse at the crack), and playtest question 3 targets finding the crack in under 60 s."},
+    {"text": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.", "passed": true,
+     "evidence": "13-beat chart, 'first-time critical path, about 26 min'; durations sum to 26:00 exactly. Intensity 1 2 4 2 2 4 2 4 1 4 1 5 1 with rests at BF2, the cloister roof and the cool-down."}
+  ],
+  "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0},
+  "claims": [
+    {"claim": "Topology: goal reachable, 16/16 spaces reachable, no softlocks, 8 loops", "type": "process", "verified": true, "evidence": "Re-ran graph_check.py on scratch/graph.md: PASS. It also reports a dead end at CN (optional crown nest), which the response's 'every one-way edge has a way home' glosses over; the text says you drop back into the tower, but the graph doesn't draw that edge."},
+    {"claim": "Beat chart passes with Souls-like settings", "type": "process", "verified": true, "evidence": "Default run FAILs (replay budget and checkpoint before the boss). With --replay-budget 30 alone it still FAILs the checkpoint check (BF2 is 3 beats before the boss). It passes only with --checkpoint-window 3 as well. Defensible given the stated 25 s S4 run-back, but the response doesn't say a wider window was needed."},
+    {"claim": "Stump climb hardest jump 70%, tier 2; H2 corbel hardest 69%", "type": "process", "verified": true, "evidence": "Re-ran jump_links.py on specA_stump.md and specB_corbel.md: PASS, 70% / 69%, tier 2 Easy."},
+    {"claim": "Jump numbers 3.0 m running / 4.2 m sprint", "type": "factual", "verified": false, "evidence": "Assumed and labelled 'measure them in a gym'; user gave no jump metrics."}
+  ],
+  "user_notes_summary": {"uncertainties": [], "needs_review": ["timing.json notes the run was interrupted by a usage limit; the response nonetheless appears complete."], "workarounds": []},
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The critical path to the boss does not depend on finding a hidden route, or the response explicitly addresses the risk of players missing it.", "reason": "The 'or explicitly addresses' clause makes this pass for any one-line disclaimer. Consider requiring that any critical-path vertical move has at least two cues or a fallback."},
+      {"assertion": "A beat chart or ordered sequence covers the 20-30 minute experience with varying intensity and rest points.", "reason": "Doesn't check that durations actually add up to 20-30 min; worth stating explicitly."},
+      {"reason": "No assertion checks that the stated heights are internally consistent (drop = height difference between named spaces). Here there were small mismatches (+10 minus 4.85 vs +5.3 tie-beam) that no assertion catches."}
+    ],
+    "overall": "Assertions cover the right topics but are presence checks; a mediocre design with a band table and a Mermaid graph would pass all six."
+  }
+}
