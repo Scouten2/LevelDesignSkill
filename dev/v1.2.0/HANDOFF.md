@@ -86,3 +86,8 @@ Fixes made after the runs (not in the tested snapshot, need a re-run to measure)
 - Cases: critique-seeded-defects, level-design-facts-check, platformer-walljump-world2, original-puzzle-mechanic-set.
 - Then blind A/B vs old_skill (blind.py with W pointed at iteration-2), grade, regenerate viewer with --previous-workspace iteration-1.
 - Iteration-2 results (current skill vs 1.1.0, blind): walljump=NEW (fix worked: both wall-jump models scripted), critique=OLD (narrow: repair lost the designer's 'which box first' intent; since fixed by depth-ranked puzzle_repair + intent rule, deadline grouping), facts=OLD (narrow: flash rules wording; since fixed in accessibility.md). Pending: original-puzzle.
+- Iteration-2 original-puzzle=OLD (narrow, 9.7 vs 9.0: new "build your own idol" twist praised, but level 5 was 29 moves of mostly walking; run disclosed the solver's long-walk warning instead of fixing it). Fix after: "warnings are fixes, not caveats" + compactness rule (ideation §9, puzzle-verification).
+
+## Final status (1.2.0)
+- Blind A/B over 11 cases vs 1.1.0: iteration 1 = NEW 7 / OLD 4; after iteration-2 fixes the wall-jump case flipped to NEW (=> 8 / 3). The 3 remaining losses are narrow (scores within 0.7) and each has a further fix in the skill that has not been re-measured.
+- Remaining ideas for 1.3.0: re-run critique, facts and original-puzzle with the final skill; strengthen assertions (graders flagged most as presence checks); description-trigger optimisation (skill-creator run_loop) once the user agrees.
