@@ -1,6 +1,6 @@
 import json, os, random, shutil, sys
-W = "/home/user/LevelDesignSkill/level-design-workspace/iteration-1"
-B = "/tmp/claude-0/s/519416203338/scratchpad/blind"
+W = os.environ.get("BLIND_W", "/home/user/LevelDesignSkill/level-design-workspace/iteration-1")
+B = os.environ.get("BLIND_B", "/tmp/claude-0/s/519416203338/scratchpad/blind")
 SC = "/root/.claude/skills/synced/77fe76fe-74b4-4695-898d-d49b1bb30f72_1d584a9d-d5ec-4012-99e5-0bc7b346a660/skill-creator"
 for case in sys.argv[1:]:
     rnd = random.Random(case + "-v120")
