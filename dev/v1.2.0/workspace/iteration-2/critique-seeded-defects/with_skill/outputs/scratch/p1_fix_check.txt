@@ -1,5 +1,0 @@
-grid_puzzle_solve: SOLVABLE
-  pushes 2, moves 2 (pushes optimal; moves fewest among push-optimal solutions)
-    counter-intuitive pushes: 0
-    first-move traps: 0 of 1 first pushes
-    dead-end ratio: 0.0 (undo need, not difficulty); states explored 3

@@ -1,1 +1,0 @@
-cd "$(dirname "$0")" && python3 -I gen.py . && cd /home/user/LevelDesignSkill/level-design-workspace/skill-new && for m in kz_watertower kz_organ kz_twin_cranes; do echo "=== $m"; python3 -I scripts/jump_links.py "$OLDPWD/$m.md" "$@" | grep -v "^S->\|^[A-Z0-9]*->[A-Z0-9]* *\(jump\|cj\|ladder\)" ; done
