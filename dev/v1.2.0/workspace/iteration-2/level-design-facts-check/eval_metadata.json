@@ -1,0 +1,11 @@
+{
+  "eval_name": "level-design-facts-check",
+  "prompt": "I'm prepping a talk for my studio about level design fundamentals. Two things: (1) list Dan Taylor's ten principles of good level design with a one-line explanation each, and (2) our next level has a lightning storm with screen flashes - what flash limits do we need to respect for photosensitive players?",
+  "assertions": [
+    "Taylor's principle about difficulty is described as letting the player control the difficulty (e.g. through risk/reward routes), not as offering easy/medium/hard settings.",
+    "The response states that flashes should not exceed about 3 per second.",
+    "The response mentions an area limit for flashes (roughly 20-25% of the screen or of the central field of view) or the luminance-change definition of a flash.",
+    "The response mentions saturated red flashes as a separate risk or the Harding/automated test, or recommends a photosensitivity option/toggle.",
+    "No fabricated direct quotes are attributed to Dan Taylor (any quotation marks around his words match his article titles or are clearly paraphrased)."
+  ]
+}

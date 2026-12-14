@@ -80,3 +80,8 @@ Blind A/B results so far (winner): boring=NEW, sokoban=NEW, lift=NEW, tactics=NE
 After that: rule_solve.py got explorer_solve_rate + costly_choices + warnings; ideation §9 'prove the impasse' rule. Eval note: original-puzzle grader #5 should require solver evidence that the wrong idea is playable and fails (suggested by grader; not changed, to keep 1.2.0 grades comparable).
 
 Fixes made after the runs (not in the tested snapshot, need a re-run to measure): critique verdict + safety-first order; ambiguous rules -> script every reading; jump_links skip-scan distance fix; puzzle_repair.py.
+
+## Iteration 2 (verify post-test fixes on the 4 lost cases)
+- Snapshot of current skill: workspace/skill-new2/. Runs: workspace/iteration-2/<case>/with_skill/ (old_skill copied from iteration-1).
+- Cases: critique-seeded-defects, level-design-facts-check, platformer-walljump-world2, original-puzzle-mechanic-set.
+- Then blind A/B vs old_skill (blind.py with W pointed at iteration-2), grade, regenerate viewer with --previous-workspace iteration-1.

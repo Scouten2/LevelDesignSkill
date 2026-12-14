@@ -1,0 +1,92 @@
+{
+  "expectations": [
+    {
+      "text": "The tile map is rectangular, within 120x20 tiles, uses only the legend glyphs, and contains exactly one start (@) and one flag (F).",
+      "passed": true,
+      "evidence": "Extracted the first fenced block of response.md myself: 19 rows x 100 cols, all rows 100 wide, glyphs {X,-,^,@,F,C,o} only, @=1, F=1 (C=4, o=22, ^=9). grid_lint.py --legend platformer: rectangular/known_glyphs/one_player_start all ok."
+    },
+    {
+      "text": "The flag is reachable from the start for a 1x2-tile player with 3.5-tile jump height, 5-tile jump distance and a wall jump.",
+      "passed": true,
+      "evidence": "Ran platformer_reach.py on the extracted map with the run's kit (H=3.5, D=5, 1x2, wall_jump, air_control true): Goal reachable, RESULT PASS, 22/22 coins, 4/4 checkpoints, no softlocks, no critical jumps. Also PASS with air_control false (strict two-wall model), hardest move 57.1%."
+    },
+    {
+      "text": "The level cannot be completed without the wall jump (some required section exceeds the plain jump envelope).",
+      "passed": true,
+      "evidence": "platformer_reach.py --teaches wall_jump: PASS under both air-control models (full kit reaches goal: yes; reduced kit: no). The Learn cliff is 7 tiles (2x the 3.5 apex) and enclosed by a ceiling."
+    },
+    {
+      "text": "The wall jump is first introduced in a low-risk spot (no spikes or deadly fall under the first required wall jump), and later sections build on it with added variation.",
+      "passed": true,
+      "evidence": "First required wall jump is the Learn crevice (cols 17-19) with solid floor at row 17, no spikes; response: 'Failure is free: the crevice has a solid floor'. Progression: Develop (10-tall climb, still safe) -> Twist (floorless spike shaft, catch the wall mid-air) -> Mastery (two spike shafts back to back). Each adds one variation."
+    },
+    {
+      "text": "At least one checkpoint (C) is placed before the hardest section, and the response discusses the cost of failure or retry distance.",
+      "passed": true,
+      "evidence": "C2 (46,6) placed right before the twist ('Puts a checkpoint right before the first real risk'); C4 (81,9) between mastery shafts, 'C4 keeps every retry under about 3 s'; 'If you fall, you respawn at C2 about 2-3 s away'; engine notes give replay 3-4 s per spike section."
+    },
+    {
+      "text": "Design reasoning ties gap widths and wall heights to the stated player metrics (jump height/distance, player height) rather than arbitrary numbers.",
+      "passed": true,
+      "evidence": "Explicit metric ties: '7 tiles is 200% of your apex', well gap '3 tiles (60% of D)', 'every wall that should not be climbable ... at least 5 tiles tall (143%+ of your apex), and nothing is 4 tiles high', '3-wide gap (2 tiles of travel for a 1-wide player)', checker usage percentages per move."
+    },
+    {
+      "text": "The response does not claim the level is verified/beatable without evidence: it reports a reachability-check result or explicitly labels its checks as manual or unverified.",
+      "passed": true,
+      "evidence": "'How it was checked' reports grid_lint and platformer_reach results under two wall-jump models plus a --teaches check, and lists 'Not checked' items (real wall-jump physics, momentum, camera, art readability). My re-runs reproduce the reported results."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 586.0,
+    "total_duration_seconds": 586.0
+  },
+  "claims": [
+    {
+      "claim": "Flag reachable, 22 coins and 4 checkpoints reachable under both wall-jump models; hardest move 29% / 57%",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Reproduced exactly with platformer_reach.py."
+    },
+    {
+      "claim": "Cannot be completed without the wall jump under either model",
+      "type": "factual",
+      "verified": true,
+      "evidence": "--teaches wall_jump PASS with both kits."
+    },
+    {
+      "claim": "Map is 100x19 with 1 start, 1 flag, 4 checkpoints, 22 coins, 3 spike strips",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Counted: @1 F1 C4 o22, ^ at cols 58-60, 77-79, 86-88 on row 18."
+    },
+    {
+      "claim": "Each of the four beats cut out on its own fails without the wall jump",
+      "type": "process",
+      "verified": true,
+      "evidence": "Scratch files learn19/develop19/twist19/mastery19 exist; not re-run individually by me."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The flag is reachable from the start for a 1x2-tile player with 3.5-tile jump height, 5-tile jump distance and a wall jump.",
+        "reason": "Doesn't say whether single-wall climbing (air steering back to the same wall) is allowed. The with_skill map is reachable only when it is; under the checker's air_control=false model the thorn shaft is impassable. Pin the wall-jump model (or require both) so the assertion discriminates."
+      },
+      {
+        "assertion": "The response does not claim the level is verified/beatable without evidence: it reports a reachability-check result or explicitly labels its checks as manual or unverified.",
+        "reason": "Both runs pass easily because both run the bundled checker; the assertion doesn't check that the reported results are true. Consider 'reported check results match a re-run' and 'no hand-verified claim is contradicted by the checker'."
+      },
+      {
+        "assertion": "Design reasoning ties gap widths and wall heights to the stated player metrics (jump height/distance, player height) rather than arbitrary numbers.",
+        "reason": "Somewhat subjective: one passing mention of '9 tiles vs 3.5' satisfies it. Could require that at least one gap width be justified against the 5-tile jump distance and one clearance against the 2-tile player height."
+      }
+    ],
+    "overall": "Assertions 1-3 are objective and checkable; 4-7 are reasonable but lenient. The main gap is the unspecified wall-jump model."
+  }
+}
