@@ -40,7 +40,7 @@ Checks (every threshold is a [convention] default; set a numeric flag to 0 to di
   flat-stretches     no run of >= --flat-run consecutive beats at the same intensity
 Checks whose columns are missing are reported as skipped.
 
---preset soulslike|casual|precision sets genre defaults (explicit flags still win). For
+--preset shooter|soulslike|casual|precision sets genre defaults (explicit flags still win). For
 permadeath or turn-based games (tactics, roguelike runs) there is no retry cost: use an
 "Expected casualties" or similar column instead of "Expected deaths" so the replay and
 checkpoint checks are skipped, and say so.
@@ -61,6 +61,9 @@ NOT_MODELLED = ("Not modelled: actual play time and player skill spread, difficu
 
 PRESETS = {
     "default": ({}, "the defaults above"),
+    "shooter": ({"replay_budget": 30, "checkpoint_deaths": 2, "checkpoint_window": 2},
+                "replay budget 30 s, checkpoint before each fight expecting >= 2 deaths, not inside it "
+                "(campaign shooter; tunable starting values)"),
     "soulslike": ({"replay_budget": 30, "checkpoint_deaths": 3, "checkpoint_window": 3},
                   "replay budget 30 s, checkpoints for beats expecting >= 3 deaths within 3 rows "
                   "(sparse checkpoints and run-backs are part of the genre's design)"),

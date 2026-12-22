@@ -28,6 +28,69 @@ class TestJumpLinks(unittest.TestCase):
         code, d, c = run(fix("far_high.md"))
         self.assertEqual(c["skip-scan"]["status"], "PASS", c["skip-scan"])
 
+    GLIDE = """| Move | Distance | Height | Glide |
+|---|---|---|---|
+| jump | 5 | 1.5 | |
+| glide | 5 | 1.5 | 4 |
+
+| Node | Role | Landing |
+|---|---|---|
+| A | start | 4x4 |
+| B | goal | 4x4 |
+
+| From | To | Move | Gap | Rise | Camera | Fail |
+|---|---|---|---|---|---|---|
+| A | B | glide | %s | %s | across | respawn A |
+"""
+
+    def test_glide_reaches_far_down_and_never_up(self):
+        for gap, rise, ok in ((40, -10, True), (60, -10, False), (3, 5, False), (4, 0, True)):
+            code, d, c = run("-", stdin=self.GLIDE % (gap, rise))
+            self.assertEqual(c["reachability"]["status"], "PASS" if ok else "FAIL", (gap, rise, c["reachability"]))
+        # apex at 2.5 m, then 4 m forward for each of the 11.5 m down: 48.5 m of reach
+        d = run("-", stdin=self.GLIDE % (40, -10))[1]
+        self.assertAlmostEqual(d["links"][0]["pct"], 40 / 48.5, places=2)
+
+    SPACED = """| Kit | Value |
+|---|---|
+| units | m |
+
+| Move | Distance | Height | Type |
+|---|---|---|---|
+| jump | 5 | 1.2 | jump |
+| hook | 25 | 25 | range |
+
+| Node | Role | Landing | X | Y | Z |
+|---|---|---|---|---|---|
+| Dock | start | 4x4 | 0 | 0 | 0 |
+| Dock Two | checkpoint | 4x4 | 7 | 0 | 0 |
+| Crane Top | | 4x4 | 14 | 0 | 0 |
+| Exit | goal | 4x4 | 21 | 0 | 0 |
+
+| From | To | Move | Fail |
+|---|---|---|---|
+| Dock | Dock Two | jump | respawn Dock |
+| Dock Two | Crane Top | jump | respawn at Dock Two |
+| Crane Top | Exit | jump | fall to Dock Two |
+"""
+
+    def test_node_names_with_spaces_in_fail_column(self):
+        code, d, c = run("-", stdin=self.SPACED)
+        self.assertFalse([m for x in d["checks"] for m in x.get("details", []) if "unknown node" in m], c)
+        self.assertEqual(code, 0, c)
+
+    def test_fail_target_prefers_the_longest_name(self):
+        sys.path.insert(0, os.path.dirname(SCRIPT))
+        import jump_links
+        nodes = {"Dock": 1, "Dock Two": 1}
+        self.assertEqual(jump_links.parse_fail({"fail_text": "respawn at Dock Two"}, nodes), ("respawn", "Dock Two"))
+        self.assertEqual(jump_links.parse_fail({"fail_text": "respawn Dock (4 s)"}, nodes), ("respawn", "Dock"))
+        self.assertEqual(jump_links.parse_fail({"fail_text": "fall to Nowhere"}, nodes), ("bad", None))
+
+    def test_free_moves_silence_intended_skips(self):
+        self.assertEqual(run("-", stdin=self.SPACED)[2]["skip-scan"]["status"], "WARN")
+        self.assertEqual(run("-", "--free-moves", "hook", stdin=self.SPACED)[2]["skip-scan"]["status"], "PASS")
+
     def test_worked_example_passes(self):
         code, d, c = run(EXAMPLE)
         self.assertEqual(code, 0, c)

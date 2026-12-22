@@ -25,11 +25,11 @@ Target tier (1-8):              Target retries / expected deaths:
 
 ## Moves
 
-One row per traversal move, from code or a gap-ladder gym; use the reliable value (what testers make 9 times in 10). Distance = flat edge-to-edge running jump; Height = apex rise of the feet; Range = straight-line reach (grapple, swing); Rise = highest ledge a mantle or grab takes (with Distance as its reach). Combined moves are their own rows: jump + mantle, jump from a standstill, re-jump off a sinking block. Gate = yes for a modifier technique such as crouch-jump: it's graded on distance only, since its extra height is a yes/no gate. Built in: `walk`, `drop`, `ladder`, `ride`, `blocked`.
+One row per traversal move, from code or a gap-ladder gym; use the reliable value (what testers make 9 times in 10). Distance = flat edge-to-edge running jump; Height = apex rise of the feet; Range = straight-line reach (grapple, swing); Rise = highest ledge a mantle or grab takes (with Distance as its reach). Combined moves are their own rows: jump + mantle, jump from a standstill, re-jump off a sinking block. Gate = yes for a modifier technique such as crouch-jump: it's graded on distance only, since its extra height is a yes/no gate. Glide = for a jump that turns into a glide at its top: distance forward per unit of height lost (glide speed ÷ sink speed); updrafts are `ride` links to a node in the air. Built in: `walk`, `drop`, `ladder`, `ride`, `blocked`.
 
-| Move | Distance | Height | Range | Rise | Gate |
-|---|---|---|---|---|---|
-| jump | | | | | |
+| Move | Distance | Height | Range | Rise | Gate | Glide |
+|---|---|---|---|---|---|---|
+| jump | | | | | | |
 
 ## Nodes
 

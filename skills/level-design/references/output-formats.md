@@ -1,0 +1,17 @@
+# Output Formats
+
+Read when writing up a design, layout, grid or critique for the user. The answer-shape rule in SKILL.md comes first; these are the formats for each part.
+
+- **Shape the answer for its stated use.** If the user says what it's for (a talk, a pitch, a design doc, a ticket), end with the form that use needs: a slide-ready line, a one-paragraph pitch, a checklist.
+- **Answer shape:** see "The answer" in SKILL.md. Never point the user at files they don't have; give them the level text and the command instead.
+- **Length:** a full level document should be something a team reads in one sitting: about 2,500–4,000 words including tables. Idea and peak on the first page, then the plan, then what each discipline needs. Cut any table nobody will build from.
+- **"Ready to block out" means a builder never has to guess.** Give, even if it costs you a page of prose: (1) one plan of the *whole* level with every space on it; (2) a room table: name, floor size, height, world position, openings with position and size; (3) a link table with **every** hop from one space to the next, including the ones out of a finished fight and through doors: from, to, distance across and up, how, share of the player's limit. Then read the beat chart top to bottom and tick each transition off the link table. The gaps testers find are the unlisted hops ("exit platform to next yard: 39 m, beyond the hook"). Check the biggest thing that must fit through each opening, and that moving pieces don't sweep through platforms.
+- **Topology:** Mermaid `flowchart`; nodes = spaces with role, intensity and floor (`F2`); edges labelled `req:key`, `shortcut`, `↓drop`, `↑ladder`, `⇅lift`; one-way edges dotted (`-.->`); sightline-only vistas as `A -. vista .- B` (not walkable). Mark the critical path. Notation and a worked example: [references/layout-and-flow.md](layout-and-flow.md) §11.
+- **Beat chart:** Markdown table `# | Beat | Mechanic (stage) | Intensity | Emotion | New concepts | Choice | Expected deaths | Replay cost | Checkpoint | Duration | Guidance cues | Assist hooks | Telemetry | Hypothesis` (intensity 1–5, replay cost in seconds; `beat_lint.py` reads these headers; drop the last three columns for quick drafts). Columns explained in [references/process.md](process.md) §5.
+- **Jump sequences (3D or non-tile):** the four tables of [assets/jump-sequence-spec.md](../assets/jump-sequence-spec.md) (kit, moves, nodes, links) plus a section and plan view; never a prose-only list of jumps.
+- **Grids:** per [references/grid-conventions.md](grid-conventions.md): size and scale first, `(col,row)` origin top-left, ruler + row indices for display, legend, key-object list. Multi-floor spaces also get a section (side) view.
+- **Dimensions:** always with units and the metric they derive from ("door 1.3 m = player width × 1.6").
+- **Verification lines:** "Verified by `grid_puzzle_solve.py`: …" or "Hand-traced, not machine-verified."
+- **Critiques:** a one-line go/no-go verdict first; then safety issues (flashing, motion sickness) before blockers before everything else; each as problem → evidence → player impact → fix → cost (cheap / medium / expensive).
+- **Revisions:** show a diff of what moved and why, not a silently retyped map.
+- **Evidence:** cite frameworks briefly when they help the user learn more; treat [convention] numbers as tunable defaults, and never present them as research findings.

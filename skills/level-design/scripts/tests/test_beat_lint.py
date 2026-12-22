@@ -43,6 +43,10 @@ class TestBeatLint(unittest.TestCase):
                      "replay-budget", "peak-vs-replay", "checkpoints", "flat-stretches"):
             self.assertEqual(c[name]["status"], "FAIL", name)
 
+    def test_shooter_preset(self):
+        code, d, c = run("good.md", "--preset", "shooter")
+        self.assertEqual(code, 0, c)
+
     def test_overrides(self):
         code, d, c = run("bad.md", "--max-peak-run", "3", "--flat-run", "0", "--concepts-fail", "0",
                          "--replay-budget", "50")

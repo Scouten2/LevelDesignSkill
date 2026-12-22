@@ -15,7 +15,7 @@
 
 > Confidence tags: untagged claims come from developer statements, primary sources or well-documented analyses, including Boris the Brave's reverse-engineering write-ups (see `SOURCES.md`). **[convention]** = practitioner practice or a tunable default with no source behind the number. **[contested]** = sources disagree. **[unverified]** = could not be checked; don't quote it as fact. Fan-wiki numbers are flagged as such.
 
-Core refs: pacing and teaching in `principles.md`; loops, lock-and-key and critical paths in `layout-and-flow.md`; room dimensions in `metrics.md`; ability gating and `graph_check.py` in `genre-dungeon-metroidvania.md`; Spelunky's generator as a hand-authoring order in `platformer-craft.md`; DRG's hand-made room templates in `genre-coop-pve.md`; LLM generate-and-verify loops in `SKILL.md`; playtest protocol in `playtesting-and-critique.md`.
+Core refs: pacing and teaching in `principles.md`; loops, lock-and-key and critical paths in `layout-and-flow.md`; room dimensions in `metrics.md`; ability gating and `graph_check.py` in `genre-dungeon-metroidvania.md`; Spelunky's generator as a hand-authoring order in `platformer-craft.md`; DRG's hand-made room templates in `genre-coop-pve.md`; generate-and-verify loops in `grid-conventions.md`; playtest protocol in `playtesting-and-critique.md`.
 
 ---
 

@@ -19,9 +19,10 @@ No public studio level-review rubric exists. This one is a synthesis; every weig
 
 ## 1. When to use it
 
-- **Self-review:** after every design artefact you produce (brief, paper design, blockout spec, revision), before handing it over (§6).
+- **Fault check** on your own work, once, when a formal review is part of the job (§6).
 - **Review mode:** when the user asks "review / score / is this ready" for their own level.
 - **Gates:** G0–G4 in `process.md` §8 use the verdict rules in §5.
+- **Not a target.** Use the rubric when someone asks for a score or a gate, and to find faults. Don't revise to raise the total: in a study with 11,794 human play sessions, iterating on a checklist score lowered human ratings (`build-look-play.md` §1). To improve a level, use `iterate.md`.
 - The rubric judges design quality. It never decides solvability, reachability or jump feasibility; scripts do (`grid-conventions.md` §5). Fun-specific checks and their evidence strength live in `fun-checks.md`; the rubric scores whether they were run and passed.
 
 ## 2. Scale, U and blockers

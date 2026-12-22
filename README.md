@@ -6,15 +6,19 @@ It covers design, critique and layout verification (bundled Python checkers), wi
 
 ## Highlights
 
-- **Original ideas on purpose (new in 1.2).** A stage-0 ideation procedure built from how top studios work (Nintendo's 2,000+ idea notes for Mario Wonder, Respawn's action blocks, Traynor, Teikari, Hazelden) and from what measurably fixes AI sameness: many seeds from named lenses before looking at examples, veto tests ("nearest cliché", "has design legs"), three concepts in parallel, and an idea card with a signature moment, a promise, and a countermeasure for the idea's failure mode. Plus signature-moment patterns and the quality multipliers that separate acclaimed levels from competent ones.
-- **Play it in your head (new in 1.2).** Simulated play-throughs as a first-timer, explorer, expert, struggler and lost player; a "nobody saw the ladder" visibility audit; a decision census and a memorability test, with an honest account of what simulated play can and can't predict.
-- **Verify, don't assert.** Eleven bundled Python scripts (stdlib only) check layouts instead of trusting the model's spatial reasoning: tile-map lint; a Sokoban-family puzzle solver with bypass/shortcut/uniqueness tests and validated difficulty metrics, plus a repair search that finds the smallest wall edits fixing a broken or shortcut level; a solver for puzzles with **your own rules** (write the rules once; it finds optimal solutions, shortcuts and dead states, and proves the level needs the mechanic); platformer jump-reachability from a movement kit (including a "does this level actually teach the move?" test); a 3D jump-link checker for traversal routes and jump puzzles (respawns past one-way links, unintended skips, depth-axis jumps, teasers, tier estimate); route-cost and line-of-sight checks for tactics, stealth and multiplayer grids; lock-and-key graph checks, puzzle dependency charts, beat-chart linting and layout comparison.
+- **Build it, look at it, play it (new in 2.0).** Where the agent can run the level, it now builds one, takes pictures, plays it as a stranger would and fixes what a player would complain about. `web_play.js` lets it play browser levels step by step, with time standing still while it looks. Research behind the change: chasing checklist scores made games *worse* for human players.
+- **A bar set by levels people love (new in 2.0).** What fans and critics praise and hate in the most repeated "best level" picks, with great and merely competent versions of the same brief side by side.
+- **Look, light, sound and staging (new in 2.0).** A presentation guide that works with no art assets, plus a method for choosing between versions and for taking a level from good to great.
+- **A much shorter core (new in 2.0).** `SKILL.md` is under half its former length; the detail moved into guides loaded only when needed.
+- **Original ideas on purpose.** A stage-0 ideation procedure built from how top studios work (Nintendo's 2,000+ idea notes for Mario Wonder, Respawn's action blocks, Traynor, Teikari, Hazelden) and from what measurably fixes AI sameness: many seeds from named lenses before looking at examples, veto tests ("nearest cliché", "has design legs"), three concepts in parallel, and an idea card with a signature moment, a promise, and a countermeasure for the idea's failure mode. Plus signature-moment patterns and the quality multipliers that separate acclaimed levels from competent ones.
+- **Play it in your head.** Simulated play-throughs as a first-timer, explorer, expert, struggler and lost player; a "nobody saw the ladder" visibility audit; a decision census and a memorability test, with an honest account of what simulated play can and can't predict.
+- **Verify, don't assert.** Eleven bundled Python checkers (stdlib only) check layouts instead of trusting the model's spatial reasoning: tile-map lint; a Sokoban-family puzzle solver with bypass/shortcut/uniqueness tests and validated difficulty metrics, plus a repair search that finds the smallest wall edits fixing a broken or shortcut level; a solver for puzzles with **your own rules** (write the rules once; it finds optimal solutions, shortcuts and dead states, and proves the level needs the mechanic); platformer jump-reachability from a movement kit (including a "does this level actually teach the move?" test); a 3D jump-link checker for traversal routes and jump puzzles (respawns past one-way links, unintended skips, depth-axis jumps, teasers, tier estimate); route-cost and line-of-sight checks for tactics, stealth and multiplayer grids; lock-and-key graph checks, puzzle dependency charts, beat-chart linting and layout comparison.
 - **Jump puzzles and 3D traversal**: hidden detours (Elden Ring-style lift step-offs and ledge routes), optional world jumping puzzles (Guild Wars 2, Destiny), challenge chambers (Jedi), puzzle-platforming and ability-gated routes (Supraland), and movement-map difficulty tiers (KZ, obbies, Celeste mods), with a jump-sequence spec template and a worked example.
 - **Deep puzzle and platformer guides** (3 + 6 files) built from primary sources: Blow and ten Bosch, Traynor, Teikari, Gilbert, Valve's Portal commentary, Jarušek & Pelánek; Hayashida, Celeste's released code, McMillen, Keren's camera article, World 1-1 measured from its tile map.
 - **Gameplay first and verticality** as core stances: grey description test, verb-per-space table, art-pass re-check; eight uses of height, "see it, then reach it from an unexpected height", a fairness rule for hidden vertical routes, drop bands, a Z-axis checklist.
 - **Fun checks** with labelled evidence strength, a weighted **review rubric** (now scoring the core idea and memorability), and a level-scope **accessibility** guide with photosensitivity limits.
 - **18 genre guides**, from shooters, stealth and horror to tactics, RTS, tower defense, casual/mobile, VR, co-op PvE, boss arenas and raids, racing and UGC platforms.
-- **Sourced, not invented.** `SOURCES.md` lists ~320 sources with their verification status.
+- **Sourced, not invented.** `SOURCES.md` lists ~340 sources with their verification status.
 - **Works with Claude Code, OpenAI Codex and Gemini CLI** from one skill folder.
 
 ## What's inside
@@ -26,10 +30,11 @@ skills/level-design/
 ├── assets/                  # level brief with idea card, puzzle insight card, movement kit, jump-sequence
 │                            # spec and worked example, rule-solver template, hypothesis card, project context
 ├── agents/openai.yaml       # optional Codex / ChatGPT display metadata (other tools ignore it)
-├── scripts/                 # grid_lint, grid_puzzle_solve, puzzle_repair, rule_solve, platformer_reach, jump_links,
-│   └── tests/               # graph_check, grid_paths, dependency_chart, beat_lint, level_metrics (+ 121 unit tests)
+├── scripts/                 # grid_lint, grid_puzzle_solve, puzzle_repair, rule_solve, rule_search, platformer_reach, jump_links,
+│   └── tests/               # graph_check, grid_paths, dependency_chart, beat_lint, level_metrics (+ 140 unit tests), web_play.js
 └── references/
-    ├── ideation.md  playthrough-sim.md
+    ├── great-levels.md  build-look-play.md  presentation.md  iterate.md
+    ├── ideation.md  playthrough-sim.md  output-formats.md  platformer-routes.md
     ├── principles.md  layout-and-flow.md  verticality.md  metrics.md  process.md
     ├── grid-conventions.md  fun-checks.md  review-rubric.md  accessibility.md  playtesting-and-critique.md
     ├── puzzle-craft.md  puzzle-sequencing.md  puzzle-verification.md
@@ -38,7 +43,7 @@ skills/level-design/
     └── genre-*.md, boss-arenas-and-raids.md   # 18 genre guides
 ```
 
-The agent loads `SKILL.md` when a task involves level design, and loads a reference or genre file only when that task needs it. The scripts need only Python 3.8+ (`python3 -I scripts/<name>.py --help`); run the tests with `python3 -I -m unittest discover -s scripts/tests` from the skill folder.
+The agent loads `SKILL.md` when a task involves level design, and loads a reference or genre file only when that task needs it. The checkers need only Python 3.8+; `web_play.js` needs Node and Playwright (`python3 -I scripts/<name>.py --help`); run the tests with `python3 -I -m unittest discover -s scripts/tests` from the skill folder.
 
 ## Install
 

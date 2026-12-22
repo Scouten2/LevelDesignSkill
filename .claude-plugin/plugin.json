@@ -1,6 +1,6 @@
 {
   "name": "level-design",
   "description": "Engine-agnostic game level design: original level ideas and signature moments, briefs, layout and flow, verticality, pacing, fun checks, accessibility, simulated play-throughs, playtesting, deep puzzle and platformer guides, 20+ genre guides, and bundled checker scripts (custom-rule puzzle solver, route and sightline checks, grid lint, puzzle solver, platformer reachability, lock-and-key graphs).",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "author": { "name": "Scouten2" }
 }

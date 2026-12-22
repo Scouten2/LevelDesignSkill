@@ -51,11 +51,41 @@ Cap automated repair at 3 rounds [convention], then report what still fails (`gr
 
 ## 3. Lint and solve
 
-- **Lint first.** `grid_lint.py` reports size, ragged rows, unknown glyphs at `(col,row)`, glyph counts, `--expect` results (box/goal balance is always checked for the puzzle legend), `--closed` border and exactly one player. `--emit-ruled` prints the grid with ruler and row indices for the user.
+- **Lint first.** `grid_lint.py` reports size, ragged rows, unknown glyphs at `(col,row)`, glyph counts, `--expect` results (box/goal balance is always checked for the puzzle legend), `--closed` border and exactly one player. `--emit-ruled` prints the grid with ruler and row indices for the user. With glyphs of your own, pass a small legend file (`--legend my.json`, format in `--help`); the puzzle legend will reject them.
 - **Solve.** `grid_puzzle_solve.py FILE [--max-nodes N] [--max-seconds S] [--forbid RULE ...] [--intended MOVES] [--metrics] [--classes] [--json]`; defaults 2,000,000 nodes and 60 s. Rules are auto-detected from glyphs: push always; ice, keys/doors, pits, switches/gates when present. Output: `solvable|unsolvable|unknown`, optimal moves and pushes, a solution string (`UDLR`, uppercase = push), nodes expanded, and the **rules actually used**. Compare that list with the insight card: if the key rule isn't used, the level doesn't teach it.
 - **Unknown is a result.** The node or time cap returns `unknown` (exit 3). Shrink or simplify; don't report it as solvable. The size envelope is in `--help`. The unpruned research prototype failed to finish in five minutes on an open 8×10 room with four boxes, so open rooms with many boxes are the hard case.
 - **"Not modelled:"** every run prints what it ignores. Copy that line into your report.
 - **Soft-locks.** The dead-end ratio (share of reachable states that can no longer win) measures how much undo matters, not difficulty. If the game has no undo, every dead state must be visibly dead and one action from a reset.
+
+## 3a. Mechanics with your own rules
+
+`rule_solve.py` proves more than "solvable" if you give it these:
+
+- **The player's false belief, as `--without`.** Turning the mechanic off proves only that the mechanic is needed. The stronger test is a second rules file that works the way a first-timer *thinks* it works, missing only the insight. If the level can be won under that file, the player never has to change their mind and the aha won't happen. Run both.
+- **The key move, as an event.** Add an optional `event(before, move, after)` to the rules file that returns a name such as `"tip"` when the insight's move happens, and run the whole set in order with `--key-event tip`. It reports how often an aimless explorer sets it off by accident, whether any level can be won without it, and whether an *earlier* level's shortest solution, or aimless play on it, already sets it off. That last one is a leak: the late level's surprise is spent before the player gets there. Move or rebuild the early level.
+- **The deletion test, as `--pieces`.** List the glyphs of your objects (`--pieces "6789"`) and each one is taken out in turn. "Unsolvable" or a new length means the piece has a job. "Only the wrong turns change" means it's a decoy: keep it if the mistake teaches something. "Nothing changes" means cut it.
+- **`--quick` while sketching.** It stops at the shortest solution. Mechanics that remember the player's path (trails, cut ice, painted floor) explode the state space; for them, whole-space numbers such as `dead_fraction` are often out of reach. Say so in the report, and don't guess them. Also add `place(state)` to the rules, returning the spot and board without the trail. Without it the aimless explorer treats every step as new, wanders in circles and makes the level look harder to stumble through than it is.
+
+**Things solvers don't catch, and players do:**
+
+- **An aha with nothing else to try is forced, not found.** If one use of the tool is left when the insight is needed, players do it because it's there. Leave one or two uses that look at least as sensible and fail in a way that teaches. Count them: at the moment of the insight, which other *uses* (not steps) are open?
+- **Side effects nobody planned.** When a rule changes more than the player meant (a stray corner that also flips), they stop trusting their model. Remove the stray cells, or make each change visible one by one.
+- **The price of testing a theory.** Count the moves between "I have an idea" and seeing whether it's right. Over about 15 steps of known corridor, shorten the lap or move the start closer [convention]. Players call this tedium, not difficulty.
+
+- **A secret that can be seen before the first move.** When the last insight is "it was in plain sight", list everything on the still opening board that could be the answer. If the true one is the only object of its kind there, sharp players see it at once and the rest is a walk. Put something more tempting in view, and make what to do about it (not only where it is) take thought. If earlier levels carry the same secret, check that wandering there doesn't set it off.
+- **Trial that is cheaper than thought.** If a level has only a few dozen meaningfully different positions, players press every switch until it opens. Either let them predict the result before they commit, or make the wrong presses teach.
+
+**The rules you print and the rules you code must be the same rules.** Players and the team have only the text. Have the text turned back into code (by a fresh agent, or by you with the original closed) and solve every level again under it: a sentence such as "tiles you walked on don't change" has let players skip a finale that the author's own code protected.
+
+**Check every claim in your notes the same way.** "The wrong first move costs 12 extra moves" is a number to run, not to estimate: solve again from the board after that move.
+
+**Finding boards.** Decide the idea and the skeleton by hand, leave the cells you don't care about as `?`, and let the computer try fillings:
+
+`python3 -I scripts/rule_search.py rules.py template.txt --fill "-=5,#=3" --needs tip --without belief.py --min-moves 8 --out candidates/`
+
+For conditions of your own (the exit starts in a sealed box, the nearer key is the wrong one), define `score(lines, states, info)` in the rules file: return `None` to reject a board or a number to add to its rank. That is quicker than writing your own search.
+
+It ranks by how many moves are real decisions and how rarely wandering wins. It can't tell a good idea from a fiddly one: play each candidate by hand, keep the one whose solution you can explain in a sentence, and remove every cell that isn't doing work.
 
 ## 4. Bypass test
 

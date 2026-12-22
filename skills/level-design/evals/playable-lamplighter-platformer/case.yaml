@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: playable-lamplighter-platformer
+expected_outcome: |
+  A level that runs without errors, can be finished by a first-time player, builds on the lantern as more than a light source, surprises, looks and sounds deliberate, ends on a high, and is honest about what was and wasn't tested.
