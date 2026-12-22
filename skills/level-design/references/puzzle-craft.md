@@ -72,7 +72,7 @@ Traynor's crowd-sourced "Puzzle Level Idea Strategies" (2022) as a generator lis
 | Alternate solution → new level | When a draft has a second solution, make a puzzle that forces it |
 | Bisect / back-design | Merge two levels' ideas; strip a hard puzzle down to an easy teaching one |
 
-Expect to discard most drafts: Parabox shipped 364 puzzles and left over 600 drafts unused. Generate 2–3× the puzzles you need [convention]. Studying other games' levels is a legitimate generator; copying them is not (see SKILL.md gotchas).
+Expect to discard most drafts: Parabox shipped 364 puzzles and left over 600 drafts unused. Generate 2–3× the puzzles you need [convention]. Studying other games' levels is a legitimate generator; copying them is not (`ideation.md` §12).
 
 ## 5. The insight card workflow
 

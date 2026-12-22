@@ -15,7 +15,9 @@ This repo packages one Agent Skill, `skills/level-design/`, for Claude Code, Ope
 
 - **Keep the skill model-neutral.** In `SKILL.md`, `references/` and `assets/`, address the model as "you" and don't name a specific model or product. Refer to "the project's instruction file (CLAUDE.md, AGENTS.md, GEMINI.md)", not one of them alone.
 - Keep `SKILL.md` under 500 lines and its `description` under 1024 characters; `name` must stay `level-design` (matches the folder).
-- Scripts are Python 3.8+ standard library only, run as `python3 -I scripts/<name>.py`.
+- Checker scripts are Python 3.8+ standard library only, run as `python3 -I scripts/<name>.py`. The one exception is `scripts/web_play.js` (Node 18+ and Playwright), which has to drive a browser.
+- Keep the `SKILL.md` body under about 4,000 tokens: some tools keep only the first 5,000 after compaction. New detail goes in a reference file.
+- Judge changes by comparing finished levels blind, old against new, with people where possible. A higher checklist pass rate isn't evidence of better levels.
 - **Version bumps:** change the version in all of `skills/level-design/SKILL.md` (`metadata.version`), `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json` and `gemini-extension.json` together.
 - Don't add a root `GEMINI.md`: Gemini CLI would load it into every session of anyone who installs the extension.
 

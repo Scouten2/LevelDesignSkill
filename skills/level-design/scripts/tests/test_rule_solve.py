@@ -126,5 +126,106 @@ class RuleSolveTests(unittest.TestCase):
             self.assertEqual(r["levels"][0]["optimal"], 4)
 
 
+WALK = """MOVES = "UDLR"
+D = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}
+S = {}
+def parse(lines):
+    for r, row in enumerate(lines):
+        for c, ch in enumerate(row):
+            if ch == "@": p = (c, r)
+    S["g"] = tuple(lines)
+    return (p, frozenset([p]))           # remembers its path: the state space explodes
+def step(s, m):
+    (x, y), seen = s
+    n = (x + D[m][0], y + D[m][1])
+    if S["g"][n[1]][n[0]] == "#" or n in seen: return None
+    return (n, seen | {n})
+def is_win(s): return S["g"][s[0][1]][s[0][0]] == "G"
+def event(a, m, b): return "bridge" if S["g"][b[0][1]][b[0][0]] == "b" else None
+"""
+OPEN = "########\n#@-----#\n#------#\n#------#\n#------#\n#-----G#\n########\n"
+BRIDGE = "#######\n#@-b-G#\n#######\n"
+SEARCH = os.path.join(SCRIPTS, "rule_search.py")
+
+
+class PathMemoryAndEvents(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def f(self, name, text):
+        p = os.path.join(self.tmp.name, name)
+        with open(p, "w") as fh:
+            fh.write(text)
+        return p
+
+    def test_cap_after_solution_is_a_pass_with_the_true_optimum(self):
+        for extra in (["--max-states", "3000"], ["--quick"]):
+            code, d = run_json([self.f("w.py", WALK), self.f("o.txt", OPEN)] + extra)
+            r = d["levels"][0]
+            self.assertEqual((code, d["result"], r["optimal"]), (0, "PASS", 9), extra)
+            self.assertIsNone(r["dead_fraction"])
+            self.assertTrue(r["notes"])
+
+    def test_explorer_rate_survives_the_cap_and_place_makes_it_honest(self):
+        o = self.f("o.txt", OPEN)
+        plain = run_json([self.f("w.py", WALK), o, "--quick"])[1]["levels"][0]["explorer_solve_rate"]
+        free = WALK.replace(' or n in seen: return None', ': return None')
+        blind = run_json([self.f("f.py", free), o, "--quick"])[1]["levels"][0]["explorer_solve_rate"]
+        placed = run_json([self.f("p.py", free + "def place(s): return s[0]\n"), o, "--quick"])[1]["levels"][0]
+        self.assertIsNotNone(plain)
+        self.assertGreater(placed["explorer_solve_rate"], blind)
+
+    def test_cap_before_solution_is_still_unknown(self):
+        code, d = run_json([self.f("w.py", WALK), self.f("o.txt", OPEN), "--max-states", "20"])
+        self.assertEqual((code, d["result"]), (3, "UNKNOWN"))
+
+    def test_key_event_leak(self):
+        w, a, b = self.f("w.py", WALK), self.f("a.txt", BRIDGE), self.f("b.txt", BRIDGE)
+        code, d = run_json([w, a, b, "--key-event", "bridge"])
+        self.assertTrue(any("leak" in x for x in d["set_warnings"]), d["set_warnings"])
+        code, d = run_json([w, a, self.f("o.txt", "####\n#@G#\n####\n"), "--key-event", "bridge"])
+        self.assertTrue(any("won without it" in x for x in d["set_warnings"]), d["set_warnings"])
+
+    def test_search_finds_levels_that_pass_the_solver(self):
+        t = self.f("t.txt", "#######\n#@-???#\n#????G#\n#######\n")
+        out = os.path.join(self.tmp.name, "out")
+        p = subprocess.run([sys.executable, "-I", SEARCH, self.f("w.py", WALK), t, "--fill", "-=3,#=2,b=1", "--needs",
+                            "bridge", "--min-moves", "4", "--tries", "400", "--out", out, "--json"],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        best = json.loads(p.stdout)["candidates"][0]
+        self.assertIn("bridge", best["events"])
+        code, d = run_json([self.f("w.py", WALK), os.path.join(out, "cand1.txt"), "--quick"])
+        self.assertEqual((code, d["levels"][0]["optimal"]), (0, best["moves"]))
+
+    def test_piece_test_tells_needed_from_useless(self):
+        lv = self.f("p.txt", "#######\n#@b-G-#\n#-##--#\n#----b#\n#######\n")
+        d = run_json([self.f("w.py", WALK), lv, "--pieces", "b"])[1]["levels"][0]
+        self.assertEqual([p["at"] for p in d["pieces"]], [[2, 1], [5, 3]])
+        self.assertEqual(sum("does nothing" in w for w in d["warns"]),
+                         sum(p["without_it"] == "nothing changes" for p in d["pieces"]))
+        rules = self.f("k.py", "def parse(l): return ''.join(l)\n"
+                               "def step(s, m): return s.replace('k', 'G!') if m == 'U' else None\n"
+                               "def is_win(s): return '!' in s\n")
+        d = run_json([rules, self.f("k.txt", "k-q"), "--pieces", "kq"])[1]["levels"][0]
+        self.assertEqual([p["without_it"] for p in d["pieces"]], ["unsolvable", "nothing changes"])
+        self.assertTrue(any("'q' at (2,0) does nothing" in w for w in d["warns"]), d["warns"])
+
+    def test_search_uses_the_rules_own_score(self):
+        t = self.f("t.txt", "#######\n#@-???#\n#????G#\n#######\n")
+        w = self.f("w.py", WALK + "def score(lines, states, info):\n    return None if lines[1][3] != 'b' else 5\n")
+        p = subprocess.run([sys.executable, "-I", SEARCH, w, t, "--fill", "-=3,#=2,b=1", "--min-moves", "4", "--tries",
+                            "400", "--json"], capture_output=True, text=True, timeout=60)
+        c = json.loads(p.stdout)["candidates"]
+        self.assertTrue(c, p.stderr)
+        self.assertTrue(all(x["level"][1][3] == "b" and x["score"] > 3 for x in c))
+
+    def test_search_bad_input(self):
+        p = subprocess.run([sys.executable, "-I", SEARCH, self.f("w.py", WALK), self.f("o.txt", OPEN), "--fill", "-=1"],
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

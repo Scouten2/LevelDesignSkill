@@ -123,6 +123,12 @@ Let `W` = collider width (2 × radius), `H` = standing height, `Hc` = crouched h
 | Railings / windowsills | — | Below `E` if sightlines matter, above `E` to block **[convention]** | Eye height decides what a wall reveals. |
 | Jump gap | — | Routine band (§3) | Skill-check band signposted; optional band off the critical path. |
 
+**Combat distances, worked out from your own numbers** (arithmetic, not a standard table):
+
+- **How big is the enemy on screen?** `pixels = target height × screen height ÷ (2 × distance × tan(vertical FOV ÷ 2))`. A 1.8 m target on a 1080-line screen at 60° vertical FOV is about 168 px tall at 10 m, 67 at 25 m, 34 at 50 m and 17 at 100 m. A target that needs reading (which enemy, facing where, winding up what) needs far more pixels than one that only needs noticing. Work out where your enemy types stop being tellable apart and keep the fight inside that.
+- **How long is the player exposed?** `gap between cover ÷ sprint speed`, compared with the time the enemies present need to kill the player. Crossing in under half that time feels safe; near it feels tense; over it needs smoke, a distraction or a second route **[convention]**.
+- **How long is the walk to the next event?** `distance ÷ run speed`. State it in seconds on the plan; seconds are what the player feels.
+
 - Third-person cameras need wider corridors and higher ceilings than the capsule suggests; first-person needs attention to eye height and FOV for sightlines.
 - Doors and openings must also pass the largest **AI agent** and any carried object or vehicle.
 - Halo 2's editing kit lists 40 units as the minimum path width for a player — every shipped game has its own table; build yours.

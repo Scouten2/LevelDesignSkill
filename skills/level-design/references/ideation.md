@@ -1,5 +1,7 @@
 # Ideation: Finding the Idea a Level Is About
 
+**Making one level? Read §3, §5, §7 and §8 and skim the lens names in §4.** About a third of the file; the rest is background for flagship levels, puzzles (§9) and reviews. SKILL.md step 2 is the same method in short, so don't run both.
+
 ## Contents
 1. Why this file exists
 2. The idea pipeline at a glance
@@ -38,14 +40,15 @@ seed quota (§3–4) → cull with vetoes (§5) → extreme, then scale back (§
   → development ledger (§8) → tag challenges (§9) → brief and structure (process.md)
 ```
 
-Scale it to the request [convention]: a single puzzle room needs ~8 seeds and an insight card (`puzzle-craft.md` §5); a level needs 12–20 seeds and 3 developed concepts; a world or game needs a seed pool per region. A quick question gets none of this.
+Scale it to the request [convention]: a puzzle room or one-shot level needs 6–8 distinct directions and two finalists; go to 12–20 seeds and three developed concepts only for a flagship level with time to spare; a world needs a pool per region. Spread matters more than count. A quick question gets none of this.
 
 Show the user the result, not the machinery: the chosen idea, its signature moment, one line on the runners-up, and how the idea is developed. Put the full seed list in an appendix only if they want the process.
 
 ## 3. Seed quota: generate wide before you look at anything
 
+0. **Rule out the predictable.** Write the two or three versions most designers (and you, by default) would hand in for this brief. They are off the table unless one is chosen on purpose. Then plan 6–8 directions that differ in the player's *role*, the *rule of the space* and the *feeling*, and seed from each. Rerunning one prompt gives near-copies (separate sessions scored 0.452 on idea diversity against 0.773 for people; Terwiesch et al. 2026); planned directions are what spreads ideas out. If you have subagents, give each a different direction.
 1. **Before reading any example level, reference file example, or recalling famous levels**, write the seeds. Examples anchor ideas (Jansson & Smith 1991); this skill's own worked examples are formats, not ideas (§12).
-2. Write **12–20 one-line seeds** [convention], each from a named lens (§4), at least 5 lenses used. A seed is a sentence about what the player *does* or how the space *behaves*, not a theme: "the floor tilts toward whoever is heaviest" is a seed; "a pirate ship" is not.
+2. Write **one-line seeds** (6–8 normally, 12–20 for a flagship level), each from a different named lens (§4). A seed is a sentence about what the player *does* or how the space *behaves*, not a theme: "the floor tilts toward whoever is heaviest" is a seed; "a pirate ship" is not.
 3. Tag each seed with a **typicality guess**: how likely is it that another competent designer, given this brief, proposes it? (high / medium / low). This is the verbalised-sampling move: asking for answers *with* estimated probabilities surfaces the tail instead of the mode (arXiv 2510.01171, 2025). Keep at least two low-typicality seeds alive into the cull.
 4. Reason the brainstorm out rather than listing instantly: for each lens, first write what the game's verbs and setting make possible, then the seed (chain-of-thought brainstorming produced the most diverse ideas in Meincke et al. 2024).
 5. No judging while generating. Cutting happens in §5, all at once.
@@ -89,6 +92,8 @@ Score every seed against these tests at once and keep the 3 strongest survivors 
 | V7 | **Survives grey.** Is it still interesting described with no art (`process.md` §6)? | Only the art makes it interesting (unless the game's core is mood) | Gameplay first |
 | V8 | **Fits scope.** Can it be blocked out in the user's time and toolset? | It needs systems the project lacks; offer a cheap variant | TLDB pre-production |
 
+Vetoes remove the weak; they don't find the best. Compare the survivors in pairs, both ways round, on "which would a player still talk about?" (`iterate.md` §2). Creators tend to pick their safest idea, so if you hesitate between safe and strange, prototype the strange one's peak.
+
 Report the cull in one line per finalist: "kept: X (V1 nearest = Y, reframed so the space does it; legs: a, b, c, d)".
 
 ## 6. Push to the extreme, then scale back
@@ -121,6 +126,9 @@ If you can't write the signature-moment sentence, you don't have an idea yet; go
 Map the idea onto teach → develop → twist → conclude (Hayashida; `principles.md` §5), then check:
 - **Each use adds a variable**: a new context, a combination with another verb, a reversal, a time pressure. "The same thing but bigger" isn't development.
 - **Each twist cites its setup.** Every surprise names the earlier beat whose rule makes it possible; Blow: surprise is valuable when it "still works within the game's systems". No setup → add one or cut the twist.
+- **One new thought per beat.** Beside each beat write what the player has to work out there that they hadn't before. In blind comparisons, levels with a lovable premise lost their lead exactly here: throw, wait, hop three times over, or a second tunnel that repeats the first one's trick. Two thoughts a player must *discover* (tempting wrong idea first) are worth more than six smooth uses.
+- **Look for the contradiction.** The strongest beats ask for two opposite states of the same tool at once: the waterfall must run while the river stays still, so where can the light go? Write down what your tool can't do both of, then build the beat where the player needs both.
+- **Rides are not beats.** In a carried or flown sequence, however beautiful, hand the player a decision or a skill at least every 15 seconds or so [convention], or shorten it.
 - **Dense use, then retirement.** Use the idea in most beats of the level (Hazelight: "Most of the levels in this game will have May and Cody using a new mechanic"), and end it at its peak.
 - **Rest beats still belong to the idea**: a vista that previews the next use, a quiet room where the player can play with it safely.
 - **Crescendo.** Celeste's Farewell ends on "the longest sequence of challenges in the game without a checkpoint" (EXOK, 2019); action levels end on the combined, largest version (§6). The crescendo is earned, so cheap retries matter more there (`fun-checks.md` #2).
@@ -192,9 +200,9 @@ Idea card (excerpt): signature moment: "I froze the big gear and the whole tower
 
 ## 14. Review checklist
 
-- [ ] 12–20 seeds (8 for a single puzzle) from ≥ 5 lenses, written before looking at examples; ≥ 2 low-typicality seeds survived to the cull
+- [ ] 6–8 directions (12–20 seeds for a flagship level) from different lenses, written before looking at examples; ≥ 2 low-typicality seeds survived to the cull
 - [ ] Every finalist passed V1–V8, or the reframe is stated; nearest cliché named
-- [ ] 3 concepts developed in parallel; the choice has a reason tied to the brief
+- [ ] Two finalists (three for a flagship level) developed in parallel; the choice has a reason tied to the brief
 - [ ] Idea card complete; the signature-moment sentence exists and a player would plausibly say it
 - [ ] Failure mode and countermeasure named; invariants listed
 - [ ] Development ledger: ≥ 4 uses, each adding a variable; every twist cites its setup; crescendo and retirement placed

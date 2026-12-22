@@ -27,6 +27,8 @@ So the walk is good at **structure** (can the player find, read and attempt ever
 
 ## 2. When to run it
 
+**If the level runs, play it instead** (`build-look-play.md`, `iterate.md` §3). This walk is for paper designs, engines you can't run here, and personas you can't play.
+
 - **Design (stage 6 of the workflow):** after the layout or spec exists and the scripts pass, before self-review. Fix what it finds, then score with `review-rubric.md`.
 - **Critique:** step 3 of the critique workflow (`playtesting-and-critique.md` §1) is this walk applied to someone else's level.
 - **"Make it fun / it's boring" requests:** walk the current level first, then the redesign; the difference is the argument for the change.
@@ -69,7 +71,7 @@ List every **critical affordance**: everything the player must notice to progres
 |---|---|---|---|---|---|
 
 - **≥ 2 independent cues** for every critical-path decision (`principles.md` §2).
-- **Within normal camera pitch**: gamepad players rarely adjust pitch, so critical information above or below eye level needs a leading cue (SKILL.md gotchas).
+- **Within normal camera pitch**: gamepad players rarely adjust pitch, so critical information above or below eye level needs a leading cue (`principles.md` §2).
 - **Competing attractors**: a brighter, louder or moving thing nearby that pulls the eye away from the real route. Either make it the route or quiet it.
 - **Affordance language**: the ladder looks like every other usable ladder; a lookalike that doesn't work breaks trust (`principles.md` §4).
 

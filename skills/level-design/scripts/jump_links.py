@@ -13,10 +13,14 @@ JSON file with the keys kit, moves, nodes, links. The format is assets/jump-sequ
          high or more hurt), lethal_fall (this high or more kill), safe_fall (used only when
          damage_fall is blank: drops above it cost), fall_from (apex | takeoff: where fall
          height is measured for jumps; default apex)
-  Moves  | Move | Distance | Height | Range | Rise | Gate |
+  Moves  | Move | Distance | Height | Range | Rise | Gate | Glide |
          Distance + Height  ballistic jump: flat edge-to-edge distance D and apex H; reach at
                             rise h is D/2 * (1 + sqrt(1 - h/H)) (same parabola as
                             platformer_reach.py), so jumps up reach less and jumps down more
+         + Glide            that jump, then a glide from its apex: Glide = distance forward per
+                            unit of height lost (forward speed / sink speed). Long drops then
+                            reach far, and climbing on the glide alone is impossible. Model a
+                            lift (updraft, breath column) as a "ride" up to a node in the air
          Range              straight-line reach (grapple, swing, teleport): hypot(gap, rise)
          Rise [+ Distance]  mantle / ledge grab: rise <= Rise, gap <= Distance (0 if blank)
          Gate = yes         a modifier technique (crouch-jump = jump + duck): graded on
@@ -202,7 +206,7 @@ def parse_markdown(text):
                 if k:
                     doc["kit"][k] = cell(r, vi)
         elif kind == "moves":
-            ci = {k: col(head, k) for k in ("distance", "height", "range", "rise", "gate")}
+            ci = {k: col(head, k) for k in ("distance", "height", "range", "rise", "gate", "glide")}
             for r in rows:
                 name = cell(r, 0)
                 if name:
@@ -259,12 +263,16 @@ def normalise(doc, up):
             raise InputError("move '%s' is listed twice" % name)
         if name in BUILTIN or name.startswith("teaser"):
             raise InputError("move '%s' is built in; don't redefine it" % name)
-        mm = {k: number(m.get(k), "move %s %s" % (name, k)) for k in ("distance", "height", "range", "rise")}
+        mm = {k: number(m.get(k), "move %s %s" % (name, k)) for k in ("distance", "height", "range", "rise", "glide")}
         mm["gate"] = yes(m.get("gate"))
         if mm["distance"] is not None and mm["height"] is not None and mm["rise"] is None:
             if mm["distance"] <= 0 or mm["height"] <= 0:
                 raise InputError("move %s: distance and height must be > 0" % name)
             mm["type"] = "jump"
+            if mm["glide"] is not None and mm["glide"] <= 0:
+                raise InputError("move %s: glide must be > 0 (distance forward per unit of height lost)" % name)
+        elif mm["glide"] is not None:
+            raise InputError("move %s: a glide starts from a jump, so give Distance and Height too" % name)
         elif mm["range"] is not None:
             mm["type"] = "range"
         elif mm["rise"] is not None:
@@ -378,7 +386,10 @@ def reach(m, rise):
     D, H = m["distance"], m["height"]
     if rise > H + EPS:
         return 0.0
-    return D / 2.0 * (1.0 + math.sqrt(max(0.0, 1.0 - rise / H)))
+    arc = D / 2.0 * (1.0 + math.sqrt(max(0.0, 1.0 - rise / H)))
+    if m.get("glide"):
+        return max(arc, D / 2.0 + m["glide"] * (H - rise))   # rise to the apex, then glide down
+    return arc
 
 
 def usage(m, gap, rise):
@@ -820,7 +831,11 @@ def analyse(kit, moves, nodes, links, has_vis, args):
     if not args.no_scan and len(have_pos) >= 2 and goal_ok:
         linked = {(l["from"], l["to"]) for l in full}
         sk, near_sk = [], []
-        jm = {k: m for k, m in moves.items() if m["type"] in ("jump", "range", "climb")}
+        free = {x.strip().lower() for x in (args.free_moves or "").split(",") if x.strip()}
+        unknown = free - {k.lower() for k in moves}
+        if unknown:
+            raise InputError("--free-moves names unknown move(s): %s" % ", ".join(sorted(unknown)))
+        jm = {k: m for k, m in moves.items() if m["type"] in ("jump", "range", "climb") and k.lower() not in free}
         for a in have_pos:
             for b in have_pos:
                 if a is b or (a["id"], b["id"]) in linked or (a["id"], b["id"]) in blocked:
@@ -845,7 +860,11 @@ def analyse(kit, moves, nodes, links, has_vis, args):
                     near_sk.append("%s->%s: unlisted, %s of %s; looks makeable and would skip %d links, so "
                                    "players will try it: push it past 130%% or block it" %
                                    (a["id"], b["id"], pct(best), bm, skipped))
-        add("skip-scan", "WARN" if (sk or near_sk) else "PASS", sk + near_sk)
+        found = sk + near_sk
+        if len(found) > 12:
+            found = found[:12] + ["... and %d more; if a long-range move (grapple, flight) is meant to open "
+                                  "shortcuts, pass --free-moves NAME" % (len(found) - 12)]
+        add("skip-scan", "WARN" if found else "PASS", found)
 
     # visibility
     if has_vis:
@@ -932,6 +951,11 @@ def parse_fail(l, nodes):
     if k in ("none", "safe", "no"):
         return "none", None
     k = "respawn" if k in ("respawn", "reset") else "fall"
+    # node names may contain spaces: take the longest name the target starts with
+    rest = re.sub(r"(?i)^\s*(?:to|at|on|onto)\s+", "", t[m.end(1):]).strip()
+    by_len = sorted(nodes, key=len, reverse=True)
+    tgt = (next((n for n in by_len if re.match(re.escape(n) + r"(?!\w)", rest)), None)
+           or next((n for n in by_len if re.match(re.escape(n) + r"(?!\w)", rest, re.I)), None) or tgt)
     if not tgt or tgt not in nodes:
         return "bad", None
     return k, tgt
@@ -1035,6 +1059,8 @@ def main(argv=None):
     ap.add_argument("--max-replay", type=int, default=5,
                     help="warn when a miss replays more challenge links than this (default 5)")
     ap.add_argument("--no-scan", action="store_true", help="skip the unlisted-pair skip scan")
+    ap.add_argument("--free-moves", help="comma-separated moves whose shortcuts are intended (e.g. a 25 m "
+                                         "grapple): left out of the skip scan")
     ap.add_argument("--up", choices=("z", "y"), default="z", help="vertical axis of X/Y/Z (default z)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     try:

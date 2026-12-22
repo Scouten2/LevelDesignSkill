@@ -8,7 +8,7 @@ the metrics for every level of the set.
 Usage:
   python3 -I scripts/rule_solve.py RULES.py LEVEL [LEVEL ...]
          [--intended MOVES ...] [--without RULES2.py] [--max-states 300000]
-         [--max-seconds 60] [--json]
+         [--max-seconds 60] [--quick] [--pieces GLYPHS [--floor -]] [--json]
 
 RULES.py (start from assets/rule-solve-template.py) defines:
   MOVES = "UDLR"                 optional; the player's inputs (strings; default U D L R)
@@ -21,15 +21,23 @@ RULES.py (start from assets/rule-solve-template.py) defines:
   def is_dead(state): -> bool    optional; prune states you KNOW are lost (speeds search;
                                  a wrong is_dead makes the result wrong)
   def render(state): -> str      optional; used to print the final state
+  def event(before, move, after): -> name or None   optional; names a move that matters
+                                 ("cut from outside", "stood on own flip"). See 'events'.
 
 LEVEL is a text file; if it contains a ``` fenced block, the first block is used. Trailing
 blank lines are dropped. Several LEVEL files are treated as an ordered set.
 
 --intended MOVES: one per level, in order ('-' to skip one). Single-character moves can be
   written together ("RRUL" or "R R U L"); otherwise separate tokens by spaces or commas.
+--quick: stop as soon as the shortest solutions are found. Use it when the state space is huge
+  (rules that remember your path); whole-space metrics are then reported as unknown.
 --without RULES2.py: the same levels under other rules (typically your rules with the new
   mechanic switched off). If a level is still solvable without the mechanic, it FAILS:
   the level doesn't need the mechanic it claims to teach.
+--pieces GLYPHS: deletion test. Each cell holding one of these glyphs is replaced by --floor
+  (default '-') in turn and the level solved again. WARN for a piece whose removal changes neither
+  the shortest solution nor the wrong turns: it does nothing. Cut it or give it a job. A piece that
+  only changes the wrong turns is a decoy: keep it if the mistake teaches something.
 
 Reports per level (breadth-first search over the whole reachable state space):
   status            solvable / unsolvable / unknown (state or time cap hit)
@@ -55,10 +63,17 @@ Reports per level (breadth-first search over the whole reachable state space):
                     >= 10% [convention] on levels of 6+ moves: fine for teaching levels, but an
                     insight level players can stumble through has no impasse. Human-like
                     difficulty tracks failure of plausible play, not of optimal search (Xiao &
-                    Yang 2024); this is the cheap floor of that test
+                    Yang 2024); this is the cheap floor of that test. If your states remember
+                    the player's path, add place(state) to the rules (what counts as "the same
+                    spot", e.g. the tile and the board without the trail) or the rate reads low
+  events            with event(): the events on the shortest solution, and how often the aimless
+                    explorer triggers each (a high rate on the key event = no discovery). In a
+                    set, WARN when an event new to the last level already happens in an earlier
+                    level's shortest solution (the finale's idea leaks), see --key-event
   intended          legal? wins? its length vs optimal. FAIL if a solution exists at <= 75%
                     of the intended length [convention] (a shortcut skips the idea); a WARN if
                     any shorter solution exists
+  pieces            with --pieces: what happens to the level when each piece is taken out
 Set summary (2+ levels): a table of the metrics above and a WARN when a level is easier than
   the one before it on optimal length, trap exposure AND dead fraction (an order inversion).
   Difficulty signals are for ranking levels against each other, not absolute ratings:
@@ -66,7 +81,8 @@ Set summary (2+ levels): a table of the metrics above and a WARN when a level is
 
 Exit codes: 0 pass, 1 a check failed (unsolvable, illegal or non-winning intended solution,
 shortcut, solvable --without), 2 bad input or an exception in RULES.py, 3 search cap hit
-(result unknown) with no failure. Standard library only; Python 3.8+.
+(result unknown) with no failure. A cap hit AFTER a solution was found is only a note: the search is
+breadth-first, so that solution is a shortest one. Standard library only; Python 3.8+.
 """
 import argparse
 import importlib.util
@@ -173,7 +189,7 @@ def parse_moves(text, moves):
     return toks
 
 
-def explore(rules, s0, max_states, max_seconds):
+def explore(rules, s0, max_states, max_seconds, quick=False):
     """BFS over the reachable state space. Returns a dict with graph data."""
     t0 = time.time()
     moves = rules._moves
@@ -196,6 +212,9 @@ def explore(rules, s0, max_states, max_seconds):
             capped = True
             break
         i = q.popleft()
+        if quick and wins and depth[i] >= depth[wins[0]]:
+            capped = True
+            break
         s = states[i]
         while len(succ) <= i:
             succ.append([])
@@ -293,10 +312,10 @@ def shortest_path(g, dist):
     return path, i
 
 
-def analyse_level(rules, path, max_states, max_seconds, intended=None, without=None):
-    lines = read_level(path)
+def analyse_level(rules, path, max_states, max_seconds, intended=None, without=None, quick=False, lines=None):
+    lines = lines or read_level(path)
     s0 = start_state(rules, lines)
-    g = explore(rules, s0, max_states, max_seconds)
+    g = explore(rules, s0, max_states, max_seconds, quick)
     r = {"level": path, "states": len(g["states"]), "win_states": len(g["wins"]),
          "capped": g["capped"], "seconds": g["seconds"], "pruned_by_is_dead": g["pruned"],
          "fails": [], "warns": []}
@@ -351,13 +370,22 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
                 costly += 1
             i = [j for mm, j in outs if mm == m][0]
         r["costly_choices"] = costly
-        r["explorer_solve_rate"] = explorer_rate(g, sol, RANDOM_TRIALS)
+        has = [callable(getattr(rules, k, None)) for k in ("event", "place")]
+        if any(has) or g["capped"]:
+            rate, ev = explorer_walks(rules, s0, sol)
+            if has[0]:
+                r["events"], r["explorer_event_rates"] = events_on(rules, s0, sol), ev
+        r["explorer_solve_rate"] = rate if has[1] or g["capped"] else explorer_rate(g, sol, RANDOM_TRIALS)
+        if g["capped"]:
+            r["notes"] = ["search stopped at %d states after the shortest solution was found: whole-space metrics "
+                          "(dead_fraction, traps) are unknown and costly_choices is approximate"
+                          % len(g["states"])]
         if r["explorer_solve_rate"] is not None and r["explorer_solve_rate"] >= RANDOM_WARN and len(sol) >= 6:
             r["warns"].append("an aimless explorer (random moves, preferring unvisited states) solves this level "
                               "in %d%% of tries within %d moves: fine for a teaching level, but an insight level "
                               "this easy to stumble through has no impasse" %
                               (round(100 * r["explorer_solve_rate"]), random_len(sol)))
-        if len(sol) >= 20 and costly <= len(sol) // 10:
+        if len(sol) >= 20 and costly <= len(sol) // 10 and not g["capped"]:
             r["warns"].append("long solution (%d moves) with only %d costly choice(s): mostly walking; shorten it "
                               "or add decisions" % (len(sol), costly))
     elif g["capped"]:
@@ -369,7 +397,7 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
     if intended is not None:
         r["intended"] = check_intended(rules, s0, intended, r)
     if without is not None:
-        g2 = explore(without, start_state(without, lines), max_states, max_seconds)
+        g2 = explore(without, start_state(without, lines), max_states, max_seconds, quick)
         if g2["wins"]:
             d2 = dist_to_win(g2)
             sol2, _ = shortest_path(g2, d2)
@@ -417,6 +445,99 @@ def explorer_rate(g, sol, trials):
                 n_ok += 1
                 break
     return round(n_ok / float(trials), 3)
+
+
+def events_on(rules, s, moves):
+    out = []
+    for m in moves:
+        n = call(rules, "step", s, m)
+        e = call(rules, "event", s, m, n)
+        if e:
+            out.append(str(e))
+        s = n
+    return out
+
+
+def explorer_walks(rules, s0, sol, trials=200):
+    """Aimless walks that step the rules directly, so they work even when the search hit its cap.
+
+    Same idea as explorer_rate. If the rules define place(state), "somewhere new" means a new place
+    (say, the player's tile plus the board); without it, a state that remembers the player's path is
+    always new and the walk dithers. Returns (solve rate, {event: share of walks that trigger it})."""
+    rnd, hits, wins, L = random.Random(12345), {}, 0, random_len(sol)
+    has_event = callable(getattr(rules, "event", None))
+
+    def spot(s):
+        return call(rules, "place", s) if callable(getattr(rules, "place", None)) else s
+    for _ in range(trials):
+        s, seen, got = s0, {spot(s0)}, set()
+        for _ in range(L):
+            outs = [(m, n) for m in rules._moves for n in [call(rules, "step", s, m)] if n is not None and n != s]
+            if not outs:
+                break
+            m, n = rnd.choice([o for o in outs if spot(o[1]) not in seen] or outs)
+            e = call(rules, "event", s, m, n) if has_event else None
+            if e:
+                got.add(str(e))
+            s = n
+            seen.add(spot(s))
+            if call(rules, "is_win", s):
+                wins += 1
+                break
+        for e in got:
+            hits[e] = hits.get(e, 0) + 1
+    return round(wins / float(trials), 3), {e: round(k / float(trials), 3) for e, k in sorted(hits.items())}
+
+
+def piece_test(rules, path, glyphs, floor, base, max_states, max_seconds):
+    """Take each piece out in turn: does the level still need it?"""
+    lines, out = read_level(path), []
+    same = ("optimal", "optimal_count", "dead_fraction", "costly_choices", "trap_exposure")
+    for y, row in enumerate(lines):
+        for x, ch in enumerate(row):
+            if ch not in glyphs:
+                continue
+            cut = lines[:y] + [row[:x] + floor + row[x + 1:]] + lines[y + 1:]
+            r = analyse_level(rules, path, max_states, max_seconds, lines=cut)
+            if r["status"] != "solvable":
+                res = r["status"]
+            elif r["optimal"] != base["optimal"]:
+                res = "%d moves" % r["optimal"]
+            elif base["capped"] or r["capped"]:
+                res = "same length (search capped: wrong turns not compared)"
+            elif all(r[k] == base[k] for k in same):
+                res = "nothing changes"
+            else:
+                res = "only the wrong turns change"
+            out.append({"piece": ch, "at": [x, y], "without_it": res})
+    return out
+
+
+def leaks(results, key):
+    """Warn when the last level's new event(s) already occur in an earlier level's shortest solution."""
+    if len(results) < 2 or "events" not in results[-1]:
+        return []
+    keys = [key] if key else []
+    if key and key not in results[-1]["events"]:
+        return ["key event '%s' isn't in the last level's shortest solution: the level can be won without it" % key]
+    out = []
+    for k in keys:
+        for r in results[:-1]:
+            if k in r.get("events", []):
+                out.append("leak: %s's shortest solution already uses '%s', the last level's key event"
+                           % (os.path.basename(r["level"]), k))
+            elif r.get("explorer_event_rates", {}).get(k, 0) >= RANDOM_WARN:
+                out.append("spoiler: aimless play already triggers '%s' in %d%% of tries on %s"
+                           % (k, round(100 * r["explorer_event_rates"][k]), os.path.basename(r["level"])))
+        rate = results[-1]["explorer_event_rates"].get(k, 0)
+        if rate >= RANDOM_WARN:
+            out.append("aimless play triggers '%s' in %d%% of tries on the last level: little to discover" % (k, round(100 * rate)))
+    if not key:
+        seen = {e for r in results[:-1] for e in r.get("events", [])}
+        if results[-1]["events"] and not set(results[-1]["events"]) - seen:
+            out.append("the last level's shortest solution has no event the earlier levels didn't already use "
+                       "(fine if the insight is a combination; name it as its own event to check)")
+    return out
 
 
 def check_intended(rules, s0, moves, r):
@@ -478,6 +599,11 @@ def main(argv=None):
     ap.add_argument("--without", default=None)
     ap.add_argument("--max-states", type=int, default=300000)
     ap.add_argument("--max-seconds", type=float, default=60.0)
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--key-event", help="the last level's insight, as named by event(): checks it is needed, "
+                                        "doesn't leak into earlier levels and isn't stumbled on")
+    ap.add_argument("--pieces", help="deletion test: glyphs to take out one at a time")
+    ap.add_argument("--floor", default="-", help="glyph that replaces a removed piece (default -)")
     ap.add_argument("--json", action="store_true")
     if argv is None and len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__)
@@ -492,13 +618,23 @@ def main(argv=None):
         results = []
         for k, lv in enumerate(a.levels):
             intended = parse_moves(a.intended[k], rules._moves) if a.intended else None
-            results.append(analyse_level(rules, lv, a.max_states, a.max_seconds, intended, without))
+            results.append(analyse_level(rules, lv, a.max_states, a.max_seconds, intended, without, a.quick))
+            r = results[-1]
+            if a.pieces and r["status"] == "solvable":
+                r["pieces"] = piece_test(rules, lv, a.pieces, a.floor, r, a.max_states, a.max_seconds)
+                r["warns"] += ["piece '%s' at (%d,%d) does nothing: taking it out changes neither the solution nor "
+                               "the wrong turns" % (p["piece"], p["at"][0], p["at"][1])
+                               for p in r["pieces"] if p["without_it"] == "nothing changes"]
     except (RulesError, OSError) as e:
         print("rule_solve: %s" % e, file=sys.stderr)
         return 2
     set_warns = set_summary(results) if len(results) > 1 else []
+    if a.key_event and not callable(getattr(rules, "event", None)):
+        print("rule_solve: --key-event needs an event(before, move, after) function in the rules file", file=sys.stderr)
+        return 2
+    set_warns += leaks(results, a.key_event)
     fails = sum(len(r["fails"]) for r in results)
-    unknown = any(r["status"] == "unknown" or r["capped"] for r in results)
+    unknown = any(r["status"] == "unknown" or r.get("without", {}).get("status") == "unknown" for r in results)
     verdict = "FAIL" if fails else ("UNKNOWN" if unknown else "PASS")
     code = 1 if fails else (3 if unknown else 0)
 
@@ -523,14 +659,21 @@ def main(argv=None):
             print("costly_choices: %s of %d steps | explorer_solve_rate: %s" % (
                 r["costly_choices"], r["optimal"], r["explorer_solve_rate"]))
             print("first moves: " + ", ".join("%s->%s" % (f["move"], f["result"]) for f in r["first_moves"]))
+            if "events" in r:
+                print("events: %s | explorer triggers: %s" % (", ".join(r["events"]) or "none", ", ".join(
+                    "%s %d%%" % (e, round(100 * v)) for e, v in r["explorer_event_rates"].items()) or "none"))
         if "intended" in r:
             it = r["intended"]
             print("intended: legal=%s wins=%s length=%s" % (it.get("legal"), it.get("wins"), it.get("length")))
         if "without" in r:
             w = r["without"]
             print("without mechanic: %s%s" % (w["status"], (" in %d moves" % w["optimal"]) if w.get("optimal") else ""))
+        for p in r.get("pieces", []):
+            print("without '%s' at (%d,%d): %s" % (p["piece"], p["at"][0], p["at"][1], p["without_it"]))
         if r.get("final_render"):
             print("final state:\n" + r["final_render"])
+        for n in r.get("notes", []):
+            print("NOTE: " + n)
         for w in r["warns"]:
             print("WARN: " + w)
         for f in r["fails"]:

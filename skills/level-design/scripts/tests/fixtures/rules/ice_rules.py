@@ -86,6 +86,19 @@ def is_dead(state):
     return False
 
 
+# Optional: if your state remembers the player's path (trail, cut ice, painted floor), also define
+#     def place(state): return (player, board_without_the_trail)
+# so the aimless explorer can tell "somewhere new" from "same spot, longer trail".
+
+
+def event(before, move, after):
+    """Optional. Name what this move did, or return None. With --key-event, rule_solve.py uses it
+    to check that the big idea is needed, isn't stumbled into, and isn't given away by an earlier level."""
+    if before[1] != after[1] and any(b in STATIC["ice"] for b in before[1] - after[1]):
+        return "push-off-ice"
+    return None
+
+
 def render(state):
     player, boxes = state
     cells = STATIC["walls"] | STATIC["goals"] | STATIC["ice"] | boxes | {player}
