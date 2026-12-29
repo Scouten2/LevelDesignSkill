@@ -4,7 +4,7 @@ description: Design, build, play-test, critique and fix game levels, maps, puzzl
 license: MIT
 compatibility: Checker scripts need Python 3.8+; web_play.js needs Node and Playwright. Without code execution, checks are hand-traced and labelled unverified.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Level Design
@@ -24,7 +24,7 @@ Passing the checks earns nothing by itself. Chasing a checklist score has been m
 ## How to work
 
 1. **Frame it.** What the player does, learns and feels; the verbs and real metrics; constraints; what a finished delivery is. Check the project's CLAUDE.md, AGENTS.md or GEMINI.md for engine facts. Make sensible assumptions and state them.
-2. **Find the idea.** Write down the two or three versions most designers would hand in for this brief, and rule them out. Then plan 6–8 directions that differ in the player's role, the rule of the space and the feeling, each growing from this game's own verbs and setting. Ask of each: would it fit any other brief? Can it be used four different ways? What sentence would a player say afterwards? Compare them in pairs, keep two alive until you've seen, or at least written out, the peak of each. Method and lenses: [ideation.md](references/ideation.md).
+2. **Find the idea.** Write down the two or three versions most designers would hand in for this brief, and rule them out. Then plan 6–8 directions that differ in the player's role, the rule of the space and the feeling, each growing from this game's own verbs and setting. Ask of each: would it fit any other brief? Can it be used four different ways? What sentence would a player say afterwards? What must the game have for it that it doesn't have yet? If that's more than one new system, simplify. Compare them in pairs, keep two alive until you've seen, or at least written out, the peak of each. Method and lenses: [ideation.md](references/ideation.md).
 3. **Peak first, then backwards.** Design the moment the level exists for, list what the player must know to enjoy it, and give each of those one safe lesson. Then the opening, the low point before the peak, and the release. Each return of the idea changes the situation, not the quantity. **Give it depth as well as feeling:** list every beat with the *new thought* it asks for ("the light must be there and not here"). A beat whose thought already appeared is cut or changed, and at least two beats should make a first-timer stop, form a wrong idea and correct it.
 4. **Lay it out** from the player's real metrics: coarse labelled plan first, geometry generated from data. Run the matching checker and fix what fails.
 5. **Build it, if anything here can run.** Movement first, then the peak in grey, then the route. See [build-look-play.md](references/build-look-play.md).
@@ -45,9 +45,10 @@ Where a row names sections (§), read only those: `grep -n '^## ' FILE` gives th
 | New level you can build | ideation.md (§3, §5, §7, §8), then great-levels.md to choose and judge; build-look-play.md; presentation.md; the genre guide if one fits. Start building before you open anything else |
 | New level as a design document | ideation.md, great-levels.md, the genre guide, output-formats.md; look things up in metrics.md or verticality.md as needed |
 | Puzzle or puzzle set | [puzzle-craft.md](references/puzzle-craft.md) §4–8 (ideas, insight card, working backward, false assumption) and [puzzle-verification.md](references/puzzle-verification.md) §2 and, for your own rules, §3a. That is enough to start. For sets add [puzzle-sequencing.md](references/puzzle-sequencing.md) §3–5. This row replaces the "new level" row; add ideation.md §3, §5 and §8 only when the mechanic itself is still open |
-| Platformer, jump sequence, traversal, movement map | [platformer-routes.md](references/platformer-routes.md) says which files, spec and checker |
+| Platformer, jump sequence, traversal, movement map (replaces the "new level" row; add ideation.md §8) | [platformer-routes.md](references/platformer-routes.md) says which files, spec and checker |
+| 3D blockout or level geometry | [verticality.md](references/verticality.md) §5–6, metrics.md §7 for your engine, build-look-play.md §3 and §6; ideation.md §3, §5 and §8 if the idea is open. This row replaces the "new level" row; add the genre guide's section on the space you're building |
 | Paste-ready tile maps or grids | [grid-conventions.md](references/grid-conventions.md) |
-| Critique, "players get lost", "too hard" | [playtesting-and-critique.md](references/playtesting-and-critique.md); run the scripts on any grid or graph; verdict, then the three biggest problems with fixes |
+| Critique, "players get lost", "too hard" | [playtesting-and-critique.md](references/playtesting-and-critique.md) §1, and §2 for a symptom; run the scripts on any grid or graph; verdict, then the three biggest problems with fixes |
 | "It works but it's boring" | iterate.md §6, then ideation.md for the missing idea; scope to the user's time |
 | Formal score or stage gate, only when asked | [review-rubric.md](references/review-rubric.md), [fun-checks.md](references/fun-checks.md) |
 | World, hub, campaign | [layout-and-flow.md](references/layout-and-flow.md), genre guide |
@@ -89,6 +90,6 @@ Run from this folder: `python3 -I scripts/<name>.py --help`. Exit 0 pass, 1 fail
 
 ## The answer
 
-Lead with the idea and the moment it exists for, then the level or the ranked problems, then a line or two on checking. Write for the person who will play or build it. Leave out scores, stage names, checklists and script logs unless asked. Formats: [output-formats.md](references/output-formats.md).
+Lead with the idea and the moment it exists for, then the level or the ranked problems, then a line or two on checking. Write for the person who will play or build it. Leave out scores, stage names, checklists and script logs unless asked; the one result that proves a problem belongs with that problem. Formats: [output-formats.md](references/output-formats.md).
 
 Say exactly what happened: completed by scripted input, looked at in screenshots, played by a fresh agent, played by people. Never claim people will love it. Give two or three specific things to watch for when someone plays.

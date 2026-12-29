@@ -19,6 +19,25 @@ def run(fixture, *extra, stdin=None):
 
 
 class TestBeatLint(unittest.TestCase):
+    REP = "| # | Beat | Mechanic | Intensity |%s\n|---|---|---|---|%s\n"
+
+    def rep(self, rows, thought=False):
+        head = self.REP % ((" New thought |", "---|") if thought else ("", ""))
+        return run("-", stdin=head + "\n".join(rows) + "\n")[2]["repetition"]
+
+    def test_same_beat_again(self):
+        c = self.rep(["| %d | Corridor %d | jump gap | 3 |" % (i, i) for i in range(1, 6)])
+        self.assertEqual(c["status"], "FAIL", c)
+        c = self.rep(["| 1 | Bridge | jump | 3 |", "| 2 | Rest | - | 1 |", "| 3 | Bridge again | jump | 4 |"])
+        self.assertEqual(c["status"], "WARN", c)
+        c = self.rep(["| 1 | Bridge | jump | 3 |", "| 2 | Rest | - | 1 |", "| 3 | Bridge | grapple | 4 |",
+                      "| 4 | Rest | - | 1 |", "| 5 | Rest | - | 1 |"])
+        self.assertEqual(c["status"], "PASS", c)     # other mechanic, and rests may repeat
+
+    def test_same_thought_again(self):
+        rows = ["| 1 | Dock | jump | 3 | light must be there |", "| 2 | Roof | jump | 4 | Light must be there |"]
+        self.assertEqual(self.rep(rows, thought=True)["status"], "WARN")
+
     def test_process_md_headers_and_cell_conventions(self):
         code, d, c = run("good.md")
         self.assertEqual(code, 0, c)

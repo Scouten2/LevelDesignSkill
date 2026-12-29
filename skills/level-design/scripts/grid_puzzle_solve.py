@@ -1076,6 +1076,31 @@ def first_move_traps(model, ex):
 
 # --------------------------------------------------------------------------- classes
 
+def lesson_check(model, ex):
+    """How easily a player can ruin the level: moves from a winnable state into an unwinnable one."""
+    alive, prev, queue, seen, fatal = ex["alive"], {0: None}, [0], {0}, []
+    sigs = set()
+    for s in queue:                       # breadth-first, so the quickest mistakes come first
+        if not alive[s]:
+            continue
+        for ci, di, bf, bt in edges_of(ex, s):
+            step = (model.lv.fmt(bf) + DIR_NAMES[di].upper()) if bf >= 0 else "move " + DIR_NAMES[di]
+            if ci < 0 or not alive[ci]:
+                sig = step if bf >= 0 else (step, s)
+                if sig not in sigs:
+                    sigs.add(sig)
+                    path, k = [step], s
+                    while prev[k] is not None:
+                        k, st = prev[k]
+                        path.append(st)
+                    fatal.append([p for p in reversed(path) if not p.startswith("move ")] or [step])
+            elif ci not in seen:
+                seen.add(ci)
+                prev[ci] = (s, step)
+                queue.append(ci)
+    return {"can_be_ruined": bool(fatal), "fatal_moves": len(fatal), "quickest": [" ".join(p) for p in fatal[:6]]}
+
+
 def count_classes(model, res, order, children, budget):
     """Distinct optimal solutions up to interleaving of different boxes' pushes."""
     lv = model.lv
@@ -1174,7 +1199,7 @@ def count_classes(model, res, order, children, budget):
 # --------------------------------------------------------------------------- main analysis
 
 def analyse(rows, forbid=(), max_nodes=2000000, max_seconds=60.0, intended=None,
-            metrics=False, classes=False):
+            metrics=False, classes=False, first_lesson=False):
     lv = Level(rows)
     for f in forbid:
         lv.apply_forbid(f)
@@ -1241,6 +1266,12 @@ def analyse(rows, forbid=(), max_nodes=2000000, max_seconds=60.0, intended=None,
                               "capped": res["status"] == "unknown", "examples": []}
     if metrics:
         out["metrics"] = compute_metrics(model, res, order, children, budget, out)
+    if first_lesson and res["status"] == "solvable":
+        ex = explore(model, Budget(budget.max_nodes, max(0.0, budget.deadline - time.time())))
+        out["first_lesson"] = lesson_check(model, ex) if ex["complete"] else {"can_be_ruined": None}
+        if out["first_lesson"]["can_be_ruined"]:
+            out["warnings"].append("a player can ruin this first lesson for good; reshape it so they can't, or be "
+                                   "sure undo and reset are taught before it")
     out["seconds"] = round(budget.elapsed(), 3)
     return out
 
@@ -1388,6 +1419,15 @@ def format_summary(out):
         lines.append("    dead-end ratio: %s (undo need, not difficulty); states explored %d%s" % (
             _s(m.get("dead_end_ratio")), m["states_explored"], "" if m["complete"] else " (capped)"))
         lines.append("    moves per cell: %s" % _s(m.get("moves_per_cell")))
+    fl = out.get("first_lesson")
+    if fl is not None:
+        if fl["can_be_ruined"] is None:
+            lines.append("  first lesson: unknown (state space exceeded the cap)")
+        elif not fl["can_be_ruined"]:
+            lines.append("  first lesson: safe, no push can make it unwinnable")
+        else:
+            lines.append("  first lesson: CAN BE RUINED by %d different push(es)" % fl["fatal_moves"])
+            lines.append("    quickest ways (pushes in order, last one is fatal): " + "; ".join(fl["quickest"]))
     c = out.get("classes")
     if c is not None:
         lines.append("  solution classes (up to reordering): %s%s" % (
@@ -1433,6 +1473,8 @@ def build_parser():
     p.add_argument("--intended", metavar="MOVES", help="intended solution, e.g. rruLLd (uppercase = push)")
     p.add_argument("--metrics", action="store_true", help="Jarusek & Pelanek difficulty proxies")
     p.add_argument("--classes", action="store_true", help="count optimal solution classes up to reordering")
+    p.add_argument("--first-lesson", action="store_true",
+                   help="for a level that introduces a rule: can the player ruin it, and by which pushes?")
     p.add_argument("--json", action="store_true", help="JSON output")
     return p
 
@@ -1449,7 +1491,7 @@ def main(argv=None):
         text = grid_lint.read_text(args.file)
         rows, _meta = grid_lint.extract_grid(text, grid_lint.PUZZLE_GLYPHS)
         out = analyse(rows, args.forbid, args.max_nodes, args.max_seconds, args.intended,
-                      args.metrics, args.classes)
+                      args.metrics, args.classes, args.first_lesson)
     except (grid_lint.GridError, UsageError) as exc:
         if args.json:
             print(json.dumps({"result": "error", "error": str(exc), "not_modelled": NOT_MODELLED}))

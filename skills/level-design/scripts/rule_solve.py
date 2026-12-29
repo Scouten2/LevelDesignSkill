@@ -33,7 +33,9 @@ blank lines are dropped. Several LEVEL files are treated as an ordered set.
   (rules that remember your path); whole-space metrics are then reported as unknown.
 --without RULES2.py: the same levels under other rules (typically your rules with the new
   mechanic switched off). If a level is still solvable without the mechanic, it FAILS:
-  the level doesn't need the mechanic it claims to teach.
+  the level doesn't need the mechanic it claims to teach. Not for a mechanic that only RESTRICTS
+  the player (ice, one-way floors): without it the level is easier by design, so compare lengths.
+--first-lesson: check the first level given as a rule's introduction (see first_lesson below).
 --pieces GLYPHS: deletion test. Each cell holding one of these glyphs is replaced by --floor
   (default '-') in turn and the level solved again. WARN for a piece whose removal changes neither
   the shortest solution nor the wrong turns: it does nothing. Cut it or give it a job. A piece that
@@ -48,6 +50,10 @@ Reports per level (breadth-first search over the whole reachable state space):
                     (irreversible mistakes; 0 = the level can't be lost). States pruned by
                     is_dead are not stored, so with is_dead this is a lower bound; their
                     count is reported as pruned_by_is_dead
+                    Not comparable with grid_puzzle_solve.py's dead_end_ratio, which counts pushes
+                    and merges walking
+  first_lesson      with --first-lesson: can a player ruin the level for good, and the quickest
+                    ways to do it. For levels that introduce a rule. WARN when they can
   first_moves       each legal first move: 'dead' (unwinnable afterwards) or the remaining
                     optimal length; shows tempting wrong openings
   trap_exposure     steps along the shortest solution where at least one legal move leads to
@@ -312,7 +318,8 @@ def shortest_path(g, dist):
     return path, i
 
 
-def analyse_level(rules, path, max_states, max_seconds, intended=None, without=None, quick=False, lines=None):
+def analyse_level(rules, path, max_states, max_seconds, intended=None, without=None, quick=False, lines=None,
+                  first_lesson=False):
     lines = lines or read_level(path)
     s0 = start_state(rules, lines)
     g = explore(rules, s0, max_states, max_seconds, quick)
@@ -394,6 +401,16 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
         r["status"] = "unsolvable"
         r["fails"].append("unsolvable: no sequence of moves reaches a win (%d states searched)" % len(g["states"]))
 
+    if first_lesson and g["wins"]:
+        if g["capped"]:
+            r["first_lesson"] = {"can_be_ruined": None}
+            r["warns"].append("--first-lesson needs the whole state space; the search was capped")
+        else:
+            r["first_lesson"] = lesson_check(g, dist)
+            if r["first_lesson"]["can_be_ruined"]:
+                r["warns"].append("a player can ruin this first lesson for good (quickest: %s); reshape it so they "
+                                  "can't, or be sure undo and reset are taught before it" % "; ".join(
+                                      fmt_moves(w) for w in r["first_lesson"]["quickest"][:3]))
     if intended is not None:
         r["intended"] = check_intended(rules, s0, intended, r)
     if without is not None:
@@ -410,6 +427,23 @@ def analyse_level(rules, path, max_states, max_seconds, intended=None, without=N
         else:
             r["without"] = {"status": "unsolvable"}
     return r
+
+
+def lesson_check(g, dist):
+    """Moves from a winnable state into an unwinnable one, quickest first."""
+    ways, order = [], sorted((i for i in range(len(g["states"])) if dist[i] is not None),
+                             key=lambda i: g["depth"][i])
+    spots = 0
+    for i in order:
+        bad = [m for m, j in g["succ"][i] or [] if j == -1 or dist[j] is None]
+        spots += len(bad)
+        if bad and len(ways) < 6:
+            path, k = [], i
+            while k != 0:
+                k, m = g["parent"][k]
+                path.append(m)
+            ways += [path[::-1] + [m] for m in bad]
+    return {"can_be_ruined": spots > 0, "fatal_moves": spots, "quickest": ways[:6]}
 
 
 RANDOM_TRIALS = 400
@@ -600,6 +634,7 @@ def main(argv=None):
     ap.add_argument("--max-states", type=int, default=300000)
     ap.add_argument("--max-seconds", type=float, default=60.0)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--first-lesson", action="store_true")
     ap.add_argument("--key-event", help="the last level's insight, as named by event(): checks it is needed, "
                                         "doesn't leak into earlier levels and isn't stumbled on")
     ap.add_argument("--pieces", help="deletion test: glyphs to take out one at a time")
@@ -618,7 +653,8 @@ def main(argv=None):
         results = []
         for k, lv in enumerate(a.levels):
             intended = parse_moves(a.intended[k], rules._moves) if a.intended else None
-            results.append(analyse_level(rules, lv, a.max_states, a.max_seconds, intended, without, a.quick))
+            results.append(analyse_level(rules, lv, a.max_states, a.max_seconds, intended, without, a.quick,
+                                         first_lesson=a.first_lesson and k == 0))
             r = results[-1]
             if a.pieces and r["status"] == "solvable":
                 r["pieces"] = piece_test(rules, lv, a.pieces, a.floor, r, a.max_states, a.max_seconds)
@@ -670,6 +706,8 @@ def main(argv=None):
             print("without mechanic: %s%s" % (w["status"], (" in %d moves" % w["optimal"]) if w.get("optimal") else ""))
         for p in r.get("pieces", []):
             print("without '%s' at (%d,%d): %s" % (p["piece"], p["at"][0], p["at"][1], p["without_it"]))
+        if r.get("first_lesson", {}).get("can_be_ruined") is False:
+            print("first lesson: safe, no move can make it unwinnable")
         if r.get("final_render"):
             print("final state:\n" + r["final_render"])
         for n in r.get("notes", []):

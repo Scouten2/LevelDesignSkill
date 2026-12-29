@@ -50,6 +50,7 @@ Hayashida's four steps (*Super Mario 3D Land* interview, 2012): introduce → de
 
 - **One new concept per puzzle.** Portal's Chamber 08 "introduced too many new concepts at once", so Valve inserted two chambers before it. Hodent's general cap is at most 3 new items in learning mode; for puzzles, keep it to 1 [convention, consistent with Valve's fix].
 - **"Overwhelmed players tend not to digest new information"**: Valve cut a later chamber down to the double fling alone.
+- **What "unfailable" means for pushing puzzles:** no move can make the level unwinnable. Run the solver with `--first-lesson` (`grid_puzzle_solve.py` or `rule_solve.py`): it lists the quickest ways to ruin the level. Remove them by shaping the room, not by adding text: a corridor so the piece only moves the useful way, a wall behind the target, no corners within reach. If the idea needs an open room, use it second, after a safe one, or teach undo first. A ruinable first lesson teaches the reset key.
 - **Accidental solves:** acceptable only if the next puzzle forces the same concept (Traynor). Otherwise tighten the puzzle.
 - **Combine before twist** unless the twist is about one mechanic alone. Order the twist after players have *used* the rule several times, or there is nothing to overturn.
 - Run the slots per mechanic, then interleave mechanics (§4). You can lint the order: write the sequence as a beat chart with a `New concepts` column and run `python3 -I scripts/beat_lint.py sequence.md`.

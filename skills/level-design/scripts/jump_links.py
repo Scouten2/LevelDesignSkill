@@ -10,7 +10,7 @@ headers (case-insensitive, any column order; extra columns such as Note are igno
 JSON file with the keys kit, moves, nodes, links. The format is assets/jump-sequence-spec.md.
 
   Kit    | Kit | Value |   rows (all optional): units, player_width, damage_fall (drops this
-         high or more hurt), lethal_fall (this high or more kill), safe_fall (used only when
+         high or more hurt), lethal_fall (this high or more kill), player_height (for the headroom check), safe_fall (used only when
          damage_fall is blank: drops above it cost), fall_from (apex | takeoff: where fall
          height is measured for jumps; default apex)
   Moves  | Move | Distance | Height | Range | Rise | Gate | Glide |
@@ -65,6 +65,9 @@ Checks (thresholds are [convention] defaults):
   skip-scan      (needs coordinates; --no-scan turns it off) unlisted node pairs that a move
                  can make and that would skip links; 100-130% ones that look makeable
   consistency    stated Gap/Rise agree with node coordinates
+  headroom       (needs coordinates) a landing with another landing's top less than player_height
+                 above it, and a jump or climb whose target covers the whole take-off (it goes
+                 up through the target). Landing tops only: thickness and ceilings aren't known
   visibility     (Visible from column) critical landings visible from take-off; secret nodes
                  have a reachable vantage
   teaches        (--teaches) the goal is unreachable without the listed moves (their links
@@ -865,6 +868,37 @@ def analyse(kit, moves, nodes, links, has_vis, args):
             found = found[:12] + ["... and %d more; if a long-range move (grapple, flight) is meant to open "
                                   "shortcuts, pass --free-moves NAME" % (len(found) - 12)]
         add("skip-scan", "WARN" if found else "PASS", found)
+
+    # headroom: only landings are known, so this catches platforms stacked over platforms
+    placed = [n for n in nodes.values() if n["pos"] and n["landing"]]
+    if placed:
+        ph, fails, warns = kit.get("player_height"), [], []
+
+        def overlap(a, b):
+            o = [min(a["pos"][i] + a["landing"][i] / 2.0, b["pos"][i] + b["landing"][i] / 2.0)
+                 - max(a["pos"][i] - a["landing"][i] / 2.0, b["pos"][i] - b["landing"][i] / 2.0) for i in (0, 1)]
+            if min(o) <= EPS:
+                return 0.0
+            return o[0] * o[1] / (a["landing"][0] * a["landing"][1])
+        for a in placed:
+            for b in placed:
+                dz = b["pos"][2] - a["pos"][2]
+                cover = overlap(a, b) if dz > EPS else 0.0
+                if cover <= 0 or ph is None or dz >= ph:
+                    continue
+                msg = "%s: %s is only %s%s above %d%% of it, and the player is %s%s tall" % (
+                    a["id"], b["id"], fmt(dz), U, round(100 * cover), fmt(ph), U)
+                (fails if cover > 0.99 else warns).append(msg + (": nobody can stand there" if cover > 0.99 else ""))
+        for l in full:
+            a, b = nodes[l["from"]], nodes[l["to"]]
+            if a in placed and b in placed and l["move"] in moves and b["pos"][2] > a["pos"][2] + EPS \
+                    and moves[l["move"]]["type"] != "range" and overlap(a, b) > 0.99:
+                fails.append("%s: the target covers the whole take-off, so the move goes up through it; "
+                             "offset it or use a ladder or ride" % lname(l))
+        stacked = any(overlap(a, b) > 0 for a in placed for b in placed if b["pos"][2] > a["pos"][2] + EPS)
+        if ph is None and stacked:
+            warns.append("landings overlap in plan but the kit has no player_height: headroom not checked")
+        add("headroom", "FAIL" if fails else ("WARN" if warns else "PASS"), fails + warns)
 
     # visibility
     if has_vis:

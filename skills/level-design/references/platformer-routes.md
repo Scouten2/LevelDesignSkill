@@ -11,12 +11,16 @@ Pick the row for what you're building and load its files; add the genre guide an
 | Free-form 2D or 3D you are building now, with movers, companions, changing gravity or other rules the checkers don't model | [build-look-play.md](build-look-play.md); platformer-craft.md for ideas | movement numbers in one place in the code, platforms as data | Measure the real jump in the running build (height, distance, at each gravity), keep required gaps ≤ 75% of it, then finish the route with a `web_play.js bot`. This replaces the checker, not the check |
 | Hidden detour, optional jumping puzzle, challenge chamber, puzzle-platforming, ability-gated route, movement map (KZ, surf, obby, Celeste-mod style) | [jump-puzzles.md](jump-puzzles.md), plus platformer-3d.md for 3D | the spec, header first: type, Think/Do, target tier, reward, discovery | `jump_links.py` |
 
+If your level has a rule of its own (tiles that exist only in light, a thrown tool, movers), start from the third row even on a tile map.
+
 Worked example (spec → checker failure → fix → pass): [assets/example-jump-sequence.md](../assets/example-jump-sequence.md).
 
 Gotchas:
 - **Challenge before geometry.** Name the concept, the Think/Do label, the failure model and the reward first; a list of jumps with no reason to exist is the typical weak answer.
 - **Numbers, not adjectives.** Every jump gets gap, rise, move and % of that move. "A tricky jump across the beams" is not a spec.
 - **Bands.** No critical jump above 90% of the move; depth-axis jumps (into the screen) ≤ 75% with landings ≥ 3 × player width; nothing usable at 100–130% (it looks makeable); teasers ≥ 130%.
+- **Headroom.** An overhang above the take-off or along the arc cuts the jump short: keep jump height + player height clear, and check it in the running build.
+- **The real limit is longer than the stated jump.** Player width and coyote time stretch it (a 5-tile jump at 9 tiles/s with 0.1 s of coyote can clear about 6.4), so a gap meant to be impossible needs that added, and a required one must not rely on it.
 - **Goal before path.** The reward or exit is seen before the route; one take-off cue per hidden route; no blind critical jumps; optional puzzles get a vantage and one in-world hint.
 - **Every miss has a stated cost**, every respawn sits before every one-way link, and sequences longer than a few jumps get checkpoints. Falls stay clear (±10%) of the damage and lethal heights.
 - **Check what you didn't list.** Unlisted pairs within jumping range are skips; the checker's skip scan finds them when nodes have coordinates.

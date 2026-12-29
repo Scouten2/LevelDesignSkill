@@ -6,7 +6,7 @@ Contents: 1 Why · 2 Choosing a target · 3 Building so it can be tested · 4 Th
 
 ## 1. Why this is the centre of the work
 
-In a study of 979 AI-made games and 11,794 human play sessions, automated checklist scores hardly tracked human ratings (rank correlation .17). Four rounds of feeding the checklist score back *lowered* human ratings by 3–4 points, and generic "test and polish" instructions changed nothing much. Specific comments from real developers and players raised ratings by about 3–5. Separately, giving the builder a tester that plays the build raised scores by 14 points (AI-judged). So make it run, look at it, have it played, and fix the specific things a player would complain about. Whether an AI writing as a player helps as much as a real one is untested, so take real comments whenever you can get them. (`SOURCES.md` §29)
+In a study of 979 AI-made builds of 135 games with 11,794 human play sessions, scores on a functional checklist hardly tracked human ratings (rank correlation .17). In a follow-up on 15 games, three rounds of revising against that checklist *lowered* human ratings by 3–4 points out of 100, and generic "test and polish" instructions changed nothing much. Comments from real developers and players raised ratings by about 3–5, and kept over 90% of what already worked against 68% for the checklist. Separately, a tester that plays the build beat the builder rereading its own code, 72% against 59% (AI-judged). So make it run, look at it, have it played, and fix the specific things a player would complain about. In the same tests real people's reports beat the AI player's every round, so take real comments whenever you can get them. (`SOURCES.md` §29)
 
 ## 2. Choosing a target
 
@@ -14,8 +14,9 @@ Use the project's engine if you can run it here. If the user named no engine and
 
 ## 3. Building so it can be tested
 
-- **Lay out in a coarse labelled grid first**, each cell about the size of the smallest meaningful space, with the intent of each area. Generate geometry from that data in code. In room-layout tests this cut colliding objects from 67% to 14%, and collision feedback removed the rest.
+- **Lay out in a coarse labelled grid first**, each cell about one large object or the player's working space (roughly 1 m indoors), with the intent of each area. Generate geometry from that data in code. In a furniture-layout study this cut colliding objects from 67% to 14% and computed collision feedback removed the rest; cells half that size lost most of the gain.
 - **Keep the level as data**, separate from engine code: platforms, triggers, lights, beats. Then you can move a ledge without breaking the game, and draw a top-down or side map from the same data.
+- **Keep the rules apart from the page**: a `step(state, input)` that touches no canvas or document also runs in plain Node, thousands of times faster than the browser. For rules no checker models, that lets you flood-fill what can be reached without the tool, press random keys for hours of game time, and measure how precise a throw or jump has to be.
 - **Fixed simulation step**, independent of drawing, driven by the time passed to the frame callback. Clamp long frames.
 - **Expose a test hook**: `window.__level = { state(), goto(beat) }`, with `state()` returning player position, velocity, grounded, current beat, deaths, finished. For a follow camera add `aim(x, z)`, which turns the view toward a point: held keys drift off course without it. Add a switch that turns off automatic quality changes, or the slow test machine will blur your screenshots. The route test uses real key presses; the hook only reads state and jumps to a beat for screenshots.
 - **Hard facts in code, once:** goal reachable, jump gaps inside the kit, nothing overlapping or floating, spawn safe, reset after death restores everything, triggers survive being reached backwards or out of order. Agents know the golden path, so off-path faults are the ones they miss.
@@ -36,7 +37,7 @@ Use the project's engine if you can run it here. If the user named no engine and
 6. **Play it as a stranger** (`iterate.md` §3), ideally with a fresh agent that sees only pictures and controls.
 7. **Fix the worst thing**, replay, keep the better version. Two or three rounds.
 
-Budget: movement, the peak and the opening deserve most of the time. In the study above the median human session lasted 73 seconds, so the first minute has to be good.
+Budget: movement, the peak and the opening deserve most of the time. The first minute decides whether there is a second one (Roblox, for one, ranks on players who leave within 60 seconds).
 
 ## 5. Browser tool: `scripts/web_play.js`
 
@@ -65,7 +66,7 @@ When a scripted route fails, find out whether the script or the level is at faul
 - **Godot 4:** `--headless` gives no images. This does, on a machine without a display, with the project set to `gl_compatibility`:
   `xvfb-run -a -s "-screen 0 1280x720x24" godot --path proj --rendering-driver opengl3 --audio-driver Dummy --write-movie out/f.png --fixed-fps 30 --quit-after 300`
   Exit code 0 proves nothing: print a line when your scene is ready and search the log for `SCRIPT ERROR`. Import the project once first.
-- **Unity, Unreal:** use the project's editor tools (MCP server, editor scripting). Capture from the game camera, not the editor view. Changing a script's defaults doesn't change components already placed. A tool's success message shows an edit happened, not that it was the right one, so look.
+- **Unity, Unreal:** use the project's editor tools (MCP server, editor scripting). Capture from the game camera, not the editor view. Changing a script's defaults doesn't change components already placed. A tool's success message shows an edit happened, not that it was the right one, so look. Read the built level back (names, positions, sizes) and check that, not only your plan. A navmesh path proves walking only: jumps, climbs and drops need `jump_links.py` or a real run. How to drive the editor belongs in the project's own instructions; follow those.
 
 ## 7. Reports you can trust
 

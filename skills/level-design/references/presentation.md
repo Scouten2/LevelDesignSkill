@@ -52,6 +52,7 @@ One small swatch row per beat, in order, before you light anything: dominant col
 
 ## 5. Movement and feedback
 
+- **Curiosity** was the strongest predictor of enjoyment and the only predictor of play time in a study of 1,699 players, ahead of effects [measured]. Something to wonder about around the next corner beats more particles.
 - Medium feedback beats none and beats extreme; both ends lowered play time and motivation (N = 3,018) [measured]. Feedback tied to *success* helps; amplifying everything can hurt (N = 1,699) [measured].
 - Rank events. Routine actions get one small response, successes two or three channels, and only the peak gets everything.
 - Spend most of it on the *world* answering the player: lamps waking, birds lifting, dust, marks that stay. If the world ignores the player, the player stops caring.
@@ -61,7 +62,7 @@ One small swatch row per beat, in order, before you light anything: dominant col
 
 ## 6. Sound
 
-Music raises immersion (N = 60); making it adaptive adds a small gain; calm, unobtrusive music helped immersion and control more than fast music [measured]. A silent level reads as unfinished.
+Music raises immersion (N = 60; whether it raises enjoyment was unclear); making it adaptive adds a small gain; calm, unobtrusive music helped immersion and control more than fast music [measured]. A silent level reads as unfinished.
 
 Minimum plan [default]: an ambient bed per area; one loop in 3–4 synced layers that follow level state (explore, tension, peak, release), crossfading over a bar or two; a discovery sting and a completion sting; footsteps and a sound for each player verb; and one near-silence just before the peak. Pitch interactables to the music's key so success sounds musical.
 
@@ -87,7 +88,7 @@ Three ways a good peak gets wasted, all seen in finished builds:
 
 If places can be reached out of order, an early visit still has to give something: a view, a clue, a change the player keeps. "Come back later" in a dark dead end reads as a mistake.
 
-Take the average seriously too: a study of varied experiences found the average predicted memory better than peak and end [measured]. Fix the dullest minute before polishing the ending, and don't end on a difficulty spike unless you want the level remembered as hard.
+Take the average seriously too: in one small VR-film study the average mattered at least as much as the peak, and the ending alone didn't predict how pleasant people remembered it [measured, 40 people]. Fix the dullest minute before polishing the ending, and don't end on a difficulty spike unless you want the level remembered as hard.
 
 ## 8. Checking your screenshots
 

@@ -153,14 +153,14 @@ Real-world sizes are a starting point. Games routinely exaggerate doors, ceiling
 
 | Engine | 1 unit = | Up axis | Example defaults (`verify in your project`) |
 |---|---|---|---|
-| Unreal | 1 cm | Z | Base `ACharacter` capsule radius 34 / half height 88; movement JumpZVelocity 420, MaxWalkSpeed 600. Third Person template capsule 42 / 96 (84 cm wide, 192 cm tall), JumpZVelocity 700 reported. Recalled (unverified): MaxStepHeight 45, WalkableFloorAngle ≈ 44.77°, CrouchedHalfHeight 40; navmesh agent radius ~34–35, height 144, step 35, slope 44. |
+| Unreal | 1 cm | Z | Base `ACharacter` capsule radius 34 / half height 88; movement JumpZVelocity 420, MaxWalkSpeed 600. Third Person template: values differ between its Combat, Platforming and Side Scroller variants and between versions (capsule 42 / 96 and JumpZVelocity 700 have been reported). Recalled (unverified): MaxStepHeight 45, WalkableFloorAngle ≈ 44.77°, CrouchedHalfHeight 40; navmesh agent radius ~34–35, height 144, step 35, slope 44. |
 | Unity | 1 m | Y | **[convention]** CharacterController defaults recalled as height 2, radius 0.5, step offset 0.3, slope limit 45°. |
 | Godot | 1 m | Y | **[convention]** CharacterBody3D floor max angle recalled as 45°; collider size is whatever the shape is set to. |
 | Source (CS:GO etc.) | ≈ 1.9 cm (0.75 in) | Z | Player 32 units wide, 72 tall (WoLD). |
 | Doom | power-of-two map units | — | Textures in multiples of 8/16/32 (LDB). |
 | Quake | "nominally an inch" | Z | No consistent scale in practice (LDB). |
 
-- **Template-vs-default trap.** In Unreal, the engine class defaults (34/88, JumpZ 420) differ from the Third Person template (42/96, JumpZ 700), and newer template variants may differ again. Some tutorials use 35/90. Always read the actual character in the user's project before giving numbers.
+- **Template-vs-default trap.** In Unreal, the engine class defaults (34/88, JumpZ 420) differ from the Third Person template (42/96, JumpZ 700), and newer template variants may differ again. Some tutorials use 35/90. Always read the actual character in the user's project before giving numbers (its Blueprint or class).
 - **Unit trap.** Asset scale is lost between DCC tools and engines (cm vs m, Y-up vs Z-up). Import a 180 cm reference figure and the metrics gym kit first, and check them against the capsule.
 - Half-height vs full height: Unreal capsule half height 96 means 192 cm tall, not 96.
 

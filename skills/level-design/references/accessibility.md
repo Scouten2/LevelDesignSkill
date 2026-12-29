@@ -14,7 +14,7 @@
 
 > Confidence tags: untagged claims come from developer statements, primary sources or well-documented analyses (see `SOURCES.md`). **[convention]** = practitioner practice or a tunable default with no source behind the number. **[contested]** = sources disagree. **[unverified]** = could not be checked; don't quote it as fact.
 
-Guideline wordings below are quoted from the Game Accessibility Guidelines (GAG full list), the Xbox Accessibility Guidelines (XAG, current text), WCAG 2.3.1 and AbleGamers' Accessible Player Experiences (APX).
+Guideline wordings below are quoted from the Game Accessibility Guidelines (GAG full list), the Xbox Accessibility Guidelines (XAG 3.2; the Microsoft Learn copy is now an archive, newer pages are at docs.xbox.com), WCAG 2.3.1 and AbleGamers' Accessible Player Experiences (APX).
 
 ---
 
@@ -28,6 +28,7 @@ GAG tiers: **Basic** = "easy to implement, wide reaching"; **Intermediate** = "r
 
 - "Ensure no essential information is conveyed by a **fixed** colour alone" (GAG Vision, Basic). If colour reliance is unavoidable, let players assign their own colours (XAG 103). Encode paths, hazards and interactables by value contrast and shape as well as hue; check greyscale and colour-blind captures.
 - "Ensure no essential information is conveyed by sounds alone" (GAG Hearing, Basic).
+- **Subtitles and captions:** "Provide subtitles for all important speech" (GAG Hearing, Basic); "Provide captions or visuals for significant background sounds" and for direction, "eg. the direction you are being shot from" (Intermediate). What the *level* decides [convention]: don't play plot or instructions over a fight, a timed jump or a door that ends the line; leave room to finish reading before the next trigger; list every sound cue that matters with the caption or visual that replaces it.
 - **Second channel:** "Any visual content that's critical to understanding gameplay or comprehending the narrative should be expressed by using at least one other sensory method" (XAG 103; APX "Second Channel", whose example is audio-only gunfire given an increasing haptic buzz). For each critical cue in the decision-point table, list a second channel: spatialised sound at the goal, a haptic pulse at a ledge, a light change with a sound.
 - "Give a clear indication that interactive elements are interactive" (GAG, Intermediate); APX "Distinguish This From That": interactables must not look like dressing.
 - "Avoid placing essential temporary information outside the player's eye-line" (GAG Vision, Intermediate). Keep critical information within normal camera pitch (`verticality.md`).
@@ -87,7 +88,8 @@ Prevalence of photosensitive epilepsy is about 1 in 4,000, and "eliminating game
 | What counts as a flash | A pair of opposing luminance changes of **10% or more**, darker value below 0.8 relative luminance (XAG 118; WCAG "general flash") |
 | Frequency | Fail above about **3 flashes in any one second** (WCAG: "more than three times in any one second period") |
 | Area | About **20% or more of the screen** (XAG 118) or **25% of any 10° visual field** (WCAG; ≈ 341×256 px at 1024×768) |
-| Red | Stricter test when either extreme is saturated red, R/(R+G+B) ≥ 0.8 |
+| Red | Stricter test when either extreme is saturated red, R/(R+G+B) ≥ 0.8, and the two colours differ enough (WCAG 2.2: more than 0.2 on the CIE 1976 chromaticity diagram; XAG 118: (R−G−B)×320 changes by more than 20) |
+| Test size | The largest size it can be seen at, such as full screen (W3C) |
 | Patterns | High-contrast alternating bands or grids (contrast difference > 10%) over about 20% of the screen fail |
 | Duration | Lower-intensity flashing can still fail if it continues for an extended period (XAG 118) |
 
@@ -110,6 +112,7 @@ Level sources to audit: scripted lightning, strobing alarms, muzzle flashes in d
 ## 10. Review checklist
 
 - [ ] No essential information by a fixed colour alone or by sound alone; greyscale and colour-blind captures checked
+- [ ] Important speech and sounds have subtitles or captions, and nothing cuts them short or plays them over a fight
 - [ ] Every critical visual cue has at least one other sensory channel (XAG 103 / APX Second Channel)
 - [ ] Interactables clearly interactive and distinct from dressing; critical info within the eye-line
 - [ ] Objective reminder available

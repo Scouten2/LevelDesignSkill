@@ -24,7 +24,7 @@ On a UGC platform the level competes for attention inside someone else's storefr
 Every UGC level passes through the same funnel. Write the brief against each stage:
 
 1. **Thumbnail and title** → does the player click? (Thumbnail must show real gameplay.)
-2. **First minutes** → do they bounce? (Fortnite's bounce threshold is "often 5 minutes"; Roblox watches 5-minute survival.)
+2. **First minutes** → do they bounce? (Fortnite's bounce threshold is "often 5 minutes"; Roblox ranks on first-play bounce in the first 60 seconds and from 61 to 180 seconds.)
 3. **Session depth** → average playtime, play-through rate.
 4. **Return** → retention (D1/D7).
 5. **Social** → invites, party play.
@@ -39,10 +39,11 @@ From Epic's "How Discover works in Fortnite" (Epic developer docs, current at 20
 - **Metrics:** average minutes per session (capped at 120); **bounce rate**, "the fraction of sessions where a player stayed for less time than a row-specific threshold (often 5 minutes)"; retention; social metrics (invites, returning in a party, share of play in parties); **QPTR**, an "engagement-weighted version of play-through"; 7-day players.
 - **Test window:** "When you publish a new island, Discover tests your content for up to 2 weeks." First impressions are measured on what you ship, so ship a polished first five minutes.
 - **Near-duplicates are shown less often**; reusing Verse code, devices and systems is fine (§6).
-- **Thumbnails** must represent real gameplay; no plain or gradient backgrounds, no stamped-on weapons. Genre tags decide which rows an island can appear in.
+- **Thumbnails** must represent real gameplay; no plain or gradient backgrounds, no stamped-on weapons, no raw screenshots. Genre tags decide which rows an island can appear in.
 - **Payouts** distribute a share of net revenue to publishers by engagement "from Fortnite players who have made a real money purchase", with components for island retention and for acquiring new and returning players (Epic, "Engagement payout"). Epic doesn't publish metric weights; don't claim them.
 
 ## 3. What Roblox measures: onboarding and the five-minute curve
+- **Ranking signals** (Roblox, "Discovery"): play-through rate, first-play bounce rate under 60 s and at 61–180 s, play days per user, and playtime per user capped at 60 minutes a day. So the first minute and the first three minutes matter most; the five-minute chart below is for checking onboarding.
 
 From Roblox Creator Docs ("Onboarding"; "Engagement analytics"):
 
@@ -78,9 +79,9 @@ Both platforms judge a level in its first minutes, so design them as a separate 
 
 ## 7. Budgets are hard constraints (UEFN memory)
 
-- "The bar shows a maximum of 100,000 memory units… if any area in your level exceeds 100,000, you will not be able to publish your island" (Epic, "Memory management in UEFN"). Collaborators on console can be kicked when hardware memory runs out.
+- UEFN blocks publishing above a **300 MiB memory budget** (shown as 100,000 units before late 2026). Read it in the Game Performance report or Spatial Profiler after a cook; console runtime budgets are separate (Epic, "Memory management in UEFN"). Collaborators on console can be kicked when hardware memory runs out.
 - Plan the budget from blockout: divide the island into areas with a per-area budget, reuse a small kit, and instance devices. Epic's tooling includes texture, LOD and draw-call tools, Memory Snapshot, Spatial Profiler and validation. Specific tactics (HLOD only for far-visible objects, Data Layers, lower Nanite keep-triangle percentage) come from community guides [unverified].
-- No Roblox technical budgets were found; measure on the lowest target device. [convention]
+- Roblox: server guidance is to stay below 50% memory; its example budget for a baseline device is under 1,000 draw calls and 1,000,000 triangles (an illustration, not a limit). Use instance streaming for big maps, and measure on the lowest target device.
 
 ## 8. Single-level UGC: Mario Maker
 
@@ -115,7 +116,7 @@ What to do:
 - [ ] Clear end state per play-through, plus a reason to play again
 - [ ] Reasons to return (goals at three horizons) and to invite (better with friends)
 - [ ] Hook is distinct from near-duplicates; grey description test passed
-- [ ] Per-area memory budget planned; no area over UEFN's 100,000-unit cap
+- [ ] Per-area memory budget planned; no area over UEFN's 300 MiB publishing budget
 - [ ] Single-level UGC: one idea riffed; tested by others; easier than the maker's instinct; no effect spam
 - [ ] Analytics plan: bounce/5-minute survival, drop-off points, A/B tests on onboarding
 

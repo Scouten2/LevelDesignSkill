@@ -23,7 +23,7 @@ Use when the user gives a level description, map image, screenshots, video notes
 - Intended experience: purpose, mechanic taught/tested, target emotions, position in the arc, target duration.
 - Stage (paper, greybox, art pass): critique what is still changeable at that stage.
 
-**Step 2 — Run the checks that don't need opinions.** If the level is a grid or graph, run the bundled scripts first (`grid-conventions.md` §5) and quote their output. Never call a level solvable, reachable or "too hard" without a script run or a labelled hand trace. For a broken Sokoban-family puzzle, `puzzle_repair.py` finds the smallest wall edits that fix it (or close a shortcut against the designer's intended solution).
+**Step 2 — Run the checks that don't need opinions.** If the level is a grid or graph, run the bundled scripts first (`grid-conventions.md` §5) and put the result that proves the problem into its Evidence line, not the whole log. Compare the notes with the files too: sizes, counts and solutions the notes claim are often out of date. Never call a level solvable, reachable or "too hard" without a script run or a labelled hand trace. For a broken Sokoban-family puzzle, `puzzle_repair.py` finds the smallest wall edits that fix it (or close a shortcut against the designer's intended solution).
 
 **Step 3 — Walk the critical path as a first-time player** (full persona procedure, visibility audit and memorability test: `playthrough-sim.md`). Narrate it beat by beat: what is visible on entry, what pulls the eye, where the first decision is, what the player would most likely try, where they would hesitate. Repeat as an explorer (what's off-path, does it pay) and as a struggling player (where failure happens, what it costs in replay seconds).
 
@@ -53,7 +53,7 @@ Use when the user gives a level description, map image, screenshots, video notes
 - Cost: cheap (cue, light, prop) / medium (geometry tweak, re-script) / expensive (re-layout, new asset/mechanic)
 ```
 
-Rank fixes cheapest-first when impact is equal. End with the hypotheses the next playtest should test, written as hypothesis cards (§4).
+Rank fixes cheapest-first when impact is equal. End with two or three things to watch for in the next playtest; write full hypothesis cards (§4) only when asked for a test plan.
 
 ## 2. Symptom → likely causes → fixes
 

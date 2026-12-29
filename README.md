@@ -6,6 +6,7 @@ It covers design, critique and layout verification (bundled Python checkers), wi
 
 ## Highlights
 
+- **Corrected facts and stricter checkers (new in 2.1).** Updated Fortnite, Roblox and StarCraft II numbers, research summaries that match their sources, and clearer directions on which guide to read. The checkers now also catch a first puzzle a beginner can ruin (`--first-lesson`), a beat that repeats, a landing without headroom, and a required jump that only works thanks to coyote time.
 - **Build it, look at it, play it (new in 2.0).** Where the agent can run the level, it now builds one, takes pictures, plays it as a stranger would and fixes what a player would complain about. `web_play.js` lets it play browser levels step by step, with time standing still while it looks. Research behind the change: chasing checklist scores made games *worse* for human players.
 - **A bar set by levels people love (new in 2.0).** What fans and critics praise and hate in the most repeated "best level" picks, with great and merely competent versions of the same brief side by side.
 - **Look, light, sound and staging (new in 2.0).** A presentation guide that works with no art assets, plus a method for choosing between versions and for taking a level from good to great.

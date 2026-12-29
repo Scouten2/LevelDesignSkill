@@ -42,7 +42,7 @@ A competitive RTS map is an economic layout first: where bases and resources sit
 
 - **TL MC11 playable area:** standard "approximately between 16,000 and 22,000" cells (example: Catalyst, 136×144 = 19,584); macro "approximately 20,000 and up" (example: Odyssey, 152×156 = 23,712). Again guidelines.
 - **Base count** [convention]. SC2 1v1 maps commonly carry around 12–16 bases [unverified]; Altitude LE has 16, including 2 rich bases (Liquipedia) [unverified]. Enough bases that both players can expand past their thirds without meeting; few enough that the centre is contested.
-- **Standard base composition** in SC2 is often given as 8 mineral fields (4×1,800 + 4×900) plus two geysers [unverified]. Deviate deliberately and document it (e.g. a reduced main to speed games up).
+- **Standard base composition** in SC2 since patch 5.0.16 is 8 mineral fields (4×1,600 + 4×1,100) plus two geysers of 2,000, with 8 starting workers instead of 12. Check the current patch, and distrust rush timings written for 12 workers. Deviate deliberately and document it (e.g. a reduced main to speed games up).
 
 ## 4. The base ladder: each base harder to hold
 

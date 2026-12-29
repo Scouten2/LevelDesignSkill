@@ -23,6 +23,32 @@ def fix(name):
 
 
 class TestJumpLinks(unittest.TestCase):
+    HEAD = """| Kit | Value |
+|---|---|
+| units | m |
+%s
+| Move | Distance | Height |
+|---|---|---|
+| jump | 5 | 1.5 |
+
+| Node | Role | Landing | X | Y | Z |
+|---|---|---|---|---|---|
+| A | start | 2x2 | 0 | 0 | 0 |
+| B | goal | 2x2 | %s | 0 | %s |
+
+| From | To | Move | Fail |
+|---|---|---|---|
+| A | B | jump | none |
+"""
+
+    def test_headroom(self):
+        tall = "| player_height | 1.8 |\n"
+        for h, x, z, want in ((tall, 0, 0.9, "FAIL"),   # 90 cm straight above: nobody fits, and the jump goes through
+                              (tall, 1, 0.9, "WARN"),   # half covered
+                              (tall, 5, 0.9, "PASS"), ("", 1, 0.9, "WARN")):
+            c = run("-", stdin=self.HEAD % (h, x, z))[2]
+            self.assertEqual(c["headroom"]["status"], want, (h, x, z, c["headroom"]))
+
     def test_far_high_pair_not_makeable(self):
         # a ledge above jump height AND far away must not be flagged as "looks makeable"
         code, d, c = run(fix("far_high.md"))
