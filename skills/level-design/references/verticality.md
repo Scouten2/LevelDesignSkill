@@ -78,6 +78,7 @@ There is no industry-standard safe-fall height; derive bands from the game's own
 **Converting thresholds:** engines define fall damage by distance or by impact speed. Height for an impact speed is **h = v² / 2g**, with g the game's effective gravity (base × gravity scale; jump math in `metrics.md` §3).
 - Real gravity (9.81 m/s²): 10 m/s → 5.1 m; 14 m/s → 10.0 m; 20 m/s → 20.4 m.
 - Example kit (take-off 700 cm/s, gravity scale 1.75, g = 1715 cm/s²; values illustrative): apex = 700²/3430 ≈ 143 cm; with a 200 cm mantle reach, free ≤ 2.0 m. If damage starts at 1200 cm/s: 1200²/3430 ≈ 4.2 m. If lethal at 2000 cm/s: 2000²/3430 ≈ 11.7 m. Bands: free ≤ 2.0 m, committed 2.0–4.2 m, costly 4.2–11.7 m, lethal above. With a 4 m storey, one storey is committed and three are costly.
+- **Measure from the highest point the player can fall from,** not from the floor: a jump at the edge adds the apex, and a parapet or crate they can climb adds its height. A "safe" 4 m storey with a 1 m parapet and a 1.4 m apex is a 6.4 m fall.
 - If fall speed is capped (terminal velocity v_t), every fall longer than v_t²/2g lands at v_t; check which model the engine uses before trusting a height.
 - 2D games without fall damage collapse to free / committed / lethal (pits); camera locks can also commit.
 

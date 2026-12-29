@@ -44,6 +44,18 @@ class RuleSolveTests(unittest.TestCase):
         self.assertGreater(lv["trap_exposure"], 0)
         self.assertEqual(r["result"], "PASS")
 
+    def test_first_lesson(self):
+        for text, bad in (("######\n#@$-.#\n######\n", False), ("######\n#----#\n#@$.-#\n#----#\n######\n", True)):
+            with tempfile.TemporaryDirectory() as d:
+                p = os.path.join(d, "l.txt")
+                with open(p, "w") as f:
+                    f.write(text)
+                code, r = run_json([ICE, p, p, "--first-lesson"])
+            self.assertEqual(code, 0)
+            self.assertEqual(r["levels"][0]["first_lesson"]["can_be_ruined"], bad)
+            self.assertNotIn("first_lesson", r["levels"][1])      # only the first level is the lesson
+            self.assertEqual(bool([w for w in r["levels"][0]["warns"] if "first lesson" in w]), bad)
+
     def test_explorer_and_costly_choices(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

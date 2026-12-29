@@ -12,7 +12,7 @@ No level is a consensus best. Across 17 lists and player threads, the most repea
 
 Reasons given in 122 critic entries [tally]: atmosphere 34%, layout or teaching craft 20%, surprise 19%, spectacle 18%, story 18%, freedom 16%, a signature mechanic 11%, challenge 11%, music 10%. In 94 forum posts, players mostly said "epic" and talked about atmosphere; four mentioned layout.
 
-In 152,143 game reviews, scores rose most with joy, beauty and mastery and fell most with ugliness and boredom [measured, whole games].
+In 152,143 game reviews, scores rose most with joy, enchantment, beauty and fascination (mastery helped, but less) and fell most with ugliness and boredom [measured, whole games].
 
 So layout is what lets a level work, and feeling and identity are what people carry away. Structure alone earns "solid".
 
@@ -76,4 +76,4 @@ In 31,756 player-made Mario levels, difficulty barely mattered above a 5% clear 
 
 ## 6. Limits
 
-Two people rating the same small level agree only moderately on enjoyment (r ≈ .45), far less than on difficulty (.80) [measured]. No checklist, rubric or AI judge can certify a level as among the best; acclaim also depends on the full game, its art, sound and story, and on real players. Use this file to aim and to choose, and say honestly what hasn't been playtested by people.
+Two people rating the same small level agree only moderately on enjoyment (r ≈ .45), far less than on difficulty (.80) [measured, two raters]. No checklist, rubric or AI judge can certify a level as among the best; acclaim also depends on the full game, its art, sound and story, and on real players. Use this file to aim and to choose, and say honestly what hasn't been playtested by people.

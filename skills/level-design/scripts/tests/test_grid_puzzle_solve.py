@@ -33,6 +33,19 @@ def solve(name, *args):
 
 
 class SokobanCore(unittest.TestCase):
+    def test_first_lesson(self):
+        safe = "#########\n#@~~~~--#\n####-##-#\n#.~~~~$-#\n#########\n"
+        code, out, _ = run(["-", "--json", "--first-lesson"], stdin=safe)
+        r = json.loads(out)
+        self.assertEqual((code, r["first_lesson"]["can_be_ruined"], r["warnings"]), (0, False, []))
+        room = "#######\n#     #\n# @$. #\n#     #\n#######\n"
+        code, out, _ = run(["-", "--json", "--first-lesson"], stdin=room)
+        r = json.loads(out)
+        self.assertEqual(code, 0)                       # a warning, not a failure
+        self.assertTrue(r["first_lesson"]["can_be_ruined"])
+        self.assertIn("(3,2)D", r["first_lesson"]["quickest"])   # into the bottom row, no way back up
+        self.assertTrue([w for w in r["warnings"] if "first lesson" in w])
+
     def test_unstack_reference_numbers(self):
         # Numbers quoted in references/puzzle-craft.md (worked example "Unstack").
         code, r = solve("unstack.txt", "--metrics", "--classes", "--intended", "rruuullldRDDrruuLrddlluU")

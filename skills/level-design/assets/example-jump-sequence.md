@@ -10,6 +10,7 @@ An optional, Elden Ring-style detour in a third-person action game. The lift car
 |---|---|
 | units | m |
 | player_width | 0.8 |
+| player_height | 1.8 |
 | damage_fall | 6 |
 | lethal_fall | 15 |
 

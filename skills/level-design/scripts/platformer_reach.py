@@ -68,7 +68,9 @@ which the goal is unreachable); falls over safe_fall_height / fall_damage_height
 
 Margins: dx = horizontal tiles the jump must clear (|col change| - 1), dh = rows climbed
 (negative = drop). dx% = dx / max horizontal reach at that dh; dh% = dh / H (2H with a double
-jump); usage = max(dx%, dh%). The envelope is open-air: ceilings that shorten real arcs are
+jump); usage = max(dx%, dh%). The envelope counts the kit's coyote time; where that matters the
+share of the jump alone is shown too, with a warning when a required jump passes --margin only
+thanks to coyote time. The envelope is open-air: ceilings that shorten real arcs are
 not reflected in the percentage (the reachability itself does include them).
 
 --teaches MOVE  (double_jump | wall_jump | dash | jump_height=X | jump_distance=X):
@@ -908,6 +910,11 @@ def analyse(level, kit, margin, deadline):
                           "to_goal": b == GOAL, "dx": dx, "dh": dh,
                           "dx_pct": round(dxp * 100, 1), "dh_pct": round(dhp * 100, 1),
                           "usage_pct": round(u_ * 100, 1), "fall": round(fall, 2)})
+            if R.coyote_tiles > 0 and fl & (F_LAUNCH | F_DJ) and dx > 0:
+                keep, R.coyote_tiles = R.coyote_tiles, 0.0
+                bare = R.usage(a, cell if b == GOAL else b, fl, touch=b == GOAL)[0]
+                R.coyote_tiles = keep
+                route[-1]["usage_pct_without_coyote"] = round(bare * 100, 1)
     res["easiest_route"] = {
         "hardest_usage_pct": None if hardest is None else round(hardest * 100, 1),
         "moves": len(route),
@@ -1011,6 +1018,15 @@ def analyse(level, kit, margin, deadline):
     if critical:
         res["failures"].append("%d critical jump(s) over %d%% of the envelope on the easiest route"
                                % (len(critical), round(margin * 100)))
+    lean = [m for m in route if m["usage_pct"] <= margin * 100 + 1e-9
+            and m.get("usage_pct_without_coyote", 0) > margin * 100 + 1e-9]
+    if lean:
+        res["warnings"].append(
+            "%d required jump(s) stay under %d%% only by counting coyote time: %s. Players who jump at the edge "
+            "don't get it, so treat them as over the margin" % (len(lean), round(margin * 100), "; ".join(
+                "(%d,%d)->(%d,%d) is %s of the jump itself" % (
+                    m["from"][0], m["from"][1], m["to"][0], m["to"][1],
+                    fmt_pct(m["usage_pct_without_coyote"])) for m in lean)))
     if falls["on_route"]:
         res["warnings"].append("%d fall(s) over the safe/damage height on the easiest route"
                                % len(falls["on_route"]))
@@ -1065,10 +1081,11 @@ def human(res, args, level, kit):
                  "(every route needs at least this)." % (er["moves"], len(er["jumps"]),
                                                        fmt_pct(er["hardest_usage_pct"])))
         for m in er["jumps"]:
-            L.append("  (%d,%d)->(%d,%d)%s %-14s dx=%d (%s) dh=%+d (%s) usage %s%s" % (
+            L.append("  (%d,%d)->(%d,%d)%s %-14s dx=%d (%s) dh=%+d (%s) usage %s%s%s" % (
                 m["from"][0], m["from"][1], m["to"][0], m["to"][1], " [goal]" if m["to_goal"] else "",
                 m["kind"], m["dx"], fmt_pct(m["dx_pct"]), m["dh"], fmt_pct(m["dh_pct"]),
-                fmt_pct(m["usage_pct"]), (" fall %g" % m["fall"]) if m["fall"] else ""))
+                fmt_pct(m["usage_pct"]), (" (%s without coyote)" % fmt_pct(m["usage_pct_without_coyote"]))
+                if m.get("usage_pct_without_coyote", m["usage_pct"]) != m["usage_pct"] else "", (" fall %g" % m["fall"]) if m["fall"] else ""))
     cj = res["critical_jumps"]
     L.append("Critical jumps (> %d%% of envelope): %s" % (
         round(args.margin * 100),

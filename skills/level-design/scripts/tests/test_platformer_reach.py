@@ -47,6 +47,16 @@ class TestPlatformerReach(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertFalse(d["goal_reachable"])
 
+    def test_coyote_time_is_stated(self):
+        # a 5-tile gap uses the whole 5-tile jump; coyote time alone brings it under 90%
+        code, d, p = run("gap5.txt", kit(jump_distance=5, coyote_time=0.1))
+        jump = [m for m in d["easiest_route"]["jumps"] if m["dx"] == 5][0]
+        self.assertLess(jump["usage_pct"], 90)
+        self.assertEqual(jump["usage_pct_without_coyote"], 100)
+        self.assertTrue([w for w in d["warnings"] if "coyote" in w], d["warnings"])
+        code, d, p = run("gap5.txt", kit(jump_distance=8, coyote_time=0.1))
+        self.assertFalse([w for w in d["warnings"] if "coyote" in w])
+
     def test_critical_jump_margin(self):
         code, d, _ = run("gap5.txt", kit(jump_distance=5.5))
         self.assertTrue(d["goal_reachable"])

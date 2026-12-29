@@ -17,6 +17,7 @@ Target tier (1-8):              Target retries / expected deaths:
 | units | m |
 | player_width | |
 | player_height | |
+| player_height | |
 | damage_fall | |
 | lethal_fall | |
 | fall_from | apex |

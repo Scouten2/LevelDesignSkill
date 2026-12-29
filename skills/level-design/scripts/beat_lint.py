@@ -20,6 +20,7 @@ are ignored:
                      beat, so it counts as preceding it
   Duration           mm:ss, seconds, "45s", "2m"
   Choice             y/n or text (any text other than no/none counts as a real choice)
+  Mechanic, New thought   optional text, read only by the repetition check
   Empty cells: blank, "-", en dash, em dash, "none", "n/a" read as zero/empty.
 
 Checks (every threshold is a [convention] default; set a numeric flag to 0 to disable):
@@ -38,6 +39,9 @@ Checks (every threshold is a [convention] default; set a numeric flag to 0 to di
   checkpoints        every beat with expected deaths >= --checkpoint-deaths has a checkpoint
                      on its own row or within the previous --checkpoint-window rows
   flat-stretches     no run of >= --flat-run consecutive beats at the same intensity
+  repetition         the same beat twice (same Beat name apart from numbers, same Mechanic if the
+                     column exists) warns, three times fails; rest beats don't count. With a
+                     "New thought" column, a thought already used by an earlier beat warns too
 Checks whose columns are missing are reported as skipped.
 
 --preset shooter|soulslike|casual|precision sets genre defaults (explicit flags still win). For
@@ -141,6 +145,8 @@ def classify(h):
                           ("checkpoint", ("checkpoint",)),
                           ("duration", ("duration", "time", "length")),
                           ("choice", ("choice",)),
+                          ("mechanic", ("mechanic",)),
+                          ("thought", ("new thought", "thought")),
                           ("beat", ("beat", "name"))):
         if any(k.startswith(p) for p in prefixes):
             return key
@@ -210,11 +216,18 @@ def parse(text):
             b["duration"] = seconds(get("duration")) if "duration" in cols else None
             ch = get("choice").strip()
             b["choice"] = ch.lower() not in NO
+            b["mechanic"], b["thought"] = same_text(get("mechanic")), same_text(get("thought"))
             beats.append(b)
         if not beats:
             raise InputError("beat table has no rows")
         return beats, cols
     raise InputError("no markdown table with an 'Intensity' column found")
+
+
+def same_text(s):
+    """Text reduced to its words, so 'Corridor 2' and 'corridor (again)' compare equal."""
+    s = re.sub(r"\b(again|another|repeat|part|no|v)\b|\d+", " ", s.lower())
+    return " ".join(re.findall(r"[^\W_]+", s))
 
 
 def label(b):
@@ -379,6 +392,30 @@ def lint(beats, cols, a):
                                                                     j - i + 1, ints[i]))
             i = j + 1
         add("flat-stretches", "FAIL" if fails else "PASS", fails)
+
+    # the same beat again
+    groups, fails, warns = {}, [], []
+    for b in beats:
+        key = (same_text(b["name"]), b["mechanic"])
+        if key[0] and (b["intensity"] is None or b["intensity"] > a.rest):
+            groups.setdefault(key, []).append(b)
+    for g in groups.values():
+        if len(g) > 1:
+            (fails if len(g) > 2 else warns).append(
+                "%s: the same beat %d times; give each return a new situation, or cut it"
+                % (", ".join(label(b) for b in g), len(g)))
+    if "thought" in cols:
+        first = {}
+        for b in beats:
+            if b["thought"] and b["thought"] not in EMPTY:
+                if b["thought"] in first:
+                    warns.append("%s asks for the same thought as %s" % (label(b), label(first[b["thought"]])))
+                else:
+                    first[b["thought"]] = b
+    if "beat" in cols or "thought" in cols:
+        add("repetition", "FAIL" if fails else ("WARN" if warns else "PASS"), fails + warns)
+    else:
+        add("repetition", "SKIPPED", ["no Beat column"])
     return checks, est_used
 
 
